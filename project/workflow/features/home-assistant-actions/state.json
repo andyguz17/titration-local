@@ -1,0 +1,122 @@
+{
+  "feature": "home-assistant-actions",
+  "title": "Home assistant actions",
+  "branch": "feat/home-assistant-actions",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/home-assistant-actions",
+  "slot": 4,
+  "pr": null,
+  "closed": null,
+  "created": "2026-11-12",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-home-tools",
+      "status": "in_progress",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-late-sources-in-describe-sources",
+          "size": "M",
+          "depends_on": [],
+          "status": "in_progress",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        },
+        {
+          "id": "02-mcp-list-attention",
+          "size": "M",
+          "depends_on": [],
+          "status": "implemented",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "26c119ce"
+        },
+        {
+          "id": "03-mcp-describe-sources",
+          "size": "S",
+          "depends_on": [
+            "01-home-tools/01-late-sources-in-describe-sources"
+          ],
+          "status": "todo",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        }
+      ]
+    },
+    {
+      "id": "02-ask-from-home",
+      "status": "in_progress",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-attention-row-context",
+          "size": "M",
+          "depends_on": [],
+          "status": "implemented",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "9b103277"
+        },
+        {
+          "id": "02-home-ask-buttons",
+          "size": "M",
+          "depends_on": [
+            "02-ask-from-home/01-attention-row-context"
+          ],
+          "status": "in_progress",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        },
+        {
+          "id": "03-home-single-column-beside-dock",
+          "size": "S",
+          "depends_on": [],
+          "status": "implemented",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "8388fd3e"
+        },
+        {
+          "id": "04-changes-note-copy",
+          "size": "S",
+          "depends_on": [],
+          "status": "todo",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        }
+      ]
+    },
+    {
+      "id": "03-home-commands-and-re-run",
+      "status": "in_progress",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-home-catalog-commands",
+          "size": "S",
+          "depends_on": [],
+          "status": "implemented",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "4607fa0c"
+        },
+        {
+          "id": "02-page-home-guide",
+          "size": "S",
+          "depends_on": [
+            "01-home-tools/02-mcp-list-attention",
+            "01-home-tools/03-mcp-describe-sources"
+          ],
+          "status": "todo",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        }
+      ]
+    }
+  ]
+}

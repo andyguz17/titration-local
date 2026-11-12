@@ -1,0 +1,156 @@
+{
+  "feature": "analysis-one-shot",
+  "title": "Analysis one shot",
+  "branch": "feat/analysis-one-shot",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/analysis-one-shot",
+  "pr": "https://github.com/HeliosSoftware/titration/pull/58",
+  "created": "2026-10-27",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-knowledge-library",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-skill-template-and-index",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "ebad1ec"
+        },
+        {
+          "id": "02-skills-in-four-folders",
+          "size": "M",
+          "depends_on": [
+            "01-knowledge-library/01-skill-template-and-index"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "cce488f"
+        },
+        {
+          "id": "03-skills-rewritten-to-the-template",
+          "size": "M",
+          "depends_on": [
+            "01-knowledge-library/02-skills-in-four-folders"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "4655480"
+        }
+      ]
+    },
+    {
+      "id": "02-honest-start",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-templates-from-the-service",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "4138466"
+        },
+        {
+          "id": "02-sample-analyses-behind-the-seed-option",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "c7b4469"
+        },
+        {
+          "id": "03-new-analysis-without-templates",
+          "size": "S",
+          "depends_on": [
+            "02-honest-start/01-templates-from-the-service"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c332230"
+        }
+      ]
+    },
+    {
+      "id": "03-blocks-that-run",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-grounded-block-author",
+          "size": "M",
+          "depends_on": [
+            "01-knowledge-library/03-skills-rewritten-to-the-template"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "39bab21"
+        },
+        {
+          "id": "02-orchestrator-runs-what-it-writes",
+          "size": "M",
+          "depends_on": [
+            "01-knowledge-library/03-skills-rewritten-to-the-template"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "53e26fc"
+        },
+        {
+          "id": "03-bounded-fix-chain",
+          "size": "L",
+          "depends_on": [
+            "03-blocks-that-run/02-orchestrator-runs-what-it-writes"
+          ],
+          "status": "done",
+          "attempts": 2,
+          "last_failure": null,
+          "commit": "da97899"
+        }
+      ]
+    },
+    {
+      "id": "04-one-shot-describe",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-tpad-analysis-type-skill",
+          "size": "M",
+          "depends_on": [
+            "01-knowledge-library/03-skills-rewritten-to-the-template"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "a0291ee"
+        },
+        {
+          "id": "02-describe-it-ends-saved-and-run",
+          "size": "M",
+          "depends_on": [
+            "03-blocks-that-run/03-bounded-fix-chain",
+            "04-one-shot-describe/01-tpad-analysis-type-skill"
+          ],
+          "status": "done",
+          "attempts": 2,
+          "last_failure": null,
+          "commit": "f627a0a"
+        }
+      ]
+    }
+  ],
+  "closed": "2026-11-09"
+}

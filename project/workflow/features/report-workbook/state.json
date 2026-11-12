@@ -1,0 +1,206 @@
+{
+  "feature": "report-workbook",
+  "title": "Report workbook",
+  "branch": "feat/report-workbook",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/report-workbook",
+  "slot": 4,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/199",
+  "closed": "2026-11-12",
+  "created": "2026-11-11",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-reports-service",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-persistence-and-template",
+          "size": "L",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "43fc121f"
+        },
+        {
+          "id": "02-read-lists",
+          "size": "M",
+          "depends_on": [
+            "01-reports-service/01-persistence-and-template"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "0a397d38"
+        },
+        {
+          "id": "03-create-and-get-report",
+          "size": "M",
+          "depends_on": [
+            "01-reports-service/02-read-lists"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "009ef2c4"
+        },
+        {
+          "id": "04-section-text-and-bindings",
+          "size": "L",
+          "depends_on": [
+            "01-reports-service/03-create-and-get-report"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "cfe83377"
+        }
+      ]
+    },
+    {
+      "id": "02-library",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-web-service-layer",
+          "size": "M",
+          "depends_on": [
+            "01-reports-service/04-section-text-and-bindings"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c09bdf6d"
+        },
+        {
+          "id": "02-library-page",
+          "size": "M",
+          "depends_on": [
+            "02-library/01-web-service-layer"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c09bdf6d"
+        }
+      ]
+    },
+    {
+      "id": "03-new-report",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-new-report-page",
+          "size": "M",
+          "depends_on": [
+            "02-library/02-library-page"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "de8e7dc2"
+        }
+      ]
+    },
+    {
+      "id": "04-editor-visual",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-report-frame",
+          "size": "M",
+          "depends_on": [
+            "03-new-report/01-new-report-page"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "e31b1aa3"
+        },
+        {
+          "id": "02-section-writing",
+          "size": "L",
+          "depends_on": [
+            "04-editor-visual/01-report-frame"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "ca1c1895"
+        },
+        {
+          "id": "03-place-from-the-run",
+          "size": "L",
+          "depends_on": [
+            "04-editor-visual/02-section-writing"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "dedf64e4"
+        }
+      ]
+    },
+    {
+      "id": "05-source",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-markdown-writing-surface",
+          "size": "L",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "61696af7"
+        },
+        {
+          "id": "02-source-view",
+          "size": "M",
+          "depends_on": [
+            "05-source/01-markdown-writing-surface",
+            "04-editor-visual/03-place-from-the-run"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "9fada430"
+        }
+      ]
+    },
+    {
+      "id": "06-document",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-document-view",
+          "size": "M",
+          "depends_on": [
+            "04-editor-visual/03-place-from-the-run"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "ed8c50cb"
+        },
+        {
+          "id": "02-home-real-reports",
+          "size": "S",
+          "depends_on": [
+            "01-reports-service/03-create-and-get-report"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "ef7cf783"
+        }
+      ]
+    }
+  ]
+}

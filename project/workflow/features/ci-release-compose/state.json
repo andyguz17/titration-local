@@ -1,0 +1,199 @@
+{
+  "feature": "ci-release-compose",
+  "title": "CI, release and the Compose stack",
+  "branch": "feat/ci-release-compose",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/ci-release-compose",
+  "pr": "https://github.com/HeliosSoftware/titration/pull/61",
+  "created": "2026-10-28",
+  "paused": {
+    "ticket": "03-ci-workflow/01-ci-check-and-build",
+    "reason": "GitHub Actions no arranca en HeliosSoftware/titration (repo PRIVADO): dos runs con startup_failure y cero jobs aunque el YAML es valido y las acciones existen. Hace falta que una persona con admin de la org mire https://github.com/HeliosSoftware/titration/actions/runs/40786551338 (el banner da la razon exacta) y, si es facturacion, habilite minutos de Actions para repos privados (Settings > Billing > Actions spending limit) o revise Settings > Actions > General del repo."
+  },
+  "epics": [
+    {
+      "id": "01-service-images",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-adr-and-repo-texts",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "f575aa0"
+        },
+        {
+          "id": "02-titration-image",
+          "size": "M",
+          "depends_on": [
+            "01-service-images/01-adr-and-repo-texts"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "39df56d"
+        },
+        {
+          "id": "03-ingest-image",
+          "size": "S",
+          "depends_on": [
+            "01-service-images/02-titration-image"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "fa364fd"
+        },
+        {
+          "id": "04-web-image",
+          "size": "M",
+          "depends_on": [
+            "01-service-images/01-adr-and-repo-texts"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "bc70452"
+        },
+        {
+          "id": "05-assistant-and-mcp-images",
+          "size": "M",
+          "depends_on": [
+            "01-service-images/01-adr-and-repo-texts"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "3a749f4"
+        }
+      ]
+    },
+    {
+      "id": "02-compose-stack",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-core-stack",
+          "size": "L",
+          "depends_on": [
+            "01-service-images/02-titration-image",
+            "01-service-images/03-ingest-image",
+            "01-service-images/04-web-image"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "83d8c8f"
+        },
+        {
+          "id": "02-python-runtime-in-compose",
+          "size": "M",
+          "depends_on": [
+            "02-compose-stack/01-core-stack"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "ad0e34f"
+        },
+        {
+          "id": "03-sample-and-assistant-profiles",
+          "size": "M",
+          "depends_on": [
+            "02-compose-stack/02-python-runtime-in-compose",
+            "01-service-images/05-assistant-and-mcp-images"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "7e314b4"
+        },
+        {
+          "id": "04-compose-readme-and-config-check",
+          "size": "S",
+          "depends_on": [
+            "02-compose-stack/03-sample-and-assistant-profiles"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "9806d01"
+        }
+      ]
+    },
+    {
+      "id": "03-ci-workflow",
+      "status": "in_progress",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-ci-check-and-build",
+          "size": "M",
+          "depends_on": [
+            "01-service-images/01-adr-and-repo-texts"
+          ],
+          "status": "failed",
+          "attempts": 2,
+          "last_failure": "run 40786551338 (pull_request, head a5c701d, actions pinned to SHAs) again ended in startup_failure with zero jobs; the YAML is valid and HIE's third-party actions run fine in the same org, so the cause is outside the file: titration is PRIVATE (HIE is PUBLIC) and private repos need paid Actions minutes, so an org spending limit of 0 or a missing payment method blocks runs at startup",
+          "commit": "f3e5d2c"
+        },
+        {
+          "id": "02-ci-tests",
+          "size": "L",
+          "depends_on": [
+            "03-ci-workflow/01-ci-check-and-build"
+          ],
+          "status": "validating",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "e8298b5"
+        },
+        {
+          "id": "03-ci-images-infra-artboards",
+          "size": "S",
+          "depends_on": [
+            "03-ci-workflow/02-ci-tests",
+            "02-compose-stack/04-compose-readme-and-config-check"
+          ],
+          "status": "validating",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "30dabd3"
+        }
+      ]
+    },
+    {
+      "id": "04-release-workflow",
+      "status": "in_progress",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-release-yml",
+          "size": "M",
+          "depends_on": [
+            "03-ci-workflow/03-ci-images-infra-artboards"
+          ],
+          "status": "validating",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "29f4eb7"
+        },
+        {
+          "id": "02-release-skill",
+          "size": "S",
+          "depends_on": [
+            "04-release-workflow/01-release-yml"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "a677f1d"
+        }
+      ]
+    }
+  ],
+  "closed": "2026-11-09"
+}

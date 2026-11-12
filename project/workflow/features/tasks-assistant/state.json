@@ -1,0 +1,188 @@
+{
+  "feature": "tasks-assistant",
+  "title": "The Assistant on tasks",
+  "branch": "feat/tasks-assistant",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/tasks-assistant",
+  "slot": 2,
+  "pr": null,
+  "closed": null,
+  "created": "2026-11-12",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-read-and-note",
+      "status": "in_progress",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-note-author-mark",
+          "size": "S",
+          "depends_on": [],
+          "status": "implemented",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "251ac1f0"
+        },
+        {
+          "id": "02-assistant-origin",
+          "size": "M",
+          "depends_on": [],
+          "status": "implemented",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "dfc6bf39"
+        },
+        {
+          "id": "03-mcp-task-tools",
+          "size": "M",
+          "depends_on": [
+            "01-read-and-note/01-note-author-mark",
+            "01-read-and-note/02-assistant-origin"
+          ],
+          "status": "implemented",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "ff45b8e2"
+        },
+        {
+          "id": "04-agent-instructions",
+          "size": "S",
+          "depends_on": [
+            "01-read-and-note/03-mcp-task-tools"
+          ],
+          "status": "in_progress",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        },
+        {
+          "id": "05-web-note-mark",
+          "size": "S",
+          "depends_on": [
+            "01-read-and-note/01-note-author-mark"
+          ],
+          "status": "in_progress",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        }
+      ]
+    },
+    {
+      "id": "02-item-sources",
+      "status": "todo",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-assistant-item-sources",
+          "size": "M",
+          "depends_on": [
+            "01-read-and-note/03-mcp-task-tools"
+          ],
+          "status": "todo",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        },
+        {
+          "id": "02-web-source-links",
+          "size": "S",
+          "depends_on": [
+            "02-item-sources/01-assistant-item-sources"
+          ],
+          "status": "todo",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        }
+      ]
+    },
+    {
+      "id": "03-confirmation-card",
+      "status": "todo",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-confirmation-presentation",
+          "size": "L",
+          "depends_on": [
+            "01-read-and-note/04-agent-instructions"
+          ],
+          "status": "todo",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        },
+        {
+          "id": "02-generic-card",
+          "size": "M",
+          "depends_on": [
+            "03-confirmation-card/01-confirmation-presentation"
+          ],
+          "status": "todo",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        },
+        {
+          "id": "03-web-from-assistant",
+          "size": "S",
+          "depends_on": [
+            "01-read-and-note/02-assistant-origin"
+          ],
+          "status": "todo",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        }
+      ]
+    },
+    {
+      "id": "04-entry-points",
+      "status": "todo",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-ask-to-add",
+          "size": "S",
+          "depends_on": [],
+          "status": "todo",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        },
+        {
+          "id": "02-do-it-with-the-assistant",
+          "size": "M",
+          "depends_on": [
+            "01-read-and-note/04-agent-instructions"
+          ],
+          "status": "todo",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        },
+        {
+          "id": "03-ask-bar-mod-enter",
+          "size": "S",
+          "depends_on": [
+            "03-confirmation-card/02-generic-card"
+          ],
+          "status": "todo",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        },
+        {
+          "id": "04-docs",
+          "size": "S",
+          "depends_on": [],
+          "status": "todo",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        }
+      ]
+    }
+  ]
+}

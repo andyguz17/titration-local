@@ -1,0 +1,156 @@
+{
+  "feature": "analysis-delete",
+  "title": "Delete an analysis from the library, by hand and through the Assistant",
+  "branch": "feat/analysis-delete",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/analysis-delete",
+  "slot": 2,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/171",
+  "closed": "2026-11-11",
+  "created": "2026-11-10",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-design",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-brief-and-artboards",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d23154f4"
+        },
+        {
+          "id": "02-publish-canvas",
+          "size": "S",
+          "depends_on": [
+            "01-design/01-brief-and-artboards"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        }
+      ]
+    },
+    {
+      "id": "02-service",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-delete-rules-and-preview",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "a2de784d"
+        },
+        {
+          "id": "02-delete-analysis",
+          "size": "L",
+          "depends_on": [
+            "02-service/01-delete-rules-and-preview"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "75cfbe31"
+        }
+      ]
+    },
+    {
+      "id": "03-by-hand",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-menu-item-reason",
+          "size": "S",
+          "depends_on": [
+            "01-design/01-brief-and-artboards"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d8dc04b2"
+        },
+        {
+          "id": "02-library-delete",
+          "size": "M",
+          "depends_on": [
+            "02-service/02-delete-analysis",
+            "03-by-hand/01-menu-item-reason"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "7374d3ef"
+        },
+        {
+          "id": "03-deleted-while-open",
+          "size": "S",
+          "depends_on": [
+            "03-by-hand/02-library-delete"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "3c6d5c24"
+        }
+      ]
+    },
+    {
+      "id": "04-assistant",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-mcp-tools",
+          "size": "M",
+          "depends_on": [
+            "02-service/02-delete-analysis"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "44aa5d1c"
+        },
+        {
+          "id": "02-assistant-instructions",
+          "size": "M",
+          "depends_on": [
+            "04-assistant/01-mcp-tools",
+            "03-by-hand/03-deleted-while-open"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "3741ca16"
+        }
+      ]
+    },
+    {
+      "id": "05-docs",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-matrix-roadmap-readmes",
+          "size": "S",
+          "depends_on": [
+            "04-assistant/02-assistant-instructions"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "cd2b7b53"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "feature": "health-version-and-fixes",
+  "title": "Aggregate health, version under the brand, add block from the list, origin-less Conversations",
+  "branch": "feat/health-version-and-fixes",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/health-version-and-fixes",
+  "slot": 1,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/157",
+  "closed": "2026-11-10",
+  "created": "2026-11-09",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-conversation-origin",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-assistant-origin-cleanup",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "93a0ddf1"
+        },
+        {
+          "id": "02-web-origin-guard",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "10a2764b"
+        }
+      ]
+    },
+    {
+      "id": "02-add-block",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-add-block-footer",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "8de7e43e"
+        },
+        {
+          "id": "02-analysis-brief-and-artboard",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "da48cf57"
+        }
+      ]
+    },
+    {
+      "id": "03-service-health",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-dotnet-health-version",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "14ffcd9d"
+        },
+        {
+          "id": "02-assistant-health-version",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "db6b5564"
+        },
+        {
+          "id": "03-aggregate-health",
+          "size": "L",
+          "depends_on": [
+            "03-service-health/01-dotnet-health-version",
+            "03-service-health/02-assistant-health-version"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "72185599"
+        },
+        {
+          "id": "04-public-health-route",
+          "size": "S",
+          "depends_on": [
+            "03-service-health/03-aggregate-health"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "dc08f9e9"
+        }
+      ]
+    },
+    {
+      "id": "04-brand-version",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-brand-version-line",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d7db1e52"
+        },
+        {
+          "id": "02-shell-brief-and-artboard",
+          "size": "S",
+          "depends_on": [
+            "04-brand-version/01-brand-version-line"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c1cde9c2"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "feature": "plan-feedback",
+  "title": "Plan feedback",
+  "branch": "feat/plan-feedback",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/plan-feedback",
+  "pr": "https://github.com/HeliosSoftware/titration/pull/103",
+  "created": "2026-11-03",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-rules-and-design",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-rules-amended",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "790d00d"
+        },
+        {
+          "id": "02-analysis-canvas-v25",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "a0603ff"
+        },
+        {
+          "id": "03-shell-canvas-v15",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "ff45bd1"
+        },
+        {
+          "id": "04-briefs-and-registry",
+          "size": "S",
+          "depends_on": [
+            "01-rules-and-design/02-analysis-canvas-v25",
+            "01-rules-and-design/03-shell-canvas-v15"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "7636587"
+        }
+      ]
+    },
+    {
+      "id": "02-trace-line",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-ui-trace-component",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "f9ac5db"
+        },
+        {
+          "id": "02-web-trace-for-every-turn",
+          "size": "M",
+          "depends_on": [
+            "02-trace-line/01-ui-trace-component"
+          ],
+          "status": "done",
+          "attempts": 2,
+          "last_failure": null,
+          "commit": "0497b2e"
+        },
+        {
+          "id": "03-web-trace-grouped-by-step",
+          "size": "S",
+          "depends_on": [
+            "02-trace-line/02-web-trace-for-every-turn"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "950b216"
+        }
+      ]
+    },
+    {
+      "id": "03-one-plan-card",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-ui-plan-step-spinner",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "f0a2b8c"
+        },
+        {
+          "id": "02-web-one-card-per-plan",
+          "size": "M",
+          "depends_on": [
+            "02-trace-line/02-web-trace-for-every-turn"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "0ae3aeb"
+        },
+        {
+          "id": "03-web-feedback-after-approve",
+          "size": "S",
+          "depends_on": [
+            "03-one-plan-card/02-web-one-card-per-plan"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "0ae3aeb"
+        },
+        {
+          "id": "04-web-asking-state",
+          "size": "S",
+          "depends_on": [
+            "03-one-plan-card/02-web-one-card-per-plan"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "7b5f1b3"
+        }
+      ]
+    }
+  ],
+  "closed": "2026-11-09"
+}

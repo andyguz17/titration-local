@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(gh pr close*)",
+      "Bash(gh issue close*)",
+      "Bash(gh issue delete*)",
+      "Bash(gh release delete*)"
+    ]
+  },
+  "model": "fable",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"/home/andres/.claude/hooks/file-guard.js\"",
+            "timeout": 10,
+            "statusMessage": "file-guard: checking for destructive operations"
+          }
+        ]
+      }
+    ]
+  },
+  "tui": "fullscreen",
+  "theme": "dark",
+  "agentPushNotifEnabled": true
+}

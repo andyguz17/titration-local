@@ -1,0 +1,150 @@
+{
+  "feature": "report-assistant",
+  "title": "Report assistant: the Assistant writes as a person would",
+  "branch": "feat/report-assistant",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/report-assistant",
+  "slot": 1,
+  "pr": null,
+  "closed": null,
+  "created": "2026-11-12",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-unsaved-changes",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-no-automatic-save",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "8c2305f7"
+        },
+        {
+          "id": "02-leave-guard",
+          "size": "S",
+          "depends_on": [
+            "01-unsaved-changes/01-no-automatic-save"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "06359b72"
+        }
+      ]
+    },
+    {
+      "id": "02-assistant-knows-the-report",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-report-queries-as-tools",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "986a53f5"
+        },
+        {
+          "id": "02-report-pages-and-context",
+          "size": "M",
+          "depends_on": [
+            "02-assistant-knows-the-report/01-report-queries-as-tools"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "14ca3a79"
+        }
+      ]
+    },
+    {
+      "id": "03-assistant-writes-under-a-plan",
+      "status": "in_progress",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-plan-steps-for-sections",
+          "size": "M",
+          "depends_on": [
+            "02-assistant-knows-the-report/02-report-pages-and-context"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "ab8356cf"
+        },
+        {
+          "id": "02-report-page-tools",
+          "size": "M",
+          "depends_on": [
+            "01-unsaved-changes/01-no-automatic-save",
+            "02-assistant-knows-the-report/02-report-pages-and-context"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "db9f7037"
+        },
+        {
+          "id": "03-draft-with-assistant",
+          "size": "M",
+          "depends_on": [
+            "03-assistant-writes-under-a-plan/01-plan-steps-for-sections",
+            "03-assistant-writes-under-a-plan/02-report-page-tools"
+          ],
+          "status": "implemented",
+          "attempts": 1,
+          "last_failure": "step 2: on a new report with four empty sections, Draft with assistant gave a Plan with 1 step (Section 1 only); expected one step per empty section (2 to 8 steps, every empty section when the report is empty). All other steps matched.",
+          "commit": "b5715d76"
+        }
+      ]
+    },
+    {
+      "id": "04-ask-about-a-selection",
+      "status": "in_progress",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-selection-kinds",
+          "size": "M",
+          "depends_on": [
+            "02-assistant-knows-the-report/02-report-pages-and-context"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "ba969077"
+        },
+        {
+          "id": "02-starters-by-kind",
+          "size": "S",
+          "depends_on": [
+            "04-ask-about-a-selection/01-selection-kinds",
+            "03-assistant-writes-under-a-plan/02-report-page-tools"
+          ],
+          "status": "validating",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "bd18c8e5"
+        },
+        {
+          "id": "03-conversations-marker",
+          "size": "M",
+          "depends_on": [
+            "04-ask-about-a-selection/01-selection-kinds"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "7f079a35"
+        }
+      ]
+    }
+  ]
+}

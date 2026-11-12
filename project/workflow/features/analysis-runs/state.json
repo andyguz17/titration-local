@@ -1,0 +1,296 @@
+{
+  "feature": "analysis-runs",
+  "title": "Analysis runs",
+  "branch": "feat/analysis-runs",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/analysis-runs",
+  "pr": "https://github.com/HeliosSoftware/titration/pull/30",
+  "created": "2026-10-22",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-hfs-and-views",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-hfs-in-aspire",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "26827c9"
+        },
+        {
+          "id": "02-fhir-load-cli",
+          "size": "M",
+          "depends_on": [
+            "01-hfs-and-views/01-hfs-in-aspire"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "89820d0"
+        },
+        {
+          "id": "03-hfs-views-adapter",
+          "size": "L",
+          "depends_on": [
+            "01-hfs-and-views/02-fhir-load-cli"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "18068f7"
+        },
+        {
+          "id": "04-data-segment-from-hfs",
+          "size": "M",
+          "depends_on": [
+            "01-hfs-and-views/03-hfs-views-adapter"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "db0cced"
+        }
+      ]
+    },
+    {
+      "id": "02-run-engine",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-adr-and-run-schema",
+          "size": "M",
+          "depends_on": [
+            "01-hfs-and-views/04-data-segment-from-hfs"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "5618b4a"
+        },
+        {
+          "id": "02-run-worker",
+          "size": "L",
+          "depends_on": [
+            "02-run-engine/01-adr-and-run-schema"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "bbac544"
+        },
+        {
+          "id": "03-query-blocks",
+          "size": "M",
+          "depends_on": [
+            "02-run-engine/02-run-worker"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "2824b22"
+        },
+        {
+          "id": "04-analysis-compute-runtime",
+          "size": "M",
+          "depends_on": [
+            "02-run-engine/01-adr-and-run-schema"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "c67a37b"
+        },
+        {
+          "id": "05-compute-chart-and-measure-blocks",
+          "size": "L",
+          "depends_on": [
+            "02-run-engine/03-query-blocks",
+            "02-run-engine/04-analysis-compute-runtime"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "30c27ac"
+        },
+        {
+          "id": "06-run-and-run-block-handlers",
+          "size": "M",
+          "depends_on": [
+            "02-run-engine/05-compute-chart-and-measure-blocks"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "c52f990"
+        }
+      ]
+    },
+    {
+      "id": "03-run-in-the-editor",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-parameters-in-place",
+          "size": "M",
+          "depends_on": [
+            "02-run-engine/06-run-and-run-block-handlers"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "236c386"
+        },
+        {
+          "id": "02-run-and-progress",
+          "size": "M",
+          "depends_on": [
+            "03-run-in-the-editor/01-parameters-in-place"
+          ],
+          "status": "done",
+          "attempts": 2,
+          "last_failure": null,
+          "commit": "0248b1f"
+        },
+        {
+          "id": "03-results-and-source-line",
+          "size": "M",
+          "depends_on": [
+            "03-run-in-the-editor/02-run-and-progress"
+          ],
+          "status": "done",
+          "attempts": 2,
+          "last_failure": null,
+          "commit": "3c4beeb"
+        },
+        {
+          "id": "04-block-error-state",
+          "size": "S",
+          "depends_on": [
+            "03-run-in-the-editor/03-results-and-source-line"
+          ],
+          "status": "done",
+          "attempts": 2,
+          "last_failure": null,
+          "commit": "0e1bcc4"
+        }
+      ]
+    },
+    {
+      "id": "04-runs-segment",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-runs-list-and-detail-api",
+          "size": "M",
+          "depends_on": [
+            "02-run-engine/06-run-and-run-block-handlers"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "b119059"
+        },
+        {
+          "id": "02-runs-segment-pages",
+          "size": "M",
+          "depends_on": [
+            "04-runs-segment/01-runs-list-and-detail-api",
+            "03-run-in-the-editor/04-block-error-state"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "da0a267"
+        },
+        {
+          "id": "03-re-run-and-download",
+          "size": "M",
+          "depends_on": [
+            "04-runs-segment/02-runs-segment-pages"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "6c6954c"
+        }
+      ]
+    },
+    {
+      "id": "05-schedule-and-home",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-schedule-firing",
+          "size": "M",
+          "depends_on": [
+            "04-runs-segment/03-re-run-and-download"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "9884149"
+        },
+        {
+          "id": "02-home-reads-runs",
+          "size": "M",
+          "depends_on": [
+            "05-schedule-and-home/01-schedule-firing"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "f9de381"
+        }
+      ]
+    },
+    {
+      "id": "06-profile-and-pseudonyms",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-view-profile",
+          "size": "M",
+          "depends_on": [
+            "05-schedule-and-home/02-home-reads-runs"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "b890b83"
+        },
+        {
+          "id": "02-break-down-by-this",
+          "size": "M",
+          "depends_on": [
+            "06-profile-and-pseudonyms/01-view-profile"
+          ],
+          "status": "done",
+          "attempts": 2,
+          "last_failure": null,
+          "commit": "e79d8b2"
+        },
+        {
+          "id": "03-pseudonym-scope-and-dark",
+          "size": "S",
+          "depends_on": [
+            "06-profile-and-pseudonyms/02-break-down-by-this"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "b4e03cd"
+        }
+      ]
+    }
+  ],
+  "closed": "2026-11-09"
+}

@@ -1,0 +1,249 @@
+{
+  "feature": "analysis-versions",
+  "title": "Analysis versions",
+  "branch": "feat/analysis-versions",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/analysis-versions",
+  "pr": "https://github.com/HeliosSoftware/titration/pull/32",
+  "created": "2026-10-23",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-versions-in-the-service",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-versions-schema-and-save",
+          "size": "L",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "56f0cbf"
+        },
+        {
+          "id": "02-list-and-get-with-diff",
+          "size": "M",
+          "depends_on": [
+            "01-versions-in-the-service/01-versions-schema-and-save"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "594a1a5"
+        },
+        {
+          "id": "03-restore-version",
+          "size": "M",
+          "depends_on": [
+            "01-versions-in-the-service/02-list-and-get-with-diff"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "e348585"
+        },
+        {
+          "id": "04-runs-record-the-version",
+          "size": "S",
+          "depends_on": [
+            "01-versions-in-the-service/01-versions-schema-and-save"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "4bb43f4"
+        }
+      ]
+    },
+    {
+      "id": "02-history-segment",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-save-version-in-the-head",
+          "size": "M",
+          "depends_on": [
+            "01-versions-in-the-service/01-versions-schema-and-save"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "544e855"
+        },
+        {
+          "id": "02-history-list-and-detail",
+          "size": "M",
+          "depends_on": [
+            "01-versions-in-the-service/02-list-and-get-with-diff",
+            "02-history-segment/01-save-version-in-the-head"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "3ca7fdd"
+        },
+        {
+          "id": "03-open-read-only",
+          "size": "M",
+          "depends_on": [
+            "02-history-segment/02-history-list-and-detail"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "3e96a17"
+        },
+        {
+          "id": "04-confirm-box-in-ui",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "26bcb6a"
+        },
+        {
+          "id": "05-restore-with-confirmation",
+          "size": "S",
+          "depends_on": [
+            "01-versions-in-the-service/03-restore-version",
+            "02-history-segment/02-history-list-and-detail",
+            "02-history-segment/04-confirm-box-in-ui"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "ed402f7"
+        }
+      ]
+    },
+    {
+      "id": "03-publish-and-deprecate-in-the-service",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-lifecycle-three-states",
+          "size": "S",
+          "depends_on": [
+            "01-versions-in-the-service/01-versions-schema-and-save"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "4579185"
+        },
+        {
+          "id": "02-publish-checks",
+          "size": "M",
+          "depends_on": [
+            "01-versions-in-the-service/02-list-and-get-with-diff",
+            "01-versions-in-the-service/04-runs-record-the-version",
+            "03-publish-and-deprecate-in-the-service/01-lifecycle-three-states"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "d34d5dc"
+        },
+        {
+          "id": "03-publish-version",
+          "size": "M",
+          "depends_on": [
+            "03-publish-and-deprecate-in-the-service/02-publish-checks"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "068a2ff"
+        },
+        {
+          "id": "04-deprecate-analysis",
+          "size": "M",
+          "depends_on": [
+            "03-publish-and-deprecate-in-the-service/03-publish-version"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "3b20700"
+        }
+      ]
+    },
+    {
+      "id": "04-publish-page-badge-and-banner",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-publish-page",
+          "size": "M",
+          "depends_on": [
+            "03-publish-and-deprecate-in-the-service/03-publish-version",
+            "02-history-segment/02-history-list-and-detail"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "05e77fa"
+        },
+        {
+          "id": "02-deprecate-banner-and-read-only",
+          "size": "M",
+          "depends_on": [
+            "03-publish-and-deprecate-in-the-service/04-deprecate-analysis",
+            "04-publish-page-badge-and-banner/01-publish-page",
+            "02-history-segment/04-confirm-box-in-ui"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "7b11fac"
+        },
+        {
+          "id": "03-badge-and-document-default",
+          "size": "S",
+          "depends_on": [
+            "03-publish-and-deprecate-in-the-service/01-lifecycle-three-states",
+            "04-publish-page-badge-and-banner/01-publish-page"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "dae4cf2"
+        }
+      ]
+    },
+    {
+      "id": "05-ai-summary-of-changes",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-prompts-store-and-run-endpoint",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "cc4261a"
+        },
+        {
+          "id": "02-titration-requests-the-summary",
+          "size": "M",
+          "depends_on": [
+            "05-ai-summary-of-changes/01-prompts-store-and-run-endpoint",
+            "01-versions-in-the-service/03-restore-version",
+            "02-history-segment/02-history-list-and-detail"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "361f5ec"
+        }
+      ]
+    }
+  ]
+}

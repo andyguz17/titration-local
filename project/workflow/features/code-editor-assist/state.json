@@ -1,0 +1,259 @@
+{
+  "feature": "code-editor-assist",
+  "title": "Code editor: format, problems, suggestions and palette",
+  "branch": "feat/code-editor-assist",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/code-editor-assist",
+  "slot": 4,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/188",
+  "closed": "2026-11-11",
+  "created": "2026-11-10",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-design-fold",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-code-service-adr",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "0e173644"
+        },
+        {
+          "id": "02-fold-canvas-and-brief",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "2170b154"
+        }
+      ]
+    },
+    {
+      "id": "02-code-service-format",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-code-tools-environment",
+          "size": "L",
+          "depends_on": [
+            "01-design-fold/01-code-service-adr"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "2ccd9462"
+        },
+        {
+          "id": "02-format-endpoint",
+          "size": "M",
+          "depends_on": [
+            "02-code-service-format/01-code-tools-environment"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "48978f2e"
+        }
+      ]
+    },
+    {
+      "id": "03-assistant-deliveries-formatted",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-page-tool-formats",
+          "size": "M",
+          "depends_on": [
+            "02-code-service-format/02-format-endpoint"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c0b6c295"
+        },
+        {
+          "id": "02-mcp-tools-format",
+          "size": "M",
+          "depends_on": [
+            "02-code-service-format/02-format-endpoint"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d498a7ec"
+        },
+        {
+          "id": "03-seeded-samples-formatted",
+          "size": "S",
+          "depends_on": [
+            "02-code-service-format/02-format-endpoint"
+          ],
+          "status": "done",
+          "attempts": 2,
+          "last_failure": null,
+          "commit": "8e3fe4c5"
+        }
+      ]
+    },
+    {
+      "id": "04-format-in-the-editor",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-format-action-component",
+          "size": "M",
+          "depends_on": [
+            "01-design-fold/02-fold-canvas-and-brief"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "7abc1694"
+        },
+        {
+          "id": "02-format-wired-in-pages",
+          "size": "M",
+          "depends_on": [
+            "04-format-in-the-editor/01-format-action-component",
+            "02-code-service-format/02-format-endpoint"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "23f1dfdb"
+        }
+      ]
+    },
+    {
+      "id": "05-palette-and-editing-help",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-palette-nine-roles",
+          "size": "M",
+          "depends_on": [
+            "01-design-fold/02-fold-canvas-and-brief"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "90ea41b6"
+        },
+        {
+          "id": "02-editing-help",
+          "size": "M",
+          "depends_on": [
+            "05-palette-and-editing-help/01-palette-nine-roles"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "799ae863"
+        }
+      ]
+    },
+    {
+      "id": "06-problems-in-the-code",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-diagnose-syntax-endpoint",
+          "size": "L",
+          "depends_on": [
+            "02-code-service-format/01-code-tools-environment"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "4f431cd9"
+        },
+        {
+          "id": "02-diagnose-resources",
+          "size": "M",
+          "depends_on": [
+            "06-problems-in-the-code/01-diagnose-syntax-endpoint"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "47e20b95"
+        },
+        {
+          "id": "03-problems-component",
+          "size": "M",
+          "depends_on": [
+            "05-palette-and-editing-help/02-editing-help"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "e3577680"
+        },
+        {
+          "id": "04-problems-wired-with-actions",
+          "size": "M",
+          "depends_on": [
+            "06-problems-in-the-code/02-diagnose-resources",
+            "06-problems-in-the-code/03-problems-component"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "f3c0b01a"
+        }
+      ]
+    },
+    {
+      "id": "07-suggestions",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-suggestions-endpoint",
+          "size": "M",
+          "depends_on": [
+            "06-problems-in-the-code/02-diagnose-resources"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "3f4150c4"
+        },
+        {
+          "id": "02-suggestions-in-the-editor",
+          "size": "M",
+          "depends_on": [
+            "07-suggestions/01-suggestions-endpoint",
+            "06-problems-in-the-code/03-problems-component"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "0f1a6b2b"
+        },
+        {
+          "id": "03-docs-and-roadmap",
+          "size": "S",
+          "depends_on": [
+            "07-suggestions/02-suggestions-in-the-editor"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "7e30edfc"
+        }
+      ]
+    }
+  ]
+}

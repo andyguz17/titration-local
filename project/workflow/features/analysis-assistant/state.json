@@ -1,0 +1,313 @@
+{
+  "feature": "analysis-assistant",
+  "title": "Analysis assistant",
+  "branch": "feat/analysis-assistant",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/analysis-assistant",
+  "pr": "https://github.com/HeliosSoftware/titration/pull/36",
+  "created": "2026-10-24",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-agent-knowledge",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-page-context-every-turn",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "f0d9e98"
+        },
+        {
+          "id": "02-skills-by-page-and-on-demand",
+          "size": "M",
+          "depends_on": [
+            "01-agent-knowledge/01-page-context-every-turn"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d85b781"
+        },
+        {
+          "id": "03-deferred-tools-and-search",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d97776e"
+        },
+        {
+          "id": "04-agents-declared-in-files",
+          "size": "L",
+          "depends_on": [
+            "01-agent-knowledge/02-skills-by-page-and-on-demand",
+            "01-agent-knowledge/03-deferred-tools-and-search"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c871f04"
+        },
+        {
+          "id": "05-knowledge-content",
+          "size": "M",
+          "depends_on": [
+            "01-agent-knowledge/04-agents-declared-in-files"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "8a571cc"
+        },
+        {
+          "id": "06-prompt-caching",
+          "size": "S",
+          "depends_on": [
+            "01-agent-knowledge/03-deferred-tools-and-search"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "75f5dbe"
+        },
+        {
+          "id": "07-retire-sample-commands",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "bece2f9"
+        }
+      ]
+    },
+    {
+      "id": "02-mcp-tools",
+      "status": "in_progress",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-mcp-foundation",
+          "size": "M",
+          "depends_on": [],
+          "status": "failed",
+          "attempts": 0,
+          "last_failure": "manual validation failed: S3 A write through the Assistant, confirmed: observed after Accept no create call; the Assistant asked for the period end date because it has no clock; in the next turn titration_create_analysis_from_template failed with 'The tool reported an error' (source local) before search_tools re-found it and the mcp call then succeeded",
+          "commit": "8d8af4e"
+        },
+        {
+          "id": "02-titration-library-and-block-tools",
+          "size": "L",
+          "depends_on": [
+            "02-mcp-tools/01-mcp-foundation"
+          ],
+          "status": "failed",
+          "attempts": 0,
+          "last_failure": "manual validation failed: S3 A write through the Assistant, confirmed: observed after Accept no create call; the Assistant asked for the period end date because it has no clock; in the next turn titration_create_analysis_from_template failed with 'The tool reported an error' (source local) before search_tools re-found it and the mcp call then succeeded",
+          "commit": "b527634"
+        },
+        {
+          "id": "03-titration-runs-views-and-versions-tools",
+          "size": "M",
+          "depends_on": [
+            "02-mcp-tools/01-mcp-foundation"
+          ],
+          "status": "failed",
+          "attempts": 0,
+          "last_failure": "manual validation failed: S3 A write through the Assistant, confirmed: observed after Accept no create call; the Assistant asked for the period end date because it has no clock; in the next turn titration_create_analysis_from_template failed with 'The tool reported an error' (source local) before search_tools re-found it and the mcp call then succeeded",
+          "commit": "e7eee10"
+        },
+        {
+          "id": "04-hfs-read-tools",
+          "size": "M",
+          "depends_on": [
+            "02-mcp-tools/01-mcp-foundation"
+          ],
+          "status": "failed",
+          "attempts": 0,
+          "last_failure": "manual validation failed: S3 A write through the Assistant, confirmed: observed after Accept no create call; the Assistant asked for the period end date because it has no clock; in the next turn titration_create_analysis_from_template failed with 'The tool reported an error' (source local) before search_tools re-found it and the mcp call then succeeded",
+          "commit": "e5894a3"
+        },
+        {
+          "id": "05-assistant-mcp-per-turn-and-apphost",
+          "size": "M",
+          "depends_on": [
+            "01-agent-knowledge/03-deferred-tools-and-search",
+            "02-mcp-tools/02-titration-library-and-block-tools"
+          ],
+          "status": "failed",
+          "attempts": 0,
+          "last_failure": "manual validation failed: S3 A write through the Assistant, confirmed: observed after Accept no create call; the Assistant asked for the period end date because it has no clock; in the next turn titration_create_analysis_from_template failed with 'The tool reported an error' (source local) before search_tools re-found it and the mcp call then succeeded",
+          "commit": "956626c"
+        },
+        {
+          "id": "06-clinical-draft-provenance",
+          "size": "M",
+          "depends_on": [
+            "02-mcp-tools/02-titration-library-and-block-tools"
+          ],
+          "status": "failed",
+          "attempts": 0,
+          "last_failure": "manual validation failed: S3 A write through the Assistant, confirmed: observed after Accept no create call; the Assistant asked for the period end date because it has no clock; in the next turn titration_create_analysis_from_template failed with 'The tool reported an error' (source local) before search_tools re-found it and the mcp call then succeeded",
+          "commit": "834d6e0"
+        }
+      ]
+    },
+    {
+      "id": "03-client-tools-and-confirmations",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-client-tool-pause-and-resume",
+          "size": "L",
+          "depends_on": [
+            "01-agent-knowledge/01-page-context-every-turn"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "8aa094f"
+        },
+        {
+          "id": "02-confirmation-as-a-pause",
+          "size": "M",
+          "depends_on": [
+            "03-client-tools-and-confirmations/01-client-tool-pause-and-resume"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "e9a46d1"
+        },
+        {
+          "id": "03-web-client-tool-registry-and-action-lines",
+          "size": "M",
+          "depends_on": [
+            "03-client-tools-and-confirmations/02-confirmation-as-a-pause"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "e6739f6"
+        },
+        {
+          "id": "04-shell-describe-page-and-navigate",
+          "size": "M",
+          "depends_on": [
+            "03-client-tools-and-confirmations/03-web-client-tool-registry-and-action-lines"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "6bd5038"
+        },
+        {
+          "id": "05-decision-records",
+          "size": "S",
+          "depends_on": [
+            "03-client-tools-and-confirmations/02-confirmation-as-a-pause"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "8adcd19"
+        }
+      ]
+    },
+    {
+      "id": "04-assistant-in-analysis",
+      "status": "in_progress",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-ask-entry-points-and-on-this-analysis",
+          "size": "M",
+          "depends_on": [
+            "01-agent-knowledge/01-page-context-every-turn"
+          ],
+          "status": "failed",
+          "attempts": 0,
+          "last_failure": "manual validation failed: S2 Create and get block 2 offered: observed after Accept the Assistant did not create; it said it cannot see today's date and asked for the period end date (twice, then wanted yyyy-MM-dd); after Accept no working line or Thinking showed, text just kept appending; on the follow-up turns the step titration_create_analysis_from_template failed first with 'The tool reported an error' (source local, 1 ms) before search_tools found it again; only with a typed date did it create and open the analysis",
+          "commit": "9f6d92e"
+        },
+        {
+          "id": "02-analysis-client-tools",
+          "size": "L",
+          "depends_on": [
+            "03-client-tools-and-confirmations/04-shell-describe-page-and-navigate"
+          ],
+          "status": "failed",
+          "attempts": 0,
+          "last_failure": "manual validation failed: S2 Create and get block 2 offered: observed after Accept the Assistant did not create; it said it cannot see today's date and asked for the period end date (twice, then wanted yyyy-MM-dd); after Accept no working line or Thinking showed, text just kept appending; on the follow-up turns the step titration_create_analysis_from_template failed first with 'The tool reported an error' (source local, 1 ms) before search_tools found it again; only with a typed date did it create and open the analysis",
+          "commit": "b03b8fc"
+        },
+        {
+          "id": "03-block-authoring-skills-and-agent",
+          "size": "M",
+          "depends_on": [
+            "01-agent-knowledge/05-knowledge-content",
+            "02-mcp-tools/05-assistant-mcp-per-turn-and-apphost",
+            "04-assistant-in-analysis/02-analysis-client-tools"
+          ],
+          "status": "failed",
+          "attempts": 0,
+          "last_failure": "manual validation failed: S2 Create and get block 2 offered: observed after Accept the Assistant did not create; it said it cannot see today's date and asked for the period end date (twice, then wanted yyyy-MM-dd); after Accept no working line or Thinking showed, text just kept appending; on the follow-up turns the step titration_create_analysis_from_template failed first with 'The tool reported an error' (source local, 1 ms) before search_tools found it again; only with a typed date did it create and open the analysis",
+          "commit": "2d8f873"
+        },
+        {
+          "id": "04-create-from-the-conversation-and-block-2",
+          "size": "M",
+          "depends_on": [
+            "04-assistant-in-analysis/03-block-authoring-skills-and-agent"
+          ],
+          "status": "failed",
+          "attempts": 0,
+          "last_failure": "manual validation failed: S2 Create and get block 2 offered: observed after Accept the Assistant did not create; it said it cannot see today's date and asked for the period end date (twice, then wanted yyyy-MM-dd); after Accept no working line or Thinking showed, text just kept appending; on the follow-up turns the step titration_create_analysis_from_template failed first with 'The tool reported an error' (source local, 1 ms) before search_tools found it again; only with a typed date did it create and open the analysis",
+          "commit": "eef20ad"
+        },
+        {
+          "id": "05-fix-a-failed-block",
+          "size": "S",
+          "depends_on": [
+            "04-assistant-in-analysis/03-block-authoring-skills-and-agent"
+          ],
+          "status": "failed",
+          "attempts": 0,
+          "last_failure": "manual validation failed: S2 Create and get block 2 offered: observed after Accept the Assistant did not create; it said it cannot see today's date and asked for the period end date (twice, then wanted yyyy-MM-dd); after Accept no working line or Thinking showed, text just kept appending; on the follow-up turns the step titration_create_analysis_from_template failed first with 'The tool reported an error' (source local, 1 ms) before search_tools found it again; only with a typed date did it create and open the analysis",
+          "commit": "7bd1fa6"
+        },
+        {
+          "id": "06-confirmed-actions-versions-and-publish",
+          "size": "M",
+          "depends_on": [
+            "04-assistant-in-analysis/02-analysis-client-tools",
+            "02-mcp-tools/05-assistant-mcp-per-turn-and-apphost"
+          ],
+          "status": "failed",
+          "attempts": 0,
+          "last_failure": "manual validation failed: S2 Create and get block 2 offered: observed after Accept the Assistant did not create; it said it cannot see today's date and asked for the period end date (twice, then wanted yyyy-MM-dd); after Accept no working line or Thinking showed, text just kept appending; on the follow-up turns the step titration_create_analysis_from_template failed first with 'The tool reported an error' (source local, 1 ms) before search_tools found it again; only with a typed date did it create and open the analysis",
+          "commit": "57ac439"
+        },
+        {
+          "id": "07-tool-call-logs",
+          "size": "S",
+          "depends_on": [
+            "02-mcp-tools/05-assistant-mcp-per-turn-and-apphost",
+            "03-client-tools-and-confirmations/03-web-client-tool-registry-and-action-lines"
+          ],
+          "status": "failed",
+          "attempts": 0,
+          "last_failure": "manual validation failed: S2 Create and get block 2 offered: observed after Accept the Assistant did not create; it said it cannot see today's date and asked for the period end date (twice, then wanted yyyy-MM-dd); after Accept no working line or Thinking showed, text just kept appending; on the follow-up turns the step titration_create_analysis_from_template failed first with 'The tool reported an error' (source local, 1 ms) before search_tools found it again; only with a typed date did it create and open the analysis",
+          "commit": "3711d8e"
+        }
+      ]
+    }
+  ],
+  "closed": "2026-11-09"
+}

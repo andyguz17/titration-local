@@ -1,0 +1,95 @@
+{
+  "feature": "web-responsiveness",
+  "title": "Web stays responsive while the Assistant streams and while code is edited",
+  "branch": "feat/web-responsiveness",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/web-responsiveness",
+  "slot": 3,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/155",
+  "closed": null,
+  "created": "2026-11-09",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-conversation-stays-responsive",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-ui-rich-text-incremental",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d791fb9d"
+        },
+        {
+          "id": "02-web-stream-batching",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "284db328"
+        },
+        {
+          "id": "03-web-turn-isolation",
+          "size": "S",
+          "depends_on": [
+            "01-conversation-stays-responsive/01-ui-rich-text-incremental"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "cdbc93ef"
+        },
+        {
+          "id": "04-web-dock-persist-on-change",
+          "size": "S",
+          "depends_on": [
+            "01-conversation-stays-responsive/02-web-stream-batching",
+            "01-conversation-stays-responsive/03-web-turn-isolation"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "690b1068"
+        }
+      ]
+    },
+    {
+      "id": "02-analysis-page-stays-responsive",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-web-block-list-isolation",
+          "size": "L",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "86107c7e"
+        }
+      ]
+    },
+    {
+      "id": "03-typing-renders-only-the-editor",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-web-keystroke-isolation",
+          "size": "M",
+          "depends_on": [
+            "02-analysis-page-stays-responsive/01-web-block-list-isolation"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "49cdf1d6"
+        }
+      ]
+    }
+  ]
+}

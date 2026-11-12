@@ -1,0 +1,57 @@
+{
+  "feature": "ci-minutes",
+  "title": "CI minutes: one workflow by area, nothing on main, verified releases",
+  "branch": "chore/ci-minutes",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/ci-minutes",
+  "pr": "https://github.com/HeliosSoftware/titration/pull/94",
+  "created": "2026-11-03",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-ci-by-area",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-ci-workflow",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "435ad6d"
+        },
+        {
+          "id": "02-release-verify",
+          "size": "S",
+          "depends_on": [
+            "01-ci-by-area/01-ci-workflow"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "5ed86d9"
+        }
+      ]
+    },
+    {
+      "id": "02-docs-tell-the-truth",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-repo-texts",
+          "size": "M",
+          "depends_on": [
+            "01-ci-by-area/01-ci-workflow"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "5fd8a21"
+        }
+      ]
+    }
+  ],
+  "closed": "2026-11-09"
+}

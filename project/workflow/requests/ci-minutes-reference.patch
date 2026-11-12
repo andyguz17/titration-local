@@ -1,0 +1,996 @@
+diff --git a/.agents/skills/pre-push/SKILL.md b/.agents/skills/pre-push/SKILL.md
+index e6f8900..b7b47df 100644
+--- a/.agents/skills/pre-push/SKILL.md
++++ b/.agents/skills/pre-push/SKILL.md
+@@ -5,7 +5,7 @@ description: Run everything that must be green before pushing or opening a pull
+ 
+ # Pre-push
+ 
+-Nobody, person or agent, pushes something that breaks the repo. CI runs the same checks on GitHub, split into four workflows by area (ADR 0023); this is the local gate before pushing, and it runs from the repo root.
++Nobody, person or agent, pushes something that breaks the repo. CI runs the same checks on GitHub, but only for the areas a pull request touches, and the release runs them all again before publishing (ADR 0023); this is the local gate before pushing, and it runs from the repo root.
+ 
+ ## Always
+ 
+@@ -27,7 +27,7 @@ pnpm install --frozen-lockfile && pnpm check && pnpm test && pnpm build
+ 
+ | Area | Also run |
+ |---|---|
+-| `infra/compose/**` | `docker compose -f infra/compose/compose.yaml config -q` with the five `*_PASSWORD` variables and `DOCKER_GID` set to placeholders in the environment, the same check `images.yml` runs. |
++| `infra/compose/**` | `docker compose -f infra/compose/compose.yaml config -q` with the five `*_PASSWORD` variables and `DOCKER_GID` set to placeholders in the environment, the same check the `compose` job of `ci.yml` runs. |
+ | `docs/design/mockups/**` | `python -I docs/design/mockups/check_dc.py <folder>` for each changed module folder |
+ | `apphost/**`, a new or moved workspace, a port change | `cd apphost && aspire run`: every resource reaches Running and `/health` endpoints answer; then stop it |
+ | `services/mcp/**` | `pnpm --filter @titration/mcp check` (build with warnings as errors) |
+diff --git a/.agents/skills/release/SKILL.md b/.agents/skills/release/SKILL.md
+index 9a378a6..f07b210 100644
+--- a/.agents/skills/release/SKILL.md
++++ b/.agents/skills/release/SKILL.md
+@@ -10,7 +10,7 @@ The procedure is [RELEASING.md](../../../RELEASING.md) at the repo root: precond
+ ## What an agent adds
+ 
+ - **Confirm the version with the person before pushing the tag.** A pushed tag publishes a Release that others can download and, without a `-`, deploys it to `titration.heliossoftware.com`; propose the version (from `git ls-remote --tags origin` and the merged changes) and wait for a yes.
+-- **Stop on red.** If the `Web`, `Services`, `Packages`, `Images` and `Infra` runs of the `main` head commit are not all `success`, report it and stop; do not tag around it.
++- **Stop on red.** Nothing runs on `main` after a merge: the release workflow runs the whole CI (`verify`) on the tagged commit before it builds anything, and a red `verify` publishes nothing. Report it and stop; do not tag around it, fix through a pull request. The rehearsal tag is the way to try a release without deploying.
+ - **Push only the tag, by name.** Never `git push --tags`, never anything to `main` (rule 19).
+ - **Wait with `gh run watch <id>`**, not by polling; a non-zero exit means the run failed (RELEASING.md, "If the Release Failed").
+ - **Ask before deleting a Release.** `gh release delete --cleanup-tag` removes published files; confirm first, and say whether anyone may have downloaded them so the person can decide to reuse the version or take the next one.
+diff --git a/.agents/skills/repo-hygiene/SKILL.md b/.agents/skills/repo-hygiene/SKILL.md
+index 4e6fb0a..9acdbfb 100644
+--- a/.agents/skills/repo-hygiene/SKILL.md
++++ b/.agents/skills/repo-hygiene/SKILL.md
+@@ -18,8 +18,8 @@ The structure is fixed in `AGENTS.md` and `README.md`. This skill is the checkli
+ 
+ ## Adding infrastructure
+ 
+-- The stack for a host is `infra/compose/` (`compose.yaml`, `.env.example`, README). A new deployable gets its service there, its image job in `images.yml` and its row in the compose README in the same change. The one deploy is the product stack's, in `release.yml` (ADR 0025); no deploy scripts in the repo.
+-- `docker compose -f infra/compose/compose.yaml config -q` before committing (placeholders for the password variables and `DOCKER_GID`, as `images.yml` does). Never commit a `.env`; settings live in GitHub secrets and variables (ADR 0025).
++- The stack for a host is `infra/compose/` (`compose.yaml`, `.env.example`, README). A new deployable gets its service there, its image in the `image` matrix of `ci.yml` and `release.yml` and its row in the compose README in the same change. The one deploy is the product stack's, in `release.yml` (ADR 0025); no deploy scripts in the repo.
++- `docker compose -f infra/compose/compose.yaml config -q` before committing (placeholders for the password variables and `DOCKER_GID`, as the `compose` job of `ci.yml` does). Never commit a `.env`; settings live in GitHub secrets and variables (ADR 0025).
+ 
+ ## Adding documentation
+ 
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+new file mode 100644
+index 0000000..56cc0ed
+--- /dev/null
++++ b/.github/workflows/ci.yml
+@@ -0,0 +1,313 @@
++# CI for a pull request: the `changes` job looks at the files the pull request
++# touches and only the areas they affect run, each as one job that installs
++# once, checks, builds and tests. Nothing runs on a push to `main`: the merged
++# commit was green on its pull request, and the release verifies everything
++# again before it builds an image (ADR 0023, amendment 2026-11-03).
++#
++# The images are built here only when a Dockerfile or what it copies changed;
++# the release builds and smokes every image on the tag. A job that does not run
++# reports `skipped`, which a required status check accepts, so the area jobs
++# can be the required checks of `main` without a summary job.
++#
++# `workflow_call` lets the release run every area with no path filter;
++# `workflow_dispatch` does the same by hand on any branch.
++name: CI
++
++on:
++  pull_request:
++  workflow_call:
++    inputs:
++      images:
++        description: Also build and smoke the five images and the runtime images.
++        type: boolean
++        default: false
++  workflow_dispatch:
++    inputs:
++      images:
++        description: Also build and smoke the five images and the runtime images.
++        type: boolean
++        default: true
++
++permissions:
++  contents: read
++
++# A new push to the same ref makes the running result stale.
++concurrency:
++  group: ci-${{ github.ref }}
++  cancel-in-progress: true
++
++jobs:
++  # On a pull request, which areas the changed files touch (the filters below).
++  # On any other event every area runs; the images only when asked.
++  changes:
++    name: changes
++    runs-on: ubuntu-24.04
++    timeout-minutes: 5
++    permissions:
++      contents: read
++      pull-requests: read
++    outputs:
++      web: ${{ github.event_name != 'pull_request' || steps.filter.outputs.web == 'true' }}
++      titration: ${{ github.event_name != 'pull_request' || steps.filter.outputs.titration == 'true' }}
++      ingest: ${{ github.event_name != 'pull_request' || steps.filter.outputs.ingest == 'true' }}
++      mcp-assistant: ${{ github.event_name != 'pull_request' || steps.filter.outputs.mcp-assistant == 'true' }}
++      packages: ${{ github.event_name != 'pull_request' || steps.filter.outputs.packages == 'true' }}
++      compose: ${{ github.event_name != 'pull_request' || steps.filter.outputs.compose == 'true' }}
++      images: ${{ github.event_name == 'pull_request' && steps.filter.outputs.images == 'true' || github.event_name != 'pull_request' && inputs.images == true }}
++    steps:
++      # Reads the pull request's files through the API; no checkout needed.
++      - if: github.event_name == 'pull_request'
++        id: filter
++        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
++        with:
++          filters: |
++            # Files every workspace builds from.
++            shared: &shared
++              - package.json
++              - pnpm-lock.yaml
++              - pnpm-workspace.yaml
++              - turbo.json
++              - .nvmrc
++              - .github/workflows/ci.yml
++              - .github/actions/setup/**
++            # The web SDK is generated from the Titration API's OpenAPI document.
++            web:
++              - *shared
++              - apps/web/**
++              - apps/mvp/**
++              - packages/ui/**
++              - services/titration/**
++            # titration's tests build ingest, the transform runtime image and the corpus.
++            titration:
++              - *shared
++              - services/titration/**
++              - services/ingest/**
++              - services/ServiceDefaults/**
++              - packages/titration-transforms/**
++              - packages/ui/schemas/**
++              - apphost/**
++            # ingest builds Titration.Validation and its host tests read the Compose stack and the workflows.
++            ingest:
++              - *shared
++              - services/ingest/**
++              - services/ServiceDefaults/**
++              - services/titration/Directory.Build.props
++              - services/titration/Titration.Validation/**
++              - apphost/**
++              - infra/compose/**
++              - .github/workflows/release.yml
++            # mcp generates its client from titration's OpenAPI document; the assistant is JavaScript only.
++            mcp-assistant:
++              - *shared
++              - services/**
++              - packages/ui/schemas/**
++              - packages/titration-transforms/pyproject.toml
++            packages:
++              - *shared
++              - packages/fhir-load/**
++              - packages/titration-transforms/**
++            # The Compose model and the two runtime images it builds.
++            compose:
++              - .github/workflows/ci.yml
++              - infra/compose/**
++              - apphost/python-runtime.compose.yaml
++              - apphost/python_runtime_setup.py
++              - apphost/python-runtime.release.json
++              - services/titration/Titration.Infrastructure/Analyses/Runtime/**
++              - services/titration/Titration.Infrastructure/Transforms/Runtime/**
++              - services/titration/Titration.Validation/**
++              - packages/titration-transforms/**
++            # The five images copy the whole repository; only their recipes trigger a build here.
++            images:
++              - *shared
++              - "**/Dockerfile"
++              - "**/Dockerfile.dockerignore"
++              - "**/.dockerignore"
++              - apps/web/Caddyfile
++              - .github/actions/build-image/**
++      - if: github.event_name != 'pull_request'
++        run: echo "Every area runs"
++
++  # The web app, the UI package and the demo (AGENTS.md rule 17). The .NET SDK
++  # is needed because the SDK generation builds the Titration API.
++  web:
++    name: web
++    needs: changes
++    if: needs.changes.outputs.web == 'true'
++    runs-on: ubuntu-24.04
++    timeout-minutes: 45
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++        with:
++          persist-credentials: false
++      - uses: ./.github/actions/setup
++        with:
++          dotnet: "true"
++      - run: pnpm turbo run check build test --filter=@titration/web --filter=@helios/ui --filter=titration-mvp
++
++  # titration and ingest each start their own PostgreSQL containers; side by side
++  # on one machine they contend for it, so each has its runner. The runtime
++  # tests fail, not skip, without the two runtime images, which the test
++  # script builds from this checkout before `dotnet test`.
++  titration:
++    name: titration
++    needs: changes
++    if: needs.changes.outputs.titration == 'true'
++    runs-on: ubuntu-24.04
++    timeout-minutes: 60
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++        with:
++          persist-credentials: false
++      - uses: ./.github/actions/setup
++        with:
++          dotnet: "true"
++          nuget-key-globs: |
++            services/**/*.csproj
++            services/**/Directory.*.props
++      - run: pnpm turbo run check --filter=@titration/titration
++      - run: pnpm turbo run test --filter=@titration/titration -- --logger trx
++      - if: failure()
++        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
++        with:
++          name: titration
++          path: services/titration/**/*.trx
++          if-no-files-found: ignore
++
++  # The tests run the runner's python3 and pull their PostgreSQL and SQL
++  # Server images themselves.
++  ingest:
++    name: ingest
++    needs: changes
++    if: needs.changes.outputs.ingest == 'true'
++    runs-on: ubuntu-24.04
++    timeout-minutes: 60
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++        with:
++          persist-credentials: false
++      - uses: ./.github/actions/setup
++        with:
++          dotnet: "true"
++          nuget-key-globs: |
++            services/**/*.csproj
++            services/**/Directory.*.props
++      - run: pnpm turbo run check --filter=@titration/ingest
++      - run: pnpm turbo run test --filter=@titration/ingest -- --logger trx
++      - if: failure()
++        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
++        with:
++          name: ingest
++          path: services/ingest/**/*.trx
++          if-no-files-found: ignore
++
++  # Two small suites on one runner. The MCP client is generated from the
++  # OpenAPI document the titration build writes, so Turborepo builds
++  # titration first with the same SDK.
++  mcp-assistant:
++    name: mcp-assistant
++    needs: changes
++    if: needs.changes.outputs.mcp-assistant == 'true'
++    runs-on: ubuntu-24.04
++    timeout-minutes: 30
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++        with:
++          persist-credentials: false
++      - uses: ./.github/actions/setup
++        with:
++          dotnet: "true"
++          nuget-key-globs: |
++            services/**/*.csproj
++            services/**/Directory.*.props
++      - run: pnpm turbo run check build test --filter=@titration/mcp --filter=@titration/assistant
++
++  packages:
++    name: packages
++    needs: changes
++    if: needs.changes.outputs.packages == 'true'
++    runs-on: ubuntu-24.04
++    timeout-minutes: 30
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++        with:
++          persist-credentials: false
++      - uses: ./.github/actions/setup
++        with:
++          uv: "true"
++      - run: pnpm turbo run check build test --filter=@titration/fhir-load --filter=@titration/titration-transforms
++
++  # Only `config`: starting the stack needs the Docker socket and the runtime
++  # images, and the stack is validated locally. The values are dummies; the
++  # ingest host tests read them from this job.
++  compose:
++    name: compose
++    needs: changes
++    if: needs.changes.outputs.compose == 'true'
++    runs-on: ubuntu-24.04
++    timeout-minutes: 30
++    env:
++      POSTGRES_PASSWORD: ci
++      HFS_DB_PASSWORD: ci
++      TITRATION_DB_PASSWORD: ci
++      INGEST_DB_PASSWORD: ci
++      ASSISTANT_DB_PASSWORD: ci
++      HIE_DB_PASSWORD: ci
++      DOCKER_GID: "0"
++      TITRATION_PYTHON_RUNTIME_DEPLOY_VOLUME: ci-runtime-deploy
++      TITRATION_PYTHON_RUNTIME_PROGRAMS_VOLUME: ci-runtime-programs
++      TITRATION_PYTHON_RUNTIME_HELPERS_ENVIRONMENT: ci-helpers-content-id
++      TITRATION_PYTHON_RUNTIME_CANARY_INTERVAL_MS: "1280000"
++      TITRATION_PYTHON_RUNTIME_INGEST_QUEUE_CAP: "1"
++      TITRATION_PYTHON_RUNTIME_TITRATION_TOKEN_FILE: /tmp/ci-titration.token
++      TITRATION_PYTHON_RUNTIME_INGEST_TOKEN_FILE: /tmp/ci-ingest.token
++      TITRATION_PYTHON_RUNTIME_PROVISIONING_FILE: /tmp/ci-runtime.json
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++        with:
++          persist-credentials: false
++      - run: docker compose -f infra/compose/compose.yaml config -q
++      # The release builds these two images from the same file; building them
++      # here means a variable Compose requires is caught on the pull request.
++      - name: Build the runtime images
++        run: docker compose -f infra/compose/compose.yaml build analysis-runtime transform-runtime
++      # A floating tag would make an install differ from one day to the next.
++      - name: No image is latest
++        run: |
++          set -eu
++          images=$(docker compose -f infra/compose/compose.yaml --profile assistant --profile seed config --images)
++          echo "$images"
++          if echo "$images" | grep -E ':latest$'; then
++            echo "An image uses the latest tag" >&2
++            exit 1
++          fi
++
++  # The five images the release publishes, built and started the same way, so
++  # a broken Dockerfile fails the pull request that changed it. Nothing is pushed.
++  image:
++    name: image (${{ matrix.name }})
++    needs: changes
++    if: needs.changes.outputs.images == 'true'
++    runs-on: ubuntu-24.04
++    timeout-minutes: 60
++    strategy:
++      fail-fast: false
++      matrix:
++        include:
++          - { name: titration, file: services/titration/Dockerfile, port: 5162 }
++          - { name: ingest, file: services/ingest/Dockerfile, port: 5163 }
++          - { name: web, file: apps/web/Dockerfile, port: 80 }
++          - { name: assistant, file: services/assistant/Dockerfile, port: 3000 }
++          - { name: mcp, file: services/mcp/Dockerfile, port: 5160 }
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++        with:
++          persist-credentials: false
++      - uses: ./.github/actions/build-image
++        with:
++          name: ${{ matrix.name }}
++          dockerfile: ${{ matrix.file }}
++          tag: titration/${{ matrix.name }}:ci
++          version: ci
++          revision: ${{ github.sha }}
++          port: ${{ matrix.port }}
+diff --git a/.github/workflows/images.yml b/.github/workflows/images.yml
+deleted file mode 100644
+index ab94a82..0000000
+--- a/.github/workflows/images.yml
++++ /dev/null
+@@ -1,106 +0,0 @@
+-# The five images the release publishes, built and started the same way, so a
+-# broken Dockerfile fails the pull request and not the tag. Nothing is pushed.
+-# The `ci` job is the one required check.
+-name: Images
+-
+-on:
+-  push:
+-    branches: [main]
+-  pull_request:
+-
+-permissions:
+-  contents: read
+-
+-# A new push to the same ref makes the running result stale.
+-concurrency:
+-  group: images-${{ github.ref }}
+-  cancel-in-progress: true
+-
+-jobs:
+-  image:
+-    name: image (${{ matrix.name }})
+-    runs-on: ubuntu-24.04
+-    timeout-minutes: 60
+-    strategy:
+-      fail-fast: false
+-      matrix:
+-        include:
+-          - { name: titration, file: services/titration/Dockerfile, port: 5162 }
+-          - { name: ingest, file: services/ingest/Dockerfile, port: 5163 }
+-          - { name: web, file: apps/web/Dockerfile, port: 80 }
+-          - { name: assistant, file: services/assistant/Dockerfile, port: 3000 }
+-          - { name: mcp, file: services/mcp/Dockerfile, port: 5160 }
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          persist-credentials: false
+-      - uses: ./.github/actions/build-image
+-        with:
+-          name: ${{ matrix.name }}
+-          dockerfile: ${{ matrix.file }}
+-          tag: titration/${{ matrix.name }}:ci
+-          version: ci
+-          revision: ${{ github.sha }}
+-          port: ${{ matrix.port }}
+-
+-  # Only `config`: starting the stack needs the Docker socket and the runtime
+-  # images, and the stack is validated locally. The values are dummies.
+-  compose:
+-    name: compose
+-    runs-on: ubuntu-24.04
+-    timeout-minutes: 30
+-    env:
+-      POSTGRES_PASSWORD: ci
+-      HFS_DB_PASSWORD: ci
+-      TITRATION_DB_PASSWORD: ci
+-      INGEST_DB_PASSWORD: ci
+-      ASSISTANT_DB_PASSWORD: ci
+-      HIE_DB_PASSWORD: ci
+-      DOCKER_GID: "0"
+-      TITRATION_PYTHON_RUNTIME_DEPLOY_VOLUME: ci-runtime-deploy
+-      TITRATION_PYTHON_RUNTIME_PROGRAMS_VOLUME: ci-runtime-programs
+-      TITRATION_PYTHON_RUNTIME_HELPERS_ENVIRONMENT: ci-helpers-content-id
+-      TITRATION_PYTHON_RUNTIME_CANARY_INTERVAL_MS: "1280000"
+-      TITRATION_PYTHON_RUNTIME_INGEST_QUEUE_CAP: "1"
+-      TITRATION_PYTHON_RUNTIME_TITRATION_TOKEN_FILE: /tmp/ci-titration.token
+-      TITRATION_PYTHON_RUNTIME_INGEST_TOKEN_FILE: /tmp/ci-ingest.token
+-      TITRATION_PYTHON_RUNTIME_PROVISIONING_FILE: /tmp/ci-runtime.json
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          persist-credentials: false
+-      - run: docker compose -f infra/compose/compose.yaml config -q
+-      # The release builds these two images from the same file; building them
+-      # here means a variable Compose requires is caught on the pull request.
+-      - name: Build the runtime images
+-        run: docker compose -f infra/compose/compose.yaml build analysis-runtime transform-runtime
+-      # A floating tag would make an install differ from one day to the next.
+-      - name: No image is latest
+-        run: |
+-          set -eu
+-          images=$(docker compose -f infra/compose/compose.yaml --profile assistant --profile seed config --images)
+-          echo "$images"
+-          if echo "$images" | grep -E ':latest$'; then
+-            echo "An image uses the latest tag" >&2
+-            exit 1
+-          fi
+-
+-  ci:
+-    name: ci
+-    needs: [image, compose]
+-    if: always()
+-    runs-on: ubuntu-24.04
+-    timeout-minutes: 5
+-    steps:
+-      - name: Require every job
+-        env:
+-          RESULTS: ${{ join(needs.*.result, ' ') }}
+-        run: |
+-          set -eu
+-          for result in $RESULTS; do
+-            if [ "$result" != "success" ]; then
+-              echo "A job finished as $result" >&2
+-              exit 1
+-            fi
+-          done
+-          echo "Images green"
+diff --git a/.github/workflows/packages.yml b/.github/workflows/packages.yml
+deleted file mode 100644
+index 0160604..0000000
+--- a/.github/workflows/packages.yml
++++ /dev/null
+@@ -1,76 +0,0 @@
+-# The shared packages: check and build first, then each package's tests side
+-# by side. The `ci` job is the one required check.
+-name: Packages
+-
+-on:
+-  push:
+-    branches: [main]
+-  pull_request:
+-
+-permissions:
+-  contents: read
+-
+-# A new push to the same ref makes the running result stale.
+-concurrency:
+-  group: packages-${{ github.ref }}
+-  cancel-in-progress: true
+-
+-jobs:
+-  check:
+-    name: check
+-    runs-on: ubuntu-24.04
+-    timeout-minutes: 30
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          persist-credentials: false
+-      - uses: ./.github/actions/setup
+-        with:
+-          uv: "true"
+-      - run: pnpm turbo run check build --filter=@titration/fhir-load --filter=@titration/titration-transforms
+-
+-  fhir-load:
+-    name: fhir-load
+-    needs: check
+-    runs-on: ubuntu-24.04
+-    timeout-minutes: 30
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          persist-credentials: false
+-      - uses: ./.github/actions/setup
+-      - run: pnpm turbo run test --filter=@titration/fhir-load
+-
+-  transforms:
+-    name: transforms
+-    needs: check
+-    runs-on: ubuntu-24.04
+-    timeout-minutes: 30
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          persist-credentials: false
+-      - uses: ./.github/actions/setup
+-        with:
+-          uv: "true"
+-      - run: pnpm --filter @titration/titration-transforms test
+-
+-  ci:
+-    name: ci
+-    needs: [check, fhir-load, transforms]
+-    if: always()
+-    runs-on: ubuntu-24.04
+-    timeout-minutes: 5
+-    steps:
+-      - name: Require every job
+-        env:
+-          RESULTS: ${{ join(needs.*.result, ' ') }}
+-        run: |
+-          set -eu
+-          for result in $RESULTS; do
+-            if [ "$result" != "success" ]; then
+-              echo "A job finished as $result" >&2
+-              exit 1
+-            fi
+-          done
+-          echo "Packages green"
+diff --git a/.github/workflows/release.yml b/.github/workflows/release.yml
+index 962c651..3705e02 100644
+--- a/.github/workflows/release.yml
++++ b/.github/workflows/release.yml
+@@ -1,8 +1,10 @@
+-# On a version tag: build the five images and the two runtime images, bundle the
+-# Compose stack, publish them as the files of a GitHub Release (ADR 0023) and
+-# deploy that release to titration.heliossoftware.com (ADR 0025). Nothing is
+-# pushed to a registry: an install downloads the files and runs `docker load`
+-# on them. A tag with a hyphen (v1.2.0-rc.1) is a pre-release and is not deployed.
++# On a version tag: run the whole CI (check, build, tests of every area), then
++# build the five images and the two runtime images, bundle the Compose stack,
++# publish them as the files of a GitHub Release (ADR 0023) and deploy that
++# release to titration.heliossoftware.com (ADR 0025). Nothing is pushed to a
++# registry: an install downloads the files and runs `docker load` on them. A tag
++# with a hyphen (v1.2.0-rc.1) is a pre-release: it is verified and published,
++# never deployed, which makes it the rehearsal of a release.
+ name: Release
+ 
+ on:
+@@ -19,8 +21,21 @@ concurrency:
+   cancel-in-progress: false
+ 
+ jobs:
++  # Nothing runs on `main` after a merge, so the tag is where the whole suite
++  # runs again on the exact commit being released. The images are built below
++  # with the version, not here.
++  verify:
++    name: verify
++    uses: ./.github/workflows/ci.yml
++    permissions:
++      contents: read
++      pull-requests: read
++    with:
++      images: false
++
+   images:
+     name: images (${{ matrix.name }})
++    needs: [verify]
+     runs-on: ubuntu-24.04
+     timeout-minutes: 60
+     strategy:
+@@ -78,6 +93,7 @@ jobs:
+   # without them a deployed stack cannot run an analysis.
+   runtimes:
+     name: images (runtimes)
++    needs: [verify]
+     runs-on: ubuntu-24.04
+     timeout-minutes: 30
+     # Dummies: Compose interpolates the whole file even to build two services.
+@@ -120,6 +136,7 @@ jobs:
+ 
+   bundle:
+     name: bundle
++    needs: [verify]
+     runs-on: ubuntu-24.04
+     timeout-minutes: 10
+     steps:
+diff --git a/.github/workflows/services.yml b/.github/workflows/services.yml
+deleted file mode 100644
+index 5cbf6d3..0000000
+--- a/.github/workflows/services.yml
++++ /dev/null
+@@ -1,146 +0,0 @@
+-# The backend services: check and build first, then each service's tests side by
+-# side, so a red job never hides the result of another. The `ci` job is the one
+-# required check.
+-name: Services
+-
+-on:
+-  push:
+-    branches: [main]
+-  pull_request:
+-
+-permissions:
+-  contents: read
+-
+-# A new push to the same ref makes the running result stale.
+-concurrency:
+-  group: services-${{ github.ref }}
+-  cancel-in-progress: true
+-
+-jobs:
+-  check:
+-    name: check
+-    runs-on: ubuntu-24.04
+-    timeout-minutes: 45
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          persist-credentials: false
+-      - uses: ./.github/actions/setup
+-        with:
+-          dotnet: "true"
+-          nuget-key-globs: |
+-            services/**/*.csproj
+-            services/**/Directory.*.props
+-      - run: pnpm turbo run check build --filter=@titration/titration --filter=@titration/ingest --filter=@titration/mcp --filter=@titration/assistant
+-
+-  # titration and ingest each start their own PostgreSQL containers; side by side
+-  # on one machine they contend for it, so a runner takes one at a time.
+-  titration:
+-    name: titration
+-    needs: check
+-    runs-on: ubuntu-24.04
+-    timeout-minutes: 60
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          persist-credentials: false
+-      - uses: ./.github/actions/setup
+-        with:
+-          dotnet: "true"
+-          nuget-key-globs: |
+-            services/**/*.csproj
+-            services/**/Directory.*.props
+-      # The runtime tests fail, not skip, without these two local images. The
+-      # commands are the ones the Analyses and Transforms READMEs give.
+-      - run: docker build -t titration-analysis-runtime:1 -f services/titration/Titration.Infrastructure/Analyses/Runtime/Dockerfile services/titration
+-      - run: docker build --build-context package=../../packages/titration-transforms -t titration-transform-runtime:1 -f Titration.Infrastructure/Transforms/Runtime/Dockerfile .
+-        working-directory: services/titration
+-      - run: pnpm turbo run test --filter=@titration/titration -- --logger trx
+-      - if: failure()
+-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+-        with:
+-          name: titration
+-          path: services/titration/**/*.trx
+-          if-no-files-found: ignore
+-
+-  ingest:
+-    name: ingest
+-    needs: check
+-    runs-on: ubuntu-24.04
+-    timeout-minutes: 60
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          persist-credentials: false
+-      - uses: ./.github/actions/setup
+-        with:
+-          dotnet: "true"
+-          nuget-key-globs: |
+-            services/**/*.csproj
+-            services/**/Directory.*.props
+-      # The tests run the runner's python3 and pull their PostgreSQL and SQL
+-      # Server images themselves.
+-      - run: pnpm turbo run test --filter=@titration/ingest -- --logger trx
+-      - if: failure()
+-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+-        with:
+-          name: ingest
+-          path: services/ingest/**/*.trx
+-          if-no-files-found: ignore
+-
+-  mcp:
+-    name: mcp
+-    needs: check
+-    runs-on: ubuntu-24.04
+-    timeout-minutes: 30
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          persist-credentials: false
+-      # The MCP client is generated from the OpenAPI document the titration
+-      # build writes, so Turborepo builds titration first with the same SDK.
+-      - uses: ./.github/actions/setup
+-        with:
+-          dotnet: "true"
+-          nuget-key-globs: |
+-            services/**/*.csproj
+-            services/**/Directory.*.props
+-      - run: pnpm turbo run test --filter=@titration/mcp -- --logger trx
+-      - if: failure()
+-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+-        with:
+-          name: mcp
+-          path: services/mcp/**/*.trx
+-          if-no-files-found: ignore
+-
+-  assistant:
+-    name: assistant
+-    needs: check
+-    runs-on: ubuntu-24.04
+-    timeout-minutes: 30
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          persist-credentials: false
+-      - uses: ./.github/actions/setup
+-      - run: pnpm turbo run test --filter=@titration/assistant
+-
+-  ci:
+-    name: ci
+-    needs: [check, titration, ingest, mcp, assistant]
+-    if: always()
+-    runs-on: ubuntu-24.04
+-    timeout-minutes: 5
+-    steps:
+-      - name: Require every job
+-        env:
+-          RESULTS: ${{ join(needs.*.result, ' ') }}
+-        run: |
+-          set -eu
+-          for result in $RESULTS; do
+-            if [ "$result" != "success" ]; then
+-              echo "A job finished as $result" >&2
+-              exit 1
+-            fi
+-          done
+-          echo "Services green"
+diff --git a/.github/workflows/web.yml b/.github/workflows/web.yml
+deleted file mode 100644
+index 775a1bd..0000000
+--- a/.github/workflows/web.yml
++++ /dev/null
+@@ -1,79 +0,0 @@
+-# The web app, the UI package and the demo: check and build first, then the
+-# tests and the demo check side by side. The `ci` job is the one required check.
+-name: Web
+-
+-on:
+-  push:
+-    branches: [main]
+-  pull_request:
+-
+-permissions:
+-  contents: read
+-
+-# A new push to the same ref makes the running result stale.
+-concurrency:
+-  group: web-${{ github.ref }}
+-  cancel-in-progress: true
+-
+-jobs:
+-  # The web SDK is generated from the Titration API's OpenAPI document, which
+-  # only the titration build writes, so the .NET SDK is needed.
+-  check:
+-    name: check
+-    runs-on: ubuntu-24.04
+-    timeout-minutes: 45
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          persist-credentials: false
+-      - uses: ./.github/actions/setup
+-        with:
+-          dotnet: "true"
+-      - run: pnpm turbo run check build --filter=@titration/web --filter=@helios/ui --filter=titration-mvp
+-
+-  test:
+-    name: test
+-    needs: check
+-    runs-on: ubuntu-24.04
+-    timeout-minutes: 30
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          persist-credentials: false
+-      - uses: ./.github/actions/setup
+-        with:
+-          dotnet: "true"
+-      - run: pnpm turbo run test --filter=@titration/web --filter=@helios/ui
+-
+-  # The demo must stay green (AGENTS.md rule 17).
+-  mvp:
+-    name: mvp
+-    needs: check
+-    runs-on: ubuntu-24.04
+-    timeout-minutes: 30
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          persist-credentials: false
+-      - uses: ./.github/actions/setup
+-      - run: pnpm --filter titration-mvp check
+-
+-  ci:
+-    name: ci
+-    needs: [check, test, mvp]
+-    if: always()
+-    runs-on: ubuntu-24.04
+-    timeout-minutes: 5
+-    steps:
+-      - name: Require every job
+-        env:
+-          RESULTS: ${{ join(needs.*.result, ' ') }}
+-        run: |
+-          set -eu
+-          for result in $RESULTS; do
+-            if [ "$result" != "success" ]; then
+-              echo "A job finished as $result" >&2
+-              exit 1
+-            fi
+-          done
+-          echo "Web green"
+diff --git a/AGENTS.md b/AGENTS.md
+index a1523bd..4784ea8 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -27,7 +27,7 @@ Titration is a laboratory stewardship analytics platform for hospitals, built on
+ | `apphost/` | Aspire AppHost (`apphost.cs`): `aspire run` starts the product with one dashboard; Assistant/MCP are opt-in (ADR 0016). One `Add…` line per workspace; keep `pnpm dev` working without it. | Implementation |
+ | `infra/` | `compose/`: the full stack on one Docker host. It is deployed to `titration.heliossoftware.com` by `release.yml` (ADR 0025). Secrets never in the repo. | Infra changes only |
+ | `.agents/skills/` | Reusable agent skills (open `SKILL.md` format, provider-neutral). | Anyone, via PR |
+-| `.github/` | Pull request template, the workflows `web.yml`, `services.yml`, `packages.yml` and `images.yml` (pull requests, `main`) and `release.yml` (tags `v*`, publishes and deploys), and the local actions in `.github/actions/` ([ADR 0023](docs/decisions/0023-ci-release-and-compose-stack.md)). | Via PR |
++| `.github/` | Pull request template, the workflows `ci.yml` (pull requests: only the areas the changed files touch; nothing runs on `main`) and `release.yml` (tags `v*`: runs the whole CI, then publishes and deploys), and the local actions in `.github/actions/` ([ADR 0023](docs/decisions/0023-ci-release-and-compose-stack.md)). | Via PR |
+ 
+ ## Rules
+ 
+diff --git a/RELEASING.md b/RELEASING.md
+index 686f874..b2a49db 100644
+--- a/RELEASING.md
++++ b/RELEASING.md
+@@ -29,11 +29,10 @@ Titration is a monorepo of five deployables (`titration`, `ingest`, `web`, `assi
+ git switch main && git pull --ff-only
+ pnpm install --frozen-lockfile && pnpm check && pnpm test && pnpm build
+ ```
+-- Ensure that every workflow run for the head commit of `main` has succeeded. The runs are `Web`, `Services`, `Packages`, `Images` and `Infra` (the files under [.github/workflows](.github/workflows)):
++- Nothing runs on `main` after a merge: every pull request ran the CI for the areas it touched, and the release workflow runs the whole CI again on the tagged commit before it builds anything (its `verify` job). To run it by hand first, trigger [ci.yml](.github/workflows/ci.yml) on `main`:
+ ```bash
+-gh run list --branch main --json name,conclusion,headSha --jq '.[] | select(.headSha=="<sha>") | "\(.name) \(.conclusion)"'
++gh workflow run ci.yml --ref main
+ ```
+-  Replace `<sha>` with the output of `git rev-parse origin/main`. Expect `Web`, `Services`, `Packages`, `Images` and `Infra` all `success`. If any is red, missing or still running, stop.
+ - A release ships the python-runtime pinned in [python-runtime.release.json](apphost/python-runtime.release.json). Moving that pin is its own change: [Adopting a python-runtime release](apphost/README.md#adopting-a-python-runtime-release).
+ 
+ ### 2. Rehearse
+@@ -76,6 +75,7 @@ git push origin v0.3.0
+ Push the tag by name, never with `--tags`, and never push anything else to `main`.
+ 
+ After the tag is pushed, GitHub Actions will automatically:
++- Run the whole CI on the tagged commit (`verify`: check, build and tests of every area, the Compose check included); a red result publishes nothing
+ - Build the five service images and the two runtime images (`titration-runtimes-{version}.tar.gz`), each service image labelled with the version and the commit, and smoke-test each one the way CI does (`/health` must answer)
+ - Save each image as `titration-{name}-{version}.tar.gz` with its SHA-256
+ - Bundle `infra/compose` as `titration-compose-{version}.tar.gz` with its SHA-256
+@@ -111,3 +111,5 @@ gh release delete v0.3.0 --cleanup-tag --yes
+ 2026-11-01: Seeded releases preserve host runtime state and require the [Compose host preparation](infra/compose/README.md) before automatic deployment.
+ 
+ 2026-11-02: Linked the python-runtime adoption steps.
++
++2026-11-03: The release runs the whole CI first; nothing runs on `main` after a merge (ADR 0023).
+diff --git a/docs/decisions/0023-ci-release-and-compose-stack.md b/docs/decisions/0023-ci-release-and-compose-stack.md
+index 5ab9ebf..6b28bf0 100644
+--- a/docs/decisions/0023-ci-release-and-compose-stack.md
++++ b/docs/decisions/0023-ci-release-and-compose-stack.md
+@@ -1,6 +1,6 @@
+ # 0023 · CI and release on GitHub Actions; the full stack ships as images and a Compose file
+ 
+-**Status:** Accepted, amended 2026-10-29, superseded in part by [0025](0025-release-deploys-to-titration-heliossoftware.md)
++**Status:** Accepted, amended 2026-10-29 and 2026-11-03, superseded in part by [0025](0025-release-deploys-to-titration-heliossoftware.md)
+ **Date:** 2026-10-28
+ 
+ ## Context
+@@ -53,3 +53,18 @@ The runner image provides Docker (buildx and compose plugins), git and python3;
+ 
+ 2026-10-30: the Infra workflow was removed; the repo has no infrastructure-as-code tree to validate. CI is four workflows (Web, Services, Packages, Images) and the required status checks for `main` are their four `ci` jobs.
+ - **Once a container registry is adopted,** release promotes the images CI built instead of rebuilding them.
++
++## Amendment (2026-11-03): CI by affected area on pull requests only
++
++Four days of the amended CI cost 5,828 billable minutes: every push to a pull request ran all four workflows (22 jobs, a median of 61 minutes per green push), each merge ran them again on `main`, the five images were built on every push, and GitHub bills each job rounded up to the minute (1,246 minutes of rounding, 394 of them the four `ci` summary jobs). The owner asked for a CI that proves a pull request builds and passes its tests, and nothing more until a release.
++
++- **One workflow, `ci.yml`, on pull requests.** A `changes` job reads the files the pull request touches and only the areas they affect run: `web`, `titration`, `ingest`, `mcp-assistant`, `packages`, `compose` and `image (<name>)`. Each area is one job that installs once, then checks, builds and tests; there is no separate `check` job and no `ci` summary job. The path filters are in the workflow, beside the jobs they gate.
++- **Nothing runs on a push to `main`.** The merged commit was green on its pull request; running the same jobs again was duplicate work. The release is where everything runs again.
++- **The release verifies first.** `release.yml` starts by calling `ci.yml` (`workflow_call`) with no path filter, so every area runs on the exact commit being tagged, and only then builds the images, bundles and publishes. A pre-release tag (with a `-`) does the same and stops before the deploy: it is the rehearsal.
++- **Images are built on a pull request only when a Dockerfile, a `.dockerignore`, the web's Caddyfile, the `build-image` action or a shared workspace file changed.** The release builds and smokes every image on the tag, as before. The Compose check (`config`, the two runtime images, no `latest` tag) runs when the Compose stack, the runtime recipes or the transforms package change.
++- **The required status checks for `main`** are the area jobs of `ci.yml` by name. A job skipped by the path filter reports `skipped`, which a required check accepts, so none can block a pull request that does not touch its area. The workflow itself is never filtered by `paths`, which would leave a required check pending forever.
++- **`workflow_dispatch` runs every area by hand** on any branch, images included by default.
++
++Alternatives considered: images on every merge to `main` (ten merges would build them ten times; the release builds them anyway); Turborepo `--affected` instead of path filters (it follows the package graph, not the .NET project references and runtime images the tests depend on); a self-hosted runner for the heavy suites (not decided here; it is the lever left if the quota is still exceeded).
++
++Consequences: a docs-only pull request costs about a minute, a web-only one under ten, a change across every area about twenty-five; a release takes the CI's time longer; a break that only two interleaved merges produce surfaces at the next release or `workflow_dispatch`, not on the day; the ingest host tests read the `compose` job's variables from `ci.yml`.
+diff --git a/docs/decisions/README.md b/docs/decisions/README.md
+index f6c066f..718bf74 100644
+--- a/docs/decisions/README.md
++++ b/docs/decisions/README.md
+@@ -37,7 +37,7 @@ Where a decision belongs:
+ | [0020](0020-assistant-skills-agents-and-client-tools.md) | The Assistant has the person's experience: knowledge in files, subagents as tools, deferred tools, an MCP gateway and client tools through pause and resume | Accepted | 2026-10-24 |
+ | [0021](0021-ingestion-authority-and-producer-contracts.md) | Titration controls sources; .NET ingest owns delivery, credentials and durable outcome facts with separately pulled execution authority; amended for transformed sources and failed rows | Accepted, amended 2026-10-26 | 2026-10-22 |
+ | [0022](0022-transform-execution-in-python-runtime.md) | Transform Python runs in the separate python-runtime sandbox, called by `titration` for Try it and by `ingest` for loads; the helpers are the Titration package `helios-titration-transforms` | Accepted, amended 2026-10-29 | 2026-10-26 |
+-| [0023](0023-ci-release-and-compose-stack.md) | CI and release on GitHub Actions; one image per deployable, and the full stack ships as a Compose file and a registry-free Release; Aspire stays the local path | Accepted, amended 2026-10-29 | 2026-10-28 |
++| [0023](0023-ci-release-and-compose-stack.md) | CI and release on GitHub Actions; one image per deployable, and the full stack ships as a Compose file and a registry-free Release; Aspire stays the local path | Accepted, amended 2026-11-03 | 2026-10-28 |
+ | [0024](0024-synthea-fixtures-committed-modules.md) | Synthea fixtures: generated modules are committed and checked against their config | Proposed | 2026-10-26 |
+ | [0025](0025-release-deploys-to-titration-heliossoftware.md) | A release deploys the Compose stack to `titration.heliossoftware.com` from the self-hosted Deploy runner; Releases carry the runtime images; every release starts from empty volumes with the sample loaded | Proposed, amended 2026-10-30 | 2026-10-29 |
+ | [0026](0026-hie-in-the-stack.md) | HIE is the stack's integration engine: its released image runs beside HFS in Compose and Aspire, on its own PostgreSQL database | Proposed | 2026-10-30 |
+@@ -93,3 +93,5 @@ Raised, not decided. Each becomes a record when the owner decides; until then no
+ 2026-10-30: `fhir-load` left the release and the Compose stack: five images, fourteen Release assets, one Compose profile (`assistant`), no `SEED_SAMPLES` (`feat/release-data-seed`).
+ 
+ 2026-10-30: ADR 0025 and ADR 0024 amended: the hosted sandbox starts with an empty product and an HFS loaded with the TPAD dataset by the deploy's seed (`release-data-seed`).
++
++2026-11-03: ADR 0023 amended: CI is one workflow, `ci.yml`, that runs only the areas a pull request touches; nothing runs on `main`; the release runs the whole CI before it builds an image; the required checks are the area jobs.
+diff --git a/infra/README.md b/infra/README.md
+index 90f2af0..31e95ee 100644
+--- a/infra/README.md
++++ b/infra/README.md
+@@ -30,6 +30,6 @@ The mocked demo (`apps/mvp`) has no public host today; when it gets one it follo
+ 
+ - **Settings live in GitHub, never in the repo.** Secrets and variables as in the table above; the host's `.env` is written by the deploy job and is never committed.
+ - **One deploy path.** No deploy scripts beside the workflow, no second mechanism for a second host. Another host is the same job with other secrets.
+-- `docker compose -f infra/compose/compose.yaml config -q` before committing a change under `compose/`; `images.yml` runs the same check. Docker is not needed to work on the apps.
++- `docker compose -f infra/compose/compose.yaml config -q` before committing a change under `compose/`; the `compose` job of `ci.yml` runs the same check. Docker is not needed to work on the apps.
+ 
+ 2026-11-01: The seeded release retains host-owned python-runtime volumes and inputs across application resets.
+diff --git a/services/ingest/Ingest.Tests/Host/python_runtime_test.py b/services/ingest/Ingest.Tests/Host/python_runtime_test.py
+index fc4caaa..6687320 100644
+--- a/services/ingest/Ingest.Tests/Host/python_runtime_test.py
++++ b/services/ingest/Ingest.Tests/Host/python_runtime_test.py
+@@ -66,7 +66,7 @@ def compose_model(path, environment):
+ 
+ 
+ def model_checks(root):
+-    for workflow, job in (("images.yml", "compose"), ("release.yml", "runtimes")):
++    for workflow, job in (("ci.yml", "compose"), ("release.yml", "runtimes")):
+         environment = model_environment(workflow, job)
+         model = compose_model(repo / "infra/compose/compose.yaml", environment)
+         services = model["services"]
+@@ -98,7 +98,7 @@ def bundle_checks(root):
+     with tarfile.open(source / "titration-compose-0.0.0-test.tar.gz") as archive:
+         archive.extractall(extracted, filter="data")
+     shutil.rmtree(source)
+-    model = compose_model(extracted / "compose/compose.yaml", model_environment("images.yml", "compose"))
++    model = compose_model(extracted / "compose/compose.yaml", model_environment("ci.yml", "compose"))
+     assert "python-runtime" in model["services"] and "hie" in model["services"]
+     assert (extracted / "compose/runtime/python-runtime.compose.yaml").is_file()
+     for name in ("load.sh", "views.json"):
+@@ -242,7 +242,7 @@ def host_preflight_checks(root):
+     release = setup.read_release(repo / "apphost/python-runtime.release.json")
+     private = root / "preflight-private"
+     private.mkdir()
+-    environment = model_environment("images.yml", "compose")
++    environment = model_environment("ci.yml", "compose")
+     record = {"release": release, "qualified": True, "deployVolume": environment["TITRATION_PYTHON_RUNTIME_DEPLOY_VOLUME"],
+               "helpers": {"environmentId": "cpython-3.14@2-env-" + "0" * 32, "image": "fixture-helpers:1"},
+               "ingestQueueCap": 1, "tokenDigests": {}}

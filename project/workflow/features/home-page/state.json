@@ -1,0 +1,182 @@
+{
+  "feature": "home-page",
+  "title": "Home page",
+  "branch": "feat/home-page",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/home-page",
+  "pr": "https://github.com/HeliosSoftware/titration/pull/18",
+  "created": "2026-10-20",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-titration-service",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-adr",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "e4dbad7"
+        },
+        {
+          "id": "02-service-scaffold",
+          "size": "L",
+          "depends_on": [
+            "01-titration-service/01-adr"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "b2b539e"
+        },
+        {
+          "id": "03-aspire-line",
+          "size": "S",
+          "depends_on": [
+            "01-titration-service/02-service-scaffold"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "a844ff4"
+        }
+      ]
+    },
+    {
+      "id": "02-home-reads",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-attention-and-recent",
+          "size": "M",
+          "depends_on": [
+            "01-titration-service/02-service-scaffold"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "5aa22f0"
+        },
+        {
+          "id": "02-upcoming-and-sources",
+          "size": "M",
+          "depends_on": [
+            "02-home-reads/01-attention-and-recent"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "34e7bf4"
+        },
+        {
+          "id": "03-openapi-document",
+          "size": "S",
+          "depends_on": [
+            "02-home-reads/02-upcoming-and-sources"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "4611a54"
+        }
+      ]
+    },
+    {
+      "id": "03-web-connection",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-generated-types",
+          "size": "L",
+          "depends_on": [
+            "02-home-reads/03-openapi-document"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "91954c9"
+        },
+        {
+          "id": "02-home-service-and-store",
+          "size": "M",
+          "depends_on": [
+            "03-web-connection/01-generated-types"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "6e7489a"
+        },
+        {
+          "id": "03-page-head",
+          "size": "S",
+          "depends_on": [
+            "03-web-connection/02-home-service-and-store"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c3ff36e"
+        }
+      ]
+    },
+    {
+      "id": "04-home-sections",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-needs-you",
+          "size": "M",
+          "depends_on": [
+            "03-web-connection/02-home-service-and-store"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "9f59d73"
+        },
+        {
+          "id": "02-margin",
+          "size": "M",
+          "depends_on": [
+            "03-web-connection/02-home-service-and-store"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "21ce2c4"
+        },
+        {
+          "id": "03-loading-and-errors",
+          "size": "M",
+          "depends_on": [
+            "04-home-sections/01-needs-you",
+            "04-home-sections/02-margin"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "5acbc8f"
+        },
+        {
+          "id": "04-dark-check",
+          "size": "S",
+          "depends_on": [
+            "04-home-sections/03-loading-and-errors"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "42d8d8c"
+        }
+      ]
+    }
+  ],
+  "closed": "2026-11-09"
+}

@@ -1,0 +1,132 @@
+{
+  "feature": "assistant-panel",
+  "title": "Assistant panel",
+  "branch": "feat/assistant-panel",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/assistant-panel",
+  "pr": "https://github.com/HeliosSoftware/titration/pull/13",
+  "created": "2026-10-20",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-dock-and-list",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-assistant-store",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c83d191"
+        },
+        {
+          "id": "02-dock-in-shell",
+          "size": "M",
+          "depends_on": [
+            "01-dock-and-list/01-assistant-store"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "466a79d"
+        },
+        {
+          "id": "03-all-conversations-list",
+          "size": "M",
+          "depends_on": [
+            "01-dock-and-list/01-assistant-store",
+            "01-dock-and-list/02-dock-in-shell"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "6617902"
+        }
+      ]
+    },
+    {
+      "id": "02-ask-and-unavailable",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-send-turn-service",
+          "size": "S",
+          "depends_on": [
+            "01-dock-and-list/01-assistant-store"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "961b4fe"
+        },
+        {
+          "id": "02-composer-and-context-chip",
+          "size": "M",
+          "depends_on": [
+            "02-ask-and-unavailable/01-send-turn-service",
+            "01-dock-and-list/02-dock-in-shell"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "6ad4664"
+        },
+        {
+          "id": "03-conversation-tabs",
+          "size": "M",
+          "depends_on": [
+            "02-ask-and-unavailable/02-composer-and-context-chip",
+            "01-dock-and-list/03-all-conversations-list"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "ed42d34"
+        },
+        {
+          "id": "04-palette-ask-handoff",
+          "size": "S",
+          "depends_on": [
+            "02-ask-and-unavailable/02-composer-and-context-chip"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "6653bc3"
+        }
+      ]
+    },
+    {
+      "id": "03-rich-text-answers",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-rich-text-component",
+          "size": "L",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "ea3eb6c"
+        },
+        {
+          "id": "02-answer-with-sources",
+          "size": "M",
+          "depends_on": [
+            "03-rich-text-answers/01-rich-text-component",
+            "02-ask-and-unavailable/02-composer-and-context-chip"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c534774"
+        }
+      ]
+    }
+  ],
+  "closed": "2026-11-09"
+}

@@ -1,0 +1,69 @@
+{
+  "feature": "shell-sidebar-collapse",
+  "title": "Shell: the left menu collapses to icons and expands again",
+  "branch": "feat/shell-sidebar-collapse",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/shell-sidebar-collapse",
+  "slot": 1,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/191",
+  "closed": "2026-11-11",
+  "created": "2026-11-11",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-design",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-brief-and-artboards",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "4b2874db"
+        },
+        {
+          "id": "02-publish-canvas",
+          "size": "S",
+          "depends_on": [
+            "01-design/01-brief-and-artboards"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "b68ffa8a"
+        }
+      ]
+    },
+    {
+      "id": "02-control-and-shortcut",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-ui-foot-control",
+          "size": "M",
+          "depends_on": [
+            "01-design/01-brief-and-artboards"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "7eaa1627"
+        },
+        {
+          "id": "02-web-control-and-shortcut",
+          "size": "M",
+          "depends_on": [
+            "02-control-and-shortcut/01-ui-foot-control"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "71df38e4"
+        }
+      ]
+    }
+  ]
+}

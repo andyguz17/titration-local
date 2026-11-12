@@ -1,0 +1,1 @@
+[{"do":"goto","url":"http://localhost:5174/analyses"},{"do":"wait","ms":1500},{"do":"snapshot","label":"analyses","max":1500}]

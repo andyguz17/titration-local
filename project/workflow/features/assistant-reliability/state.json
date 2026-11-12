@@ -1,0 +1,205 @@
+{
+  "feature": "assistant-reliability",
+  "title": "Assistant reliability",
+  "branch": "feat/assistant-reliability",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/assistant-reliability",
+  "pr": "https://github.com/HeliosSoftware/titration/pull/93",
+  "created": "2026-11-03",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-chart-rules-in-run",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-shared-chart-data-cases",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "73ce9f1"
+        },
+        {
+          "id": "02-chart-data-rules-in-the-run",
+          "size": "M",
+          "depends_on": [
+            "01-chart-rules-in-run/01-shared-chart-data-cases"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "f9335f5"
+        },
+        {
+          "id": "03-data-as-of-omitted-when-missing",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "5974903"
+        }
+      ]
+    },
+    {
+      "id": "02-validator-writes-ok",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-page-tools-report-the-shown-verdict",
+          "size": "M",
+          "depends_on": [
+            "01-chart-rules-in-run/02-chart-data-rules-in-the-run"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "620e5b1"
+        },
+        {
+          "id": "02-service-marks-the-step-done",
+          "size": "M",
+          "depends_on": [
+            "02-validator-writes-ok/01-page-tools-report-the-shown-verdict"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "2659115"
+        },
+        {
+          "id": "03-assistant-prompt-without-template-lines",
+          "size": "S",
+          "depends_on": [
+            "02-validator-writes-ok/02-service-marks-the-step-done"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "60d1add"
+        }
+      ]
+    },
+    {
+      "id": "03-try-block",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-try-endpoint",
+          "size": "L",
+          "depends_on": [
+            "01-chart-rules-in-run/02-chart-data-rules-in-the-run"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "9145c78"
+        },
+        {
+          "id": "02-try-tool-in-mcp",
+          "size": "S",
+          "depends_on": [
+            "03-try-block/01-try-endpoint"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "8294c9b"
+        },
+        {
+          "id": "03-block-author-tries-before-returning",
+          "size": "M",
+          "depends_on": [
+            "03-try-block/02-try-tool-in-mcp"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "f9c70ac"
+        }
+      ]
+    },
+    {
+      "id": "04-data-profile-before-plan",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-data-profile-endpoint",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "5bc3f8c"
+        },
+        {
+          "id": "02-data-profile-tool-in-mcp",
+          "size": "S",
+          "depends_on": [
+            "04-data-profile-before-plan/01-data-profile-endpoint"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "3dd4024"
+        },
+        {
+          "id": "03-plan-needs-the-profile",
+          "size": "M",
+          "depends_on": [
+            "04-data-profile-before-plan/02-data-profile-tool-in-mcp"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "2457edf"
+        }
+      ]
+    },
+    {
+      "id": "05-skills-as-guidance",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-analysis-type-skills-removed",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "87e0f3f"
+        },
+        {
+          "id": "02-assistant-prompt-rewritten",
+          "size": "M",
+          "depends_on": [
+            "02-validator-writes-ok/03-assistant-prompt-without-template-lines",
+            "04-data-profile-before-plan/03-plan-needs-the-profile",
+            "05-skills-as-guidance/01-analysis-type-skills-removed"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "4ef174b"
+        },
+        {
+          "id": "03-block-skills-neutral",
+          "size": "S",
+          "depends_on": [
+            "03-try-block/03-block-author-tries-before-returning"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "cdbd90d"
+        }
+      ]
+    }
+  ]
+}

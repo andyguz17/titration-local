@@ -1,0 +1,239 @@
+{
+  "feature": "assistant-connection",
+  "title": "Assistant connection",
+  "branch": "feat/assistant-connection",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/assistant-connection",
+  "pr": "https://github.com/HeliosSoftware/titration/pull/27",
+  "created": "2026-10-20",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-contract-and-service",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-contract-adr",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "45bb89e"
+        },
+        {
+          "id": "02-correlation-and-turn-logs",
+          "size": "M",
+          "depends_on": [
+            "01-contract-and-service/01-contract-adr"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "27b395e"
+        },
+        {
+          "id": "03-conversations-create-and-list",
+          "size": "M",
+          "depends_on": [
+            "01-contract-and-service/02-correlation-and-turn-logs"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "b0d022d"
+        },
+        {
+          "id": "04-turn-storage",
+          "size": "L",
+          "depends_on": [
+            "01-contract-and-service/03-conversations-create-and-list"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "3790bc3"
+        },
+        {
+          "id": "05-thinking-steps-and-sources-events",
+          "size": "M",
+          "depends_on": [
+            "01-contract-and-service/04-turn-storage"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "bb1ef64"
+        },
+        {
+          "id": "06-stop-turn",
+          "size": "M",
+          "depends_on": [
+            "01-contract-and-service/05-thinking-steps-and-sources-events"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "1d6e73b"
+        }
+      ]
+    },
+    {
+      "id": "02-web-connection",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-streaming-http-client",
+          "size": "M",
+          "depends_on": [
+            "01-contract-and-service/01-contract-adr"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "30e7f85"
+        },
+        {
+          "id": "02-assistant-service-and-store",
+          "size": "M",
+          "depends_on": [
+            "02-web-connection/01-streaming-http-client",
+            "01-contract-and-service/06-stop-turn"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "4c26e91"
+        },
+        {
+          "id": "03-working-line-and-stop",
+          "size": "M",
+          "depends_on": [
+            "02-web-connection/02-assistant-service-and-store"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "f625fb8"
+        },
+        {
+          "id": "04-thought-stopped-failed",
+          "size": "M",
+          "depends_on": [
+            "02-web-connection/03-working-line-and-stop"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "14ffd25"
+        },
+        {
+          "id": "05-sources-line",
+          "size": "S",
+          "depends_on": [
+            "02-web-connection/04-thought-stopped-failed"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "13bb2d0"
+        },
+        {
+          "id": "06-unavailable",
+          "size": "M",
+          "depends_on": [
+            "02-web-connection/04-thought-stopped-failed"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "143aea7"
+        }
+      ]
+    },
+    {
+      "id": "03-history-from-the-service",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-conversations-from-the-service",
+          "size": "M",
+          "depends_on": [
+            "02-web-connection/06-unavailable"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "e703876"
+        }
+      ]
+    },
+    {
+      "id": "04-commands",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-catalog-store-and-endpoint",
+          "size": "L",
+          "depends_on": [
+            "01-contract-and-service/03-conversations-create-and-list"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "a4836ec"
+        },
+        {
+          "id": "02-run-a-command",
+          "size": "M",
+          "depends_on": [
+            "04-commands/01-catalog-store-and-endpoint",
+            "01-contract-and-service/06-stop-turn"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "7aa9a8a"
+        },
+        {
+          "id": "03-slash-menu",
+          "size": "M",
+          "depends_on": [
+            "04-commands/02-run-a-command",
+            "03-history-from-the-service/01-conversations-from-the-service"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c03afbf"
+        },
+        {
+          "id": "04-starters-and-policy-rendering",
+          "size": "M",
+          "depends_on": [
+            "04-commands/03-slash-menu"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "3a18702"
+        },
+        {
+          "id": "05-aspire-flag-and-readmes",
+          "size": "S",
+          "depends_on": [
+            "04-commands/04-starters-and-policy-rendering"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "59559d1"
+        }
+      ]
+    }
+  ],
+  "closed": "2026-11-09"
+}

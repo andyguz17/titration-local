@@ -1,0 +1,43 @@
+# Validation 01 · Stacked list-detail header
+
+Feature: `analysis-ui-polish` · Epic: `02-block-head` · Ticket: `01-stacked-detail-head`
+
+The validator runs exactly these steps and nothing else. It never opens source code and never investigates a failure.
+
+## Setup
+
+Run in `/home/andres/Helios/titration/.claude/worktrees/analysis-ui-polish`. Every shell command here carries the literal `env PATH=… DOTNET_ROOT=… SSL_CERT_DIR=…` prefix (Node 26, pnpm 12); copy it exactly, `source` and `$PATH` are refused inside a worktree session.
+
+```sh
+env PATH="/home/andres/.nvm/versions/node/v26.13.0/bin:/home/andres/.dotnet:/home/andres/.dotnet/tools:/home/andres/Helios/titration/.claude/toolchain/bin:/home/andres/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" DOTNET_ROOT=/home/andres/.dotnet SSL_CERT_DIR=/home/andres/.aspnet/dev-certs/trust:/usr/lib/ssl/certs pnpm install --frozen-lockfile
+```
+
+Ready when: the install exits 0.
+
+## Preconditions
+
+- Chrome or Chromium installed (the fidelity script needs it).
+
+## Steps
+
+| # | Do | Expect |
+|---|---|---|
+| 1 | `env PATH="/home/andres/.nvm/versions/node/v26.13.0/bin:/home/andres/.dotnet:/home/andres/.dotnet/tools:/home/andres/Helios/titration/.claude/toolchain/bin:/home/andres/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" DOTNET_ROOT=/home/andres/.dotnet SSL_CERT_DIR=/home/andres/.aspnet/dev-certs/trust:/usr/lib/ssl/certs pnpm --filter @helios/ui check` | Exit 0 |
+| 2 | `env PATH="/home/andres/.nvm/versions/node/v26.13.0/bin:/home/andres/.dotnet:/home/andres/.dotnet/tools:/home/andres/Helios/titration/.claude/toolchain/bin:/home/andres/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" DOTNET_ROOT=/home/andres/.dotnet SSL_CERT_DIR=/home/andres/.aspnet/dev-certs/trust:/usr/lib/ssl/certs pnpm --filter @helios/ui exec vitest run --reporter=verbose src/components/list-detail 2>&1 \| grep -c "✓.*stacked header puts the title after the actions\|✓.*stacked header keeps meta and actions on the first row"` | `2` |
+| 3 | `env PATH="/home/andres/.nvm/versions/node/v26.13.0/bin:/home/andres/.dotnet:/home/andres/.dotnet/tools:/home/andres/Helios/titration/.claude/toolchain/bin:/home/andres/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" DOTNET_ROOT=/home/andres/.dotnet SSL_CERT_DIR=/home/andres/.aspnet/dev-certs/trust:/usr/lib/ssl/certs pnpm --filter @helios/ui test` | Exit 0 |
+| 4 | `grep -c "Stacked block head" packages/ui/src/components/list-detail/list-detail.stories.tsx; grep -c "stacked" packages/ui/README.md` | `1` or more, `1` or more |
+| 5 | `env PATH="/home/andres/.nvm/versions/node/v26.13.0/bin:/home/andres/.dotnet:/home/andres/.dotnet/tools:/home/andres/Helios/titration/.claude/toolchain/bin:/home/andres/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" DOTNET_ROOT=/home/andres/.dotnet SSL_CERT_DIR=/home/andres/.aspnet/dev-certs/trust:/usr/lib/ssl/certs FIDELITY_BROWSER=chromium pnpm --filter @helios/ui fidelity -- --all` | Exit 0, or failures limited to `home/Home-Dark` and `transforms/Main` |
+| 6 | `env PATH="/home/andres/.nvm/versions/node/v26.13.0/bin:/home/andres/.dotnet:/home/andres/.dotnet/tools:/home/andres/Helios/titration/.claude/toolchain/bin:/home/andres/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" DOTNET_ROOT=/home/andres/.dotnet SSL_CERT_DIR=/home/andres/.aspnet/dev-certs/trust:/usr/lib/ssl/certs pnpm --filter @helios/ui build` | Exit 0 |
+| 7 | `git diff --name-only origin/main \| grep -c "^apps/web/"` | `0` |
+
+## Pass
+
+Every step's "Expect" matched.
+
+## Fail
+
+Any step did not match, could not be executed, or timed out. Report the first failing step as `step N: observed <x>, expected <y>`.
+
+## Teardown
+
+None.

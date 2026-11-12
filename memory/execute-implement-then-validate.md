@@ -1,0 +1,15 @@
+---
+name: execute-implement-then-validate
+description: "/execute runs all implementers straight through (commit each), then validators in parallel at the end; no implement→validate per ticket (Andy, 2026-10-25)"
+metadata:
+  node_type: memory
+  type: feedback
+  originSessionId: 4363e02c-a2eb-4426-840c-513e7ffa3611
+  modified: 2026-11-10T21:43:24.125Z
+---
+
+During `/execute analysis-plans` (2026-10-25) Andy asked to run the implementation of every ticket back to back, committing each one, and only afterwards launch the validators as several subagents in parallel, fixing what fails from there. Not implement → validate → commit per ticket.
+
+**Why:** the per-ticket cycle idles the session while each validator spins up servers; batching the validations at the end is faster and lets him watch the fixes in one pass.
+
+**How to apply:** drive the ticket order from `show` (the helper's `next` only advances past `done` tickets): implementer → committer → set status `validating` + commit sha, next ticket. Disjoint workspaces (assistant vs titration/web) can run two implementers at once; tell each not to stage, and give the committer an explicit file list. At the end, offline validators (grep/tests) run in parallel; every validation that starts the Aspire stack uses the same fixed ports (5162/5174/3000/5170), so those run strictly one at a time, grouped by stack configuration in one validator agent (2-3 files per agent, docker-manipulating ones alone) to save restarts. Expect validation files to go stale as later tickets change the state they assert (file counts, folders, seeded data): fix the file (case 3c), do not count a failure. Confirmed 2026-10-27 on analysis-one-shot: 11 tickets implemented in about 75 min, validation plus fixes about 3.5 h, 6 validation files corrected, 5 real fixes. 2026-11-09 (web-responsiveness, Andy repeated the instruction): never let parallel validators each run the full `pnpm --filter @titration/web test`; four at once plus a starting stack and two peer stacks gave load 35-55, 30-39 timeouts per run and a stack that never became healthy. Tell validators to skip the full-suite step and run only the ticket's own steps; the full suite runs once, and Andy's preferred way is a draft PR so CI runs it (CI is the gate, [[local-delivery-workflow]]). Start the stack only when the test load is over. 2026-11-10 (analysis-chart-kinds, Andy asked again for implement-all then validate-all in parallel): I repeated the mistake, nine validators with full ui/web/titration suites plus two peer sessions testing gave load 47-70 and seven false reds; the reruns one suite at a time all passed. So: parallel validators run only greps and stack/browser steps; each full suite (ui, web, titration) runs once, alone, in one validator, and its result closes that step for every ticket that lists it. Browser validators can run in parallel with the driver script (one Chromium each, the MCP browser is not needed). Also see [[execute-parallel-tracks]], [[validation-file-pitfalls]] and [[worktree-assistant-key]].

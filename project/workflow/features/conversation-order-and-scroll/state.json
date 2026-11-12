@@ -1,0 +1,76 @@
+{
+  "feature": "conversation-order-and-scroll",
+  "title": "Conversation order: the Question where it happened",
+  "branch": "feat/conversation-order-and-scroll",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/conversation-order-and-scroll",
+  "pr": "https://github.com/HeliosSoftware/titration/pull/130",
+  "created": "2026-11-05",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-design-folded",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-analysis-canvas-v26",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "eb1d4d10"
+        },
+        {
+          "id": "02-shell-canvas-v16",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "b1bbe88f"
+        },
+        {
+          "id": "03-briefs-and-registry",
+          "size": "S",
+          "depends_on": [
+            "01-design-folded/01-analysis-canvas-v26",
+            "01-design-folded/02-shell-canvas-v16"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "47d1f48c"
+        }
+      ]
+    },
+    {
+      "id": "02-question-in-order",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-question-before-plan",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "7c1a0196"
+        },
+        {
+          "id": "02-answered-question-folds",
+          "size": "S",
+          "depends_on": [
+            "02-question-in-order/01-question-before-plan"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "6d62512e"
+        }
+      ]
+    }
+  ],
+  "closed": "2026-11-09"
+}

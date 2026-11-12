@@ -1,0 +1,105 @@
+{
+  "feature": "assistant-context-and-tools",
+  "title": "Assistant clock, tool failure reasons and run result sample",
+  "branch": "feat/assistant-context-and-tools",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/assistant-context-and-tools",
+  "slot": 2,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/158",
+  "closed": "2026-11-09",
+  "created": "2026-11-09",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-assistant-clock",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-organization-clock-read",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "ef8e1a65"
+        },
+        {
+          "id": "02-clock-in-turn-context",
+          "size": "M",
+          "depends_on": [
+            "01-assistant-clock/01-organization-clock-read"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "62d41712"
+        },
+        {
+          "id": "03-clock-instructions-and-docs",
+          "size": "S",
+          "depends_on": [
+            "01-assistant-clock/02-clock-in-turn-context"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "af81caf0"
+        }
+      ]
+    },
+    {
+      "id": "02-tool-failure-reasons",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-failed-step-keeps-reason",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "ee6de0d0"
+        },
+        {
+          "id": "02-unavailable-tool-guidance",
+          "size": "S",
+          "depends_on": [
+            "02-tool-failure-reasons/01-failed-step-keeps-reason"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c7750a9d"
+        }
+      ]
+    },
+    {
+      "id": "03-run-result-sample",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-run-tools-return-sample",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "de4e5d28"
+        },
+        {
+          "id": "02-sample-instructions-and-roadmap",
+          "size": "S",
+          "depends_on": [
+            "03-run-result-sample/01-run-tools-return-sample"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "6ea74f0b"
+        }
+      ]
+    }
+  ]
+}

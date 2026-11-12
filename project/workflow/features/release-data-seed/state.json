@@ -1,0 +1,120 @@
+{
+  "feature": "release-data-seed",
+  "title": "Release data seed: empty sandbox, HFS holds the TPAD dataset",
+  "branch": "feat/release-data-seed",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/release-data-seed",
+  "pr": "https://github.com/HeliosSoftware/titration/pull/78",
+  "created": "2026-10-30",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-fhir-load-leaves-the-deployment",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-compose-without-sample",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "6281eab"
+        },
+        {
+          "id": "02-workflows-without-fhir-load",
+          "size": "S",
+          "depends_on": [
+            "01-fhir-load-leaves-the-deployment/01-compose-without-sample"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "0b17b8f"
+        },
+        {
+          "id": "03-docs-tell-the-truth",
+          "size": "S",
+          "depends_on": [
+            "01-fhir-load-leaves-the-deployment/02-workflows-without-fhir-load"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "eb41b1a"
+        }
+      ]
+    },
+    {
+      "id": "02-hfs-seed-script",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-views-bundle-file",
+          "size": "M",
+          "depends_on": [
+            "01-fhir-load-leaves-the-deployment/01-compose-without-sample"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c2f4035"
+        },
+        {
+          "id": "02-load-script",
+          "size": "M",
+          "depends_on": [
+            "02-hfs-seed-script/01-views-bundle-file"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "81efaed"
+        },
+        {
+          "id": "03-compose-seed-service",
+          "size": "S",
+          "depends_on": [
+            "02-hfs-seed-script/02-load-script"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "f963037"
+        }
+      ]
+    },
+    {
+      "id": "03-release-loads-before-start",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-deploy-job-order",
+          "size": "M",
+          "depends_on": [
+            "02-hfs-seed-script/03-compose-seed-service",
+            "01-fhir-load-leaves-the-deployment/02-workflows-without-fhir-load"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "8049bfe"
+        },
+        {
+          "id": "02-release-docs",
+          "size": "S",
+          "depends_on": [
+            "03-release-loads-before-start/01-deploy-job-order"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "a6f3f9a"
+        }
+      ]
+    }
+  ],
+  "closed": "2026-11-09"
+}

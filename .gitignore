@@ -1,0 +1,6 @@
+secrets/
+secrets.json
+*.log
+__pycache__/
+.env
+.env.*

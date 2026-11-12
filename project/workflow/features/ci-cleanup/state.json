@@ -1,0 +1,119 @@
+{
+  "feature": "ci-cleanup",
+  "title": "CI by area, ingest green and the first release",
+  "branch": "feat/ci-cleanup",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/ci-cleanup",
+  "pr": "https://github.com/HeliosSoftware/titration/pull/64",
+  "created": "2026-10-29",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-ci-by-area",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-web-workflow-and-setup-action",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "1775318"
+        },
+        {
+          "id": "02-services-workflow",
+          "size": "M",
+          "depends_on": [
+            "01-ci-by-area/01-web-workflow-and-setup-action"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "e33dd67"
+        },
+        {
+          "id": "03-packages-workflow",
+          "size": "S",
+          "depends_on": [
+            "01-ci-by-area/01-web-workflow-and-setup-action"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "afbcec1"
+        },
+        {
+          "id": "04-images-workflow-and-build-image-action",
+          "size": "M",
+          "depends_on": [
+            "01-ci-by-area/01-web-workflow-and-setup-action"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "8905c30"
+        },
+        {
+          "id": "05-infra-workflow-and-docs",
+          "size": "S",
+          "depends_on": [
+            "01-ci-by-area/01-web-workflow-and-setup-action"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "cb218fa"
+        }
+      ]
+    },
+    {
+      "id": "02-ingest-green",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-declared-build-dependencies",
+          "size": "M",
+          "depends_on": [
+            "01-ci-by-area/02-services-workflow"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "85632b8"
+        },
+        {
+          "id": "02-docker-free-launcher-test",
+          "size": "M",
+          "depends_on": [
+            "02-ingest-green/01-declared-build-dependencies"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "2a5421d"
+        }
+      ]
+    },
+    {
+      "id": "03-first-release",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-releasing-rehearsal-step",
+          "size": "S",
+          "depends_on": [
+            "01-ci-by-area/05-infra-workflow-and-docs"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "870b7f5"
+        }
+      ]
+    }
+  ],
+  "closed": "2026-11-09"
+}

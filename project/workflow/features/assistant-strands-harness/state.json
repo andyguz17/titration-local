@@ -1,0 +1,140 @@
+{
+  "feature": "assistant-strands-harness",
+  "title": "Assistant on the Strands harness",
+  "branch": "feat/assistant-strands-harness",
+  "pr": "https://github.com/HeliosSoftware/titration/pull/2",
+  "created": "2026-10-19",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-assistant-answers",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-typed-configuration-and-health",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "b2e9fa8"
+        },
+        {
+          "id": "02-send-message-stream",
+          "size": "L",
+          "depends_on": [
+            "01-assistant-answers/01-typed-configuration-and-health"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "906fb09"
+        },
+        {
+          "id": "03-get-conversation",
+          "size": "S",
+          "depends_on": [
+            "01-assistant-answers/02-send-message-stream"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "41a651b"
+        },
+        {
+          "id": "04-model-call-logging",
+          "size": "S",
+          "depends_on": [
+            "01-assistant-answers/02-send-message-stream"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "9001314"
+        },
+        {
+          "id": "05-decision-record-strands",
+          "size": "S",
+          "depends_on": [
+            "01-assistant-answers/02-send-message-stream"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "44bfa6c"
+        }
+      ]
+    },
+    {
+      "id": "02-assistant-uses-mcp-tools",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-capabilities-and-tool-registry",
+          "size": "M",
+          "depends_on": [
+            "01-assistant-answers/02-send-message-stream"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "733664d"
+        },
+        {
+          "id": "02-mcp-tool-source",
+          "size": "L",
+          "depends_on": [
+            "02-assistant-uses-mcp-tools/01-capabilities-and-tool-registry"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "bd659c5"
+        }
+      ]
+    },
+    {
+      "id": "03-conversations-in-postgresql",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-postgres-under-aspire",
+          "size": "L",
+          "depends_on": [
+            "01-assistant-answers/02-send-message-stream"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "1392201"
+        },
+        {
+          "id": "02-postgres-conversation-store",
+          "size": "L",
+          "depends_on": [
+            "03-conversations-in-postgresql/01-postgres-under-aspire",
+            "01-assistant-answers/03-get-conversation"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d0e830f"
+        },
+        {
+          "id": "03-decision-record-postgresql",
+          "size": "S",
+          "depends_on": [
+            "03-conversations-in-postgresql/02-postgres-conversation-store"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "49021d7"
+        }
+      ]
+    }
+  ]
+}

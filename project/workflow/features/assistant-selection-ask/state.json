@@ -1,0 +1,160 @@
+{
+  "feature": "assistant-selection-ask",
+  "title": "Assistant selection ask",
+  "branch": "feat/assistant-selection-ask",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/assistant-selection-ask",
+  "pr": "https://github.com/HeliosSoftware/titration/pull/52",
+  "created": "2026-10-26",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-selection-bar",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-selection-registry",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "1309359"
+        },
+        {
+          "id": "02-text-selection-registered",
+          "size": "M",
+          "depends_on": [
+            "01-selection-bar/01-selection-registry"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "49ca40d"
+        },
+        {
+          "id": "03-conversation-about-selection",
+          "size": "M",
+          "depends_on": [
+            "01-selection-bar/01-selection-registry"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "1a7c3ef"
+        },
+        {
+          "id": "04-selection-bar-and-shortcut",
+          "size": "M",
+          "depends_on": [
+            "01-selection-bar/02-text-selection-registered",
+            "01-selection-bar/03-conversation-about-selection"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "127d983"
+        }
+      ]
+    },
+    {
+      "id": "02-selection-context-and-starters",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-turn-selection-contract",
+          "size": "L",
+          "depends_on": [
+            "01-selection-bar/03-conversation-about-selection"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "051b7d5"
+        },
+        {
+          "id": "02-selection-starters-catalog",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "3603097"
+        },
+        {
+          "id": "03-selection-starters-in-conversation",
+          "size": "M",
+          "depends_on": [
+            "02-selection-context-and-starters/01-turn-selection-contract",
+            "02-selection-context-and-starters/02-selection-starters-catalog"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "ae0d79f"
+        }
+      ]
+    },
+    {
+      "id": "03-chart-point-selection",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-chart-point-registered",
+          "size": "M",
+          "depends_on": [
+            "01-selection-bar/04-selection-bar-and-shortcut",
+            "02-selection-context-and-starters/03-selection-starters-in-conversation"
+          ],
+          "status": "done",
+          "attempts": 2,
+          "last_failure": null,
+          "commit": "8ce73a6"
+        },
+        {
+          "id": "02-chart-point-keyboard-and-clear",
+          "size": "S",
+          "depends_on": [
+            "03-chart-point-selection/01-chart-point-registered"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "0928ca2"
+        }
+      ]
+    },
+    {
+      "id": "04-conversation-marker",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-marker-on-blocks",
+          "size": "M",
+          "depends_on": [
+            "02-selection-context-and-starters/01-turn-selection-contract"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "714a7c6"
+        },
+        {
+          "id": "02-marker-opens-grouped-list",
+          "size": "M",
+          "depends_on": [
+            "04-conversation-marker/01-marker-on-blocks"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d3a3cbb"
+        }
+      ]
+    }
+  ],
+  "closed": "2026-11-09"
+}

@@ -1,0 +1,205 @@
+{
+  "feature": "analysis-plans",
+  "title": "Analysis plans",
+  "branch": "feat/analysis-plans",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/analysis-plans",
+  "pr": "https://github.com/HeliosSoftware/titration/pull/48",
+  "created": "2026-10-25",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-documents",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-titration-documents-store",
+          "size": "L",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "7b0d80b"
+        },
+        {
+          "id": "02-mcp-document-tools",
+          "size": "S",
+          "depends_on": [
+            "01-documents/01-titration-documents-store"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "039b3ba"
+        },
+        {
+          "id": "03-assistant-document-reader",
+          "size": "M",
+          "depends_on": [
+            "01-documents/01-titration-documents-store"
+          ],
+          "status": "done",
+          "attempts": 2,
+          "last_failure": null,
+          "commit": "d1c5a2c"
+        },
+        {
+          "id": "04-attach-row-and-web-upload",
+          "size": "M",
+          "depends_on": [
+            "01-documents/01-titration-documents-store"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "fe1e835"
+        }
+      ]
+    },
+    {
+      "id": "02-plan-in-the-service",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-update-analysis-name",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "eb4f12b"
+        },
+        {
+          "id": "02-plan-with-steps-and-progress",
+          "size": "L",
+          "depends_on": [
+            "02-plan-in-the-service/01-update-analysis-name"
+          ],
+          "status": "done",
+          "attempts": 2,
+          "last_failure": null,
+          "commit": "e174fc9"
+        },
+        {
+          "id": "03-ask-person-tool",
+          "size": "M",
+          "depends_on": [
+            "02-plan-in-the-service/02-plan-with-steps-and-progress"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "2c9dd62"
+        },
+        {
+          "id": "04-stop-failure-and-continue",
+          "size": "M",
+          "depends_on": [
+            "02-plan-in-the-service/02-plan-with-steps-and-progress"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "82a2992"
+        }
+      ]
+    },
+    {
+      "id": "03-describe-it",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-describe-it-page",
+          "size": "M",
+          "depends_on": [
+            "01-documents/03-assistant-document-reader",
+            "01-documents/04-attach-row-and-web-upload",
+            "02-plan-in-the-service/02-plan-with-steps-and-progress"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "f7b3e6f"
+        },
+        {
+          "id": "02-approval-creates-the-analysis",
+          "size": "M",
+          "depends_on": [
+            "02-plan-in-the-service/04-stop-failure-and-continue",
+            "01-documents/03-assistant-document-reader",
+            "03-describe-it/01-describe-it-page"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "cada36e"
+        },
+        {
+          "id": "03-home-start-here",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "030f90b"
+        }
+      ]
+    },
+    {
+      "id": "04-plan-in-the-page",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-plan-card",
+          "size": "M",
+          "depends_on": [
+            "02-plan-in-the-service/04-stop-failure-and-continue"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "94df63b"
+        },
+        {
+          "id": "02-inline-question",
+          "size": "M",
+          "depends_on": [
+            "02-plan-in-the-service/03-ask-person-tool",
+            "04-plan-in-the-page/01-plan-card"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "7a3dab4"
+        },
+        {
+          "id": "03-editable-title",
+          "size": "S",
+          "depends_on": [
+            "02-plan-in-the-service/01-update-analysis-name"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "01c8086"
+        },
+        {
+          "id": "04-states-and-vocabulary",
+          "size": "S",
+          "depends_on": [
+            "03-describe-it/01-describe-it-page",
+            "04-plan-in-the-page/01-plan-card"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "4707e9b"
+        }
+      ]
+    }
+  ],
+  "closed": "2026-11-09"
+}

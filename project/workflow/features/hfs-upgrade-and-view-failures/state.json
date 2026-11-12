@@ -1,0 +1,137 @@
+{
+  "feature": "hfs-upgrade-and-view-failures",
+  "title": "HFS 0.2.8 and a view that cannot be read",
+  "branch": "feat/hfs-upgrade-and-view-failures",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/hfs-upgrade-and-view-failures",
+  "slot": 1,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/205",
+  "closed": "2026-11-12",
+  "created": "2026-11-11",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-hfs-upgrade",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-bump-hfs-pin",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "535ab1bd"
+        },
+        {
+          "id": "02-retire-send-out-workaround",
+          "size": "S",
+          "depends_on": [
+            "01-hfs-upgrade/01-bump-hfs-pin"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "cfb5d7d6"
+        },
+        {
+          "id": "03-seed-checks-views",
+          "size": "S",
+          "depends_on": [
+            "01-hfs-upgrade/02-retire-send-out-workaround"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "15ac4da6"
+        }
+      ]
+    },
+    {
+      "id": "02-views-survive-a-broken-view",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-list-views-availability",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "fdcfe01a"
+        },
+        {
+          "id": "02-data-profile-availability",
+          "size": "S",
+          "depends_on": [
+            "02-views-survive-a-broken-view/01-list-views-availability"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "130a237a"
+        }
+      ]
+    },
+    {
+      "id": "03-web-view-not-available",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-data-segment",
+          "size": "M",
+          "depends_on": [
+            "02-views-survive-a-broken-view/01-list-views-availability"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "04c0f4e9"
+        },
+        {
+          "id": "02-start-from-the-data",
+          "size": "S",
+          "depends_on": [
+            "03-web-view-not-available/01-data-segment"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "f286eee1"
+        }
+      ]
+    },
+    {
+      "id": "04-assistant-view-not-available",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-mcp-view-tools",
+          "size": "S",
+          "depends_on": [
+            "02-views-survive-a-broken-view/01-list-views-availability",
+            "02-views-survive-a-broken-view/02-data-profile-availability"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "613e6bbc"
+        },
+        {
+          "id": "02-assistant-rule",
+          "size": "M",
+          "depends_on": [
+            "04-assistant-view-not-available/01-mcp-view-tools"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "9c879b0a"
+        }
+      ]
+    }
+  ]
+}

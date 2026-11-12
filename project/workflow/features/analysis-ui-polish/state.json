@@ -1,0 +1,116 @@
+{
+  "feature": "analysis-ui-polish",
+  "title": "Analysis UI polish",
+  "branch": "feat/analysis-ui-polish",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/analysis-ui-polish",
+  "pr": "https://github.com/HeliosSoftware/titration/pull/135",
+  "created": "2026-11-05",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-design-folded",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-analysis-canvas-sources",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "f3e37a97"
+        },
+        {
+          "id": "02-briefs-and-registry",
+          "size": "S",
+          "depends_on": [
+            "01-design-folded/01-analysis-canvas-sources"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "96396619"
+        }
+      ]
+    },
+    {
+      "id": "02-block-head",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-stacked-detail-head",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "07683afa"
+        },
+        {
+          "id": "02-block-actions-menu",
+          "size": "M",
+          "depends_on": [
+            "02-block-head/01-stacked-detail-head"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "658f449"
+        }
+      ]
+    },
+    {
+      "id": "03-history-polish",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-working-copy-row",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "8f3c4341"
+        },
+        {
+          "id": "02-compact-confirm-box",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 2,
+          "last_failure": null,
+          "commit": "037eea91"
+        },
+        {
+          "id": "03-history-count",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "8d6dfa92"
+        }
+      ]
+    },
+    {
+      "id": "04-chart-scale",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-chart-at-page-scale",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "93d3b901"
+        }
+      ]
+    }
+  ],
+  "closed": "2026-11-09"
+}

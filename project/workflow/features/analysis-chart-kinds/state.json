@@ -1,0 +1,187 @@
+{
+  "feature": "analysis-chart-kinds",
+  "title": "Analysis chart kinds: catalog drawn by ECharts behind an adapter",
+  "branch": "feat/analysis-chart-kinds",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/analysis-chart-kinds",
+  "slot": 1,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/178",
+  "closed": "2026-11-11",
+  "created": "2026-11-10",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-decisions-on-record",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-adr-rule-and-brief",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "5c4511d5"
+        }
+      ]
+    },
+    {
+      "id": "02-catalog-and-spec",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-kind-catalog-and-spec",
+          "size": "L",
+          "depends_on": [
+            "01-decisions-on-record/01-adr-rule-and-brief"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "5c3142d3"
+        },
+        {
+          "id": "02-data-rules-by-shape",
+          "size": "M",
+          "depends_on": [
+            "02-catalog-and-spec/01-kind-catalog-and-spec"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c3f22de3"
+        }
+      ]
+    },
+    {
+      "id": "03-adapter-and-gallery",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-adapter-theme-and-series-kinds",
+          "size": "L",
+          "depends_on": [
+            "02-catalog-and-spec/02-data-rules-by-shape"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "4bb590b0"
+        },
+        {
+          "id": "02-remaining-kinds",
+          "size": "M",
+          "depends_on": [
+            "03-adapter-and-gallery/01-adapter-theme-and-series-kinds"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "4bb590b0"
+        },
+        {
+          "id": "03-gallery",
+          "size": "S",
+          "depends_on": [
+            "03-adapter-and-gallery/02-remaining-kinds"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "14da4e80"
+        },
+        {
+          "id": "04-retire-svg-charts",
+          "size": "M",
+          "depends_on": [
+            "03-adapter-and-gallery/02-remaining-kinds"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "14da4e80"
+        }
+      ]
+    },
+    {
+      "id": "04-run-validates",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-run-data-rules",
+          "size": "M",
+          "depends_on": [
+            "02-catalog-and-spec/02-data-rules-by-shape"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "524f7747"
+        },
+        {
+          "id": "02-sample-analysis",
+          "size": "M",
+          "depends_on": [
+            "04-run-validates/01-run-data-rules"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "9a01395c"
+        }
+      ]
+    },
+    {
+      "id": "05-editor-draws-and-selects",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-editor-document-run",
+          "size": "M",
+          "depends_on": [
+            "03-adapter-and-gallery/04-retire-svg-charts",
+            "04-run-validates/02-sample-analysis"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "3214bf7e"
+        },
+        {
+          "id": "02-select-a-mark",
+          "size": "M",
+          "depends_on": [
+            "05-editor-draws-and-selects/01-editor-document-run"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "a7ee5b9e"
+        }
+      ]
+    },
+    {
+      "id": "06-assistant-picks-the-kind",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-chart-skill-from-catalog",
+          "size": "M",
+          "depends_on": [
+            "02-catalog-and-spec/02-data-rules-by-shape",
+            "05-editor-draws-and-selects/01-editor-document-run"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "7931e375"
+        }
+      ]
+    }
+  ]
+}

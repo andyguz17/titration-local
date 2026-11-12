@@ -1,0 +1,337 @@
+{
+  "feature": "analysis-workbook",
+  "title": "Analysis workbook",
+  "branch": "feat/analysis-workbook",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/analysis-workbook",
+  "pr": "https://github.com/HeliosSoftware/titration/pull/28",
+  "created": "2026-10-21",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-analyses-service",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-postgres",
+          "size": "L",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "eed8191"
+        },
+        {
+          "id": "02-schema-and-seed",
+          "size": "M",
+          "depends_on": [
+            "01-analyses-service/01-postgres"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "204d285"
+        },
+        {
+          "id": "03-library-handlers",
+          "size": "M",
+          "depends_on": [
+            "01-analyses-service/02-schema-and-seed"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "e52f688"
+        },
+        {
+          "id": "04-analysis-read-and-create",
+          "size": "M",
+          "depends_on": [
+            "01-analyses-service/02-schema-and-seed"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "2e61fe7"
+        },
+        {
+          "id": "05-block-commands",
+          "size": "M",
+          "depends_on": [
+            "01-analyses-service/04-analysis-read-and-create"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "684a2a6"
+        },
+        {
+          "id": "06-clinical-draft-commands",
+          "size": "S",
+          "depends_on": [
+            "01-analyses-service/04-analysis-read-and-create"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "6bf2a12"
+        },
+        {
+          "id": "07-views-catalog",
+          "size": "S",
+          "depends_on": [
+            "01-analyses-service/02-schema-and-seed"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "869ed66"
+        },
+        {
+          "id": "08-home-reads-analyses",
+          "size": "M",
+          "depends_on": [
+            "01-analyses-service/04-analysis-read-and-create",
+            "01-analyses-service/06-clinical-draft-commands"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "a5a53db"
+        }
+      ]
+    },
+    {
+      "id": "02-library",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-service-and-store",
+          "size": "M",
+          "depends_on": [
+            "01-analyses-service/03-library-handlers",
+            "01-analyses-service/04-analysis-read-and-create"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c3fd461"
+        },
+        {
+          "id": "02-library-page",
+          "size": "M",
+          "depends_on": [
+            "02-library/01-service-and-store"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "96ef8a3"
+        },
+        {
+          "id": "03-folders-and-states",
+          "size": "M",
+          "depends_on": [
+            "02-library/02-library-page"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "0b0fa6e"
+        }
+      ]
+    },
+    {
+      "id": "03-editor",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-route-head-and-store",
+          "size": "M",
+          "depends_on": [
+            "02-library/01-service-and-store"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "78d4204"
+        },
+        {
+          "id": "02-blocks-and-outputs",
+          "size": "M",
+          "depends_on": [
+            "03-editor/01-route-head-and-store"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "642bc2c"
+        },
+        {
+          "id": "03-show-code-and-unsaved",
+          "size": "M",
+          "depends_on": [
+            "03-editor/02-blocks-and-outputs"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "14d33de"
+        },
+        {
+          "id": "04-in-and-out-of-document",
+          "size": "S",
+          "depends_on": [
+            "03-editor/02-blocks-and-outputs",
+            "01-analyses-service/05-block-commands"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "643922b"
+        },
+        {
+          "id": "05-add-delete-move",
+          "size": "M",
+          "depends_on": [
+            "03-editor/02-blocks-and-outputs",
+            "01-analyses-service/05-block-commands"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d41bc3e"
+        }
+      ]
+    },
+    {
+      "id": "04-new-analysis",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-template-set-it-up",
+          "size": "M",
+          "depends_on": [
+            "03-editor/02-blocks-and-outputs",
+            "02-library/02-library-page"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "2ff34f2"
+        },
+        {
+          "id": "02-start-from-the-data",
+          "size": "M",
+          "depends_on": [
+            "04-new-analysis/01-template-set-it-up",
+            "01-analyses-service/07-views-catalog"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "4f9dd72"
+        }
+      ]
+    },
+    {
+      "id": "05-data-segment",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-data-segment",
+          "size": "M",
+          "depends_on": [
+            "03-editor/02-blocks-and-outputs",
+            "01-analyses-service/07-views-catalog",
+            "01-analyses-service/05-block-commands"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "044674e"
+        }
+      ]
+    },
+    {
+      "id": "06-document",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-document-view",
+          "size": "M",
+          "depends_on": [
+            "03-editor/02-blocks-and-outputs"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "988999f"
+        },
+        {
+          "id": "02-edit-on-hover-and-default-view",
+          "size": "S",
+          "depends_on": [
+            "06-document/01-document-view"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "f1ba2d9"
+        }
+      ]
+    },
+    {
+      "id": "07-clinical-and-dark",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-clinical-draft-review",
+          "size": "M",
+          "depends_on": [
+            "03-editor/02-blocks-and-outputs",
+            "01-analyses-service/06-clinical-draft-commands"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "a338948"
+        },
+        {
+          "id": "02-permission-guard",
+          "size": "S",
+          "depends_on": [
+            "03-editor/05-add-delete-move",
+            "02-library/03-folders-and-states",
+            "07-clinical-and-dark/01-clinical-draft-review"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "7b31ddf"
+        },
+        {
+          "id": "03-dark-theme",
+          "size": "S",
+          "depends_on": [
+            "06-document/01-document-view",
+            "05-data-segment/01-data-segment",
+            "07-clinical-and-dark/01-clinical-draft-review",
+            "04-new-analysis/02-start-from-the-data"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "1c6ece2"
+        }
+      ]
+    }
+  ],
+  "closed": "2026-11-09"
+}

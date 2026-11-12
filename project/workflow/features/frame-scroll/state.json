@@ -1,0 +1,103 @@
+{
+  "feature": "frame-scroll",
+  "title": "Frame scroll",
+  "branch": "feat/frame-scroll",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/frame-scroll",
+  "pr": "https://github.com/HeliosSoftware/titration/pull/133",
+  "created": "2026-11-05",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-decision-log",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-brief-rows",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "3364d605"
+        }
+      ]
+    },
+    {
+      "id": "02-frame-scroll",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-ui-list-detail-scroll",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "22800754"
+        },
+        {
+          "id": "02-web-frame-height",
+          "size": "M",
+          "depends_on": [
+            "02-frame-scroll/01-ui-list-detail-scroll"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "a70da323"
+        }
+      ]
+    },
+    {
+      "id": "03-rows-virtualized",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-ui-virtual-rows",
+          "size": "L",
+          "depends_on": [
+            "02-frame-scroll/01-ui-list-detail-scroll"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "5d743d56"
+        },
+        {
+          "id": "02-web-block-output",
+          "size": "S",
+          "depends_on": [
+            "03-rows-virtualized/01-ui-virtual-rows",
+            "02-frame-scroll/02-web-frame-height"
+          ],
+          "status": "done",
+          "attempts": 2,
+          "last_failure": null,
+          "commit": "8dcf05b2"
+        }
+      ]
+    },
+    {
+      "id": "04-conversation-follows",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-web-dock-follow",
+          "size": "M",
+          "depends_on": [
+            "02-frame-scroll/02-web-frame-height"
+          ],
+          "status": "done",
+          "attempts": 2,
+          "last_failure": null,
+          "commit": "6425b733"
+        }
+      ]
+    }
+  ],
+  "closed": "2026-11-09"
+}

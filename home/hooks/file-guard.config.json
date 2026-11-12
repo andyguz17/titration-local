@@ -1,0 +1,56 @@
+{
+  "_doc": "Configuracion GLOBAL de file-guard.js v2 (2026-09-10). Objetivo: preservar los datos de la PC, no frenar el trabajo dentro de los proyectos. Claude NO puede editar este archivo (la carpeta hooks es de solo lectura para las herramientas): editalo a mano, o pide una copia nueva en ~/.claude-copiar. Rutas admiten ~, %LOCALAPPDATA%, $HOME. Tres niveles: deny (nunca), ask (pregunta una vez), y todo lo demas pasa sin prompt.",
+
+  "_workspaceRoots_doc": "AMBITO DE ESCRITURA. Dentro de estas raices (y del repo git de la sesion, de los temporales y de writableRoots) Claude puede crear, editar, mover y borrar. Fuera de ellas, cualquier escritura, movimiento o borrado se DENIEGA. Añade aqui cada carpeta de proyectos.",
+  "workspaceRoots": ["F:/Helios", "F:/Codigo de Altura", "//wsl$/Ubuntu/home/andres/Helios", "//wsl.localhost/Ubuntu/home/andres/Helios"],
+
+  "_writableRoots_doc": "Rutas de la carpeta de usuario donde Claude si puede escribir (memoria, skills, agentes, la carpeta de copia para actualizar el guard).",
+  "writableRoots": ["~/.claude/projects", "~/.claude/CLAUDE.md", "~/.claude/skills", "~/.claude/agents", "~/.claude-copiar"],
+
+  "_tempRoots_doc": "Bajo estas raices se permite borrar cualquier cosa (scratchpad de Claude, temporales).",
+  "tempRoots": ["%LOCALAPPDATA%/Temp", "%TEMP%", "/tmp"],
+
+  "_readOnlyPaths_doc": "DENY: ninguna herramienta puede editar, escribir, mover ni borrar nada aqui. Incluye la propia configuracion del guard para que el modelo no pueda desactivarlo.",
+  "readOnlyPaths": [
+    "~/.claude/settings.json", "~/.claude/settings.local.json", "~/.claude/hooks",
+    "~/.claude/.credentials.json", "~/.ssh", "~/.gnupg", "~/.aws", "~/.kube", "~/.azure"
+  ],
+
+  "_noDeletePaths_doc": "DENY: carpetas personales; nunca borrar ni mover nada dentro (ya quedan fuera del ambito, esto es una segunda red).",
+  "noDeletePaths": [
+    "~/Documents", "~/Desktop", "~/Pictures", "~/Videos", "~/Music", "~/OneDrive", "~/Downloads",
+    "~/3D Objects", "~/Contacts", "~/Favorites", "~/Links", "~/Saved Games", "~/Searches", "~/Zotero"
+  ],
+
+  "_ephemeralDirNames_doc": "Directorios de build/cache: se borran recursivamente sin preguntar, en cualquier lugar del ambito (incluye otros worktrees).",
+  "ephemeralDirNames": [
+    "node_modules", "dist", "build", "out", "bin", "obj", ".next", ".nuxt", ".cache", ".turbo",
+    ".parcel-cache", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", "target",
+    "coverage", ".nyc_output", "tmp", "temp", ".tmp", ".playwright-mcp", "playwright-report",
+    "test-results", ".angular", ".svelte-kit", ".vite", "TestResults", ".gradle", ".dart_tool"
+  ],
+
+  "_denyDirNames_doc": "DENY: si cualquier componente de la ruta objetivo tiene uno de estos nombres, el borrado/movimiento se deniega. .git tambien para escrituras directas.",
+  "denyDirNames": [".git", ".ssh", ".gnupg"],
+
+  "_denyGlobs_doc": "DENY: secretos; nunca se borran ni se mueven.",
+  "denyGlobs": [".env", ".env.*", "*.pem", "*.key", "*.pfx", "*.p12", "*.kdbx", "*.ppk"],
+
+  "_askDirNames_doc": "ASK: borrar dentro de estas carpetas pide confirmacion (datos, backups, semillas).",
+  "askDirNames": ["backup", "backups", "bak", "migration-data", "seeds", "fixtures"],
+
+  "_askGlobs_doc": "ASK: borrar archivos de datos pide confirmacion.",
+  "askGlobs": [
+    "*.dump", "*.bak", "*.backup", "*.sqlite", "*.sqlite3", "*.db",
+    "*.csv", "*.xlsx", "*.docx", "*.pdf", "*.ndjson", "*.parquet"
+  ],
+
+  "_protectedBranches_doc": "DENY: git push a estas ramas (explicito, HEAD:main, o implicito estando en ellas). gh pr merge tambien se deniega: los PR los fusiona el usuario.",
+  "protectedBranches": ["main", "master"],
+
+  "_dockerVolumeDeletion_doc": "docker compose down -v, docker volume rm/prune, docker system prune --volumes: ask | deny | allow.",
+  "dockerVolumeDeletion": "ask",
+
+  "_nonEphemeralRecursiveDelete_doc": "rm -rf de un directorio que NO es efimero, dentro del ambito: ask | deny | allow.",
+  "nonEphemeralRecursiveDelete": "ask"
+}

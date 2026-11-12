@@ -1,0 +1,29 @@
+{
+  "feature": "<slug>",
+  "title": "<short title>",
+  "branch": "feat/<slug>",
+  "worktree": "<absolute path of the worktree, forward slashes>",
+  "slot": "<1-9, from `state.js <slug> slot auto`>",
+  "pr": null,
+  "closed": null,
+  "created": "YYYY-MM-DD",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-<slug>",
+      "status": "todo",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-<slug>",
+          "size": "S",
+          "depends_on": [],
+          "status": "todo",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        }
+      ]
+    }
+  ]
+}
