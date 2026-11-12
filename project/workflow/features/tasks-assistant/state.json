@@ -50,10 +50,10 @@
           "depends_on": [
             "01-read-and-note/03-mcp-task-tools"
           ],
-          "status": "in_progress",
+          "status": "implemented",
           "attempts": 0,
           "last_failure": null,
-          "commit": null
+          "commit": "54a219f7"
         },
         {
           "id": "05-web-note-mark",
@@ -61,16 +61,16 @@
           "depends_on": [
             "01-read-and-note/01-note-author-mark"
           ],
-          "status": "in_progress",
+          "status": "implemented",
           "attempts": 0,
           "last_failure": null,
-          "commit": null
+          "commit": "987df844"
         }
       ]
     },
     {
       "id": "02-item-sources",
-      "status": "todo",
+      "status": "in_progress",
       "manual": null,
       "tickets": [
         {
@@ -79,7 +79,7 @@
           "depends_on": [
             "01-read-and-note/03-mcp-task-tools"
           ],
-          "status": "todo",
+          "status": "in_progress",
           "attempts": 0,
           "last_failure": null,
           "commit": null
@@ -90,7 +90,7 @@
           "depends_on": [
             "02-item-sources/01-assistant-item-sources"
           ],
-          "status": "todo",
+          "status": "in_progress",
           "attempts": 0,
           "last_failure": null,
           "commit": null
