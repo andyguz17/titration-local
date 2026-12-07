@@ -1,0 +1,200 @@
+{
+  "feature": "playbook-install-and-use",
+  "title": "Install a playbook and have the Assistant use it",
+  "branch": "feat/playbook-install-and-use",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/playbook-install-and-use",
+  "slot": 3,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/466",
+  "closed": "2026-11-27",
+  "created": "2026-11-26",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-decision-and-authoring",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-adr",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "a525c40d"
+        },
+        {
+          "id": "02-format-template-and-skill",
+          "size": "M",
+          "depends_on": [
+            "01-decision-and-authoring/01-adr"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "5f2f8cf1"
+        }
+      ]
+    },
+    {
+      "id": "02-catalog-in-the-service",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-format-reader-and-sources",
+          "size": "L",
+          "depends_on": [
+            "01-decision-and-authoring/02-format-template-and-skill"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "3054dfd7"
+        },
+        {
+          "id": "02-sample-playbooks-and-ci-check",
+          "size": "M",
+          "depends_on": [
+            "02-catalog-in-the-service/01-format-reader-and-sources"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "87c37c5a"
+        },
+        {
+          "id": "03-requirements-checker",
+          "size": "M",
+          "depends_on": [
+            "02-catalog-in-the-service/01-format-reader-and-sources"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d615e825"
+        },
+        {
+          "id": "04-catalog-endpoints",
+          "size": "M",
+          "depends_on": [
+            "02-catalog-in-the-service/02-sample-playbooks-and-ci-check",
+            "02-catalog-in-the-service/03-requirements-checker"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "25a54a01"
+        }
+      ]
+    },
+    {
+      "id": "03-install-and-remove",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-view-door-reuses-identical",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "7aacd61b"
+        },
+        {
+          "id": "02-install-and-remove",
+          "size": "L",
+          "depends_on": [
+            "02-catalog-in-the-service/04-catalog-endpoints",
+            "03-install-and-remove/01-view-door-reuses-identical"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d5d91e55"
+        }
+      ]
+    },
+    {
+      "id": "04-playbooks-page",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-ui-requirement-and-piece-lines",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "5e30630b"
+        },
+        {
+          "id": "02-list-and-detail",
+          "size": "M",
+          "depends_on": [
+            "02-catalog-in-the-service/04-catalog-endpoints",
+            "04-playbooks-page/01-ui-requirement-and-piece-lines"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "62b71741"
+        },
+        {
+          "id": "03-install-remove-and-try-it",
+          "size": "M",
+          "depends_on": [
+            "04-playbooks-page/02-list-and-detail",
+            "03-install-and-remove/02-install-and-remove"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "5e6197d8"
+        },
+        {
+          "id": "04-menu-and-browse",
+          "size": "S",
+          "depends_on": [
+            "04-playbooks-page/02-list-and-detail"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "769146f3"
+        }
+      ]
+    },
+    {
+      "id": "05-assistant-uses-a-playbook",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-titration-playbook-for-the-assistant",
+          "size": "L",
+          "depends_on": [
+            "03-install-and-remove/02-install-and-remove"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "bd427abc"
+        },
+        {
+          "id": "02-assistant-and-mcp",
+          "size": "M",
+          "depends_on": [
+            "05-assistant-uses-a-playbook/01-titration-playbook-for-the-assistant"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "e8b355a0"
+        }
+      ]
+    }
+  ]
+}

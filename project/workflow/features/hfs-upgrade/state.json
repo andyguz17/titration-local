@@ -1,0 +1,77 @@
+{
+  "feature": "hfs-upgrade",
+  "title": "HFS 0.2.10: upgrade, adapt and lower the limits",
+  "branch": "feat/hfs-upgrade",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/hfs-upgrade",
+  "slot": 3,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/453",
+  "closed": "2026-11-26",
+  "created": "2026-11-25",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-hfs-0-2-10-in-both-stacks",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-move-the-pin",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c1b2ad5c"
+        },
+        {
+          "id": "02-compose-health-without-a-shell",
+          "size": "M",
+          "depends_on": [
+            "01-hfs-0-2-10-in-both-stacks/01-move-the-pin"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "b276a7af"
+        }
+      ]
+    },
+    {
+      "id": "02-a-query-out-of-time-says-so",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-recognise-the-timeout-answer",
+          "size": "M",
+          "depends_on": [
+            "01-hfs-0-2-10-in-both-stacks/01-move-the-pin"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "16f2f5fb"
+        }
+      ]
+    },
+    {
+      "id": "03-limits-from-measurements",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-measure-and-set-the-limits",
+          "size": "M",
+          "depends_on": [
+            "01-hfs-0-2-10-in-both-stacks/02-compose-health-without-a-shell",
+            "02-a-query-out-of-time-says-so/01-recognise-the-timeout-answer"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "524467de"
+        }
+      ]
+    }
+  ]
+}

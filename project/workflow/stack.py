@@ -30,8 +30,13 @@ from pathlib import Path
 ROOT = Path("/home/andres/Helios/titration")
 WORKFLOW = Path(__file__).resolve().parent
 SECRETS = WORKFLOW / "secrets" / "secrets.json"
+# The newest installed Node 26 (a pinned patch version broke `up` when nvm moved to 26.13.1, 2026-11-20).
+NODE_BIN = max(
+    Path("/home/andres/.nvm/versions/node").glob("v26.*"),
+    key=lambda d: tuple(int(n) for n in d.name[1:].split(".")),
+) / "bin"
 PATH = (
-    "/home/andres/.nvm/versions/node/v26.13.0/bin:/home/andres/.dotnet:/home/andres/.dotnet/tools:"
+    f"{NODE_BIN}:/home/andres/.dotnet:/home/andres/.dotnet/tools:"
     f"{ROOT}/.claude/toolchain/bin:/home/andres/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 )
 ENV = {

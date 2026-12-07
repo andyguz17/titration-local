@@ -1,0 +1,126 @@
+{
+  "feature": "loads-through-hie",
+  "title": "Fresh data shape and every load through HIE",
+  "branch": "feat/loads-through-hie",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/loads-through-hie",
+  "slot": 2,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/440",
+  "closed": "2026-11-26",
+  "created": "2026-11-25",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-fresh-shape",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-conformance-types-hidden",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "41982407"
+        },
+        {
+          "id": "02-stale-on-delivery",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "96b509e2"
+        },
+        {
+          "id": "03-profile-restarts",
+          "size": "S",
+          "depends_on": [
+            "01-fresh-shape/02-stale-on-delivery"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "bda1a4ba"
+        }
+      ]
+    },
+    {
+      "id": "02-local-loads",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-samples-folder",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d5f84e07"
+        },
+        {
+          "id": "02-load-through-hie",
+          "size": "M",
+          "depends_on": [
+            "02-local-loads/01-samples-folder"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "0cb1e8e8"
+        },
+        {
+          "id": "03-tests-and-docs",
+          "size": "M",
+          "depends_on": [
+            "02-local-loads/02-load-through-hie"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "4bad208d"
+        }
+      ]
+    },
+    {
+      "id": "03-deploy-seed",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-seed-through-hie",
+          "size": "L",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "b44ee8ad"
+        },
+        {
+          "id": "02-views-leave-the-seed",
+          "size": "M",
+          "depends_on": [
+            "03-deploy-seed/01-seed-through-hie",
+            "02-local-loads/03-tests-and-docs"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "fcc45f0a"
+        },
+        {
+          "id": "03-docs",
+          "size": "S",
+          "depends_on": [
+            "03-deploy-seed/02-views-leave-the-seed"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "34fc7641"
+        }
+      ]
+    }
+  ]
+}

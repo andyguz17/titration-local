@@ -1,0 +1,234 @@
+{
+  "feature": "conversation-documents",
+  "title": "A document attached to a message",
+  "branch": "feat/conversation-documents",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/conversation-documents",
+  "slot": 2,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/417",
+  "closed": "2026-11-24",
+  "created": "2026-11-23",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-ui-parts",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-document-chip",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "3e6127d2"
+        },
+        {
+          "id": "02-composer-documents",
+          "size": "M",
+          "depends_on": [
+            "01-ui-parts/01-document-chip"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "0042cab3"
+        },
+        {
+          "id": "03-panel-frame",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "90b8ea7"
+        },
+        {
+          "id": "04-pdf-view",
+          "size": "L",
+          "depends_on": [
+            "01-ui-parts/03-panel-frame"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "5a90d2f3"
+        },
+        {
+          "id": "05-document-views",
+          "size": "M",
+          "depends_on": [
+            "01-ui-parts/04-pdf-view"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "5a90d2f3"
+        }
+      ]
+    },
+    {
+      "id": "02-conversation-owns-documents",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-document-conversation-link",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "46e80fd9"
+        },
+        {
+          "id": "02-document-delete",
+          "size": "M",
+          "depends_on": [
+            "02-conversation-owns-documents/01-document-conversation-link"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "c4fc2f2b"
+        },
+        {
+          "id": "03-retire-analysis-link",
+          "size": "M",
+          "depends_on": [
+            "02-conversation-owns-documents/02-document-delete"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "80d54bb9"
+        },
+        {
+          "id": "04-turn-document-details",
+          "size": "M",
+          "depends_on": [
+            "02-conversation-owns-documents/01-document-conversation-link"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c0814098"
+        },
+        {
+          "id": "05-delete-with-conversation",
+          "size": "M",
+          "depends_on": [
+            "02-conversation-owns-documents/02-document-delete"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "a812d173"
+        }
+      ]
+    },
+    {
+      "id": "03-attach-and-send",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-attach-in-conversation",
+          "size": "L",
+          "depends_on": [
+            "01-ui-parts/02-composer-documents",
+            "02-conversation-owns-documents/02-document-delete"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "4d3e2a9b"
+        },
+        {
+          "id": "02-attach-on-start",
+          "size": "M",
+          "depends_on": [
+            "03-attach-and-send/01-attach-in-conversation"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c1f7df70"
+        },
+        {
+          "id": "03-documents-in-thread",
+          "size": "M",
+          "depends_on": [
+            "02-conversation-owns-documents/04-turn-document-details",
+            "03-attach-and-send/01-attach-in-conversation"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "42b9fcd"
+        }
+      ]
+    },
+    {
+      "id": "04-document-on-the-right",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-open-and-close",
+          "size": "M",
+          "depends_on": [
+            "01-ui-parts/03-panel-frame",
+            "03-attach-and-send/03-documents-in-thread"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "7fb0c865"
+        },
+        {
+          "id": "02-document-shown",
+          "size": "M",
+          "depends_on": [
+            "04-document-on-the-right/01-open-and-close",
+            "01-ui-parts/05-document-views"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "49b22a8c"
+        }
+      ]
+    },
+    {
+      "id": "05-cited-passage",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-reader-citations",
+          "size": "L",
+          "depends_on": [
+            "02-conversation-owns-documents/04-turn-document-details"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "2dda6d2a"
+        },
+        {
+          "id": "02-page-links",
+          "size": "M",
+          "depends_on": [
+            "05-cited-passage/01-reader-citations",
+            "04-document-on-the-right/02-document-shown"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "84d2f775"
+        }
+      ]
+    }
+  ]
+}

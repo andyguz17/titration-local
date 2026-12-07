@@ -1,0 +1,12 @@
+{
+  "feature": "conversation-playbook-questions",
+  "title": "The questions of installed playbooks on Start",
+  "branch": "feat/conversation-playbook-questions",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/start-page-playbooks-after-install",
+  "slot": 3,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/495",
+  "closed": null,
+  "created": "2026-12-01",
+  "paused": null,
+  "epics": []
+}

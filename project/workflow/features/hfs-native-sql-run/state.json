@@ -1,0 +1,185 @@
+{
+  "feature": "hfs-native-sql-run",
+  "title": "HFS native $sql-run: PostgreSQL dialect and what the Assistant reads (issue #460)",
+  "branch": "feat/hfs-native-sql-run",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/hfs-native-sql-run",
+  "slot": 2,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/498",
+  "closed": null,
+  "created": "2026-11-26",
+  "paused": {
+    "ticket": "05-release-pin-and-measure/01-pin-hfs-release",
+    "reason": "No HFS release after v0.2.10 contains hfs#2958 yet (checked 2026-11-26); the pin waits for it"
+  },
+  "epics": [
+    {
+      "id": "01-postgresql-dialect",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-hfs-on-postgresql-everywhere",
+          "size": "L",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "378ddfb3"
+        },
+        {
+          "id": "02-own-sql-on-postgresql",
+          "size": "M",
+          "depends_on": [
+            "01-postgresql-dialect/01-hfs-on-postgresql-everywhere"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "e0c92266"
+        },
+        {
+          "id": "03-statement-check-postgresql",
+          "size": "L",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "bfbbc6aa"
+        },
+        {
+          "id": "04-assistant-texts-docs-adr",
+          "size": "S",
+          "depends_on": [
+            "01-postgresql-dialect/03-statement-check-postgresql"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "e2eaee28"
+        }
+      ]
+    },
+    {
+      "id": "02-long-calculations-and-views",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-calculation-deadline",
+          "size": "M",
+          "depends_on": [
+            "01-postgresql-dialect/01-hfs-on-postgresql-everywhere"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "4ec3834e"
+        },
+        {
+          "id": "02-create-view-slow-read",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "43258ef2"
+        }
+      ]
+    },
+    {
+      "id": "03-resource-shape",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-fhir-element-definitions",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "daeeb4b6"
+        },
+        {
+          "id": "02-shape-kinds-values-ranges",
+          "size": "M",
+          "depends_on": [
+            "03-resource-shape/01-fhir-element-definitions"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "fe9f1395"
+        },
+        {
+          "id": "03-shape-sample-across-sources",
+          "size": "M",
+          "depends_on": [
+            "03-resource-shape/02-shape-kinds-values-ranges"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "85292860"
+        }
+      ]
+    },
+    {
+      "id": "04-calculation-summary",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-result-summary",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "114e3061"
+        },
+        {
+          "id": "02-summary-in-tool",
+          "size": "S",
+          "depends_on": [
+            "04-calculation-summary/01-result-summary"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c459a0e1"
+        }
+      ]
+    },
+    {
+      "id": "05-release-pin-and-measure",
+      "status": "in_progress",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-pin-hfs-release",
+          "size": "S",
+          "depends_on": [
+            "01-postgresql-dialect/02-own-sql-on-postgresql"
+          ],
+          "status": "todo",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        },
+        {
+          "id": "02-measure-20m",
+          "size": "M",
+          "depends_on": [
+            "05-release-pin-and-measure/01-pin-hfs-release",
+            "02-long-calculations-and-views/01-calculation-deadline"
+          ],
+          "status": "in_progress",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "82e8561b"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "feature": "shell-frame-2026-10",
+  "title": "Shell frame",
+  "branch": "feat/shell-frame",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/shell-frame",
+  "pr": "https://github.com/HeliosSoftware/titration/pull/6",
+  "created": "2026-10-20",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-app-foundation",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-library-consumer",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "9037bd5"
+        },
+        {
+          "id": "02-test-runner",
+          "size": "S",
+          "depends_on": [
+            "01-app-foundation/01-library-consumer"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "6f91f66"
+        },
+        {
+          "id": "03-theme-store",
+          "size": "S",
+          "depends_on": [
+            "01-app-foundation/02-test-runner"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "a6547a6"
+        }
+      ]
+    },
+    {
+      "id": "02-navigation",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-route-table",
+          "size": "M",
+          "depends_on": [
+            "01-app-foundation/03-theme-store"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "f1f98ed"
+        },
+        {
+          "id": "02-page-landings",
+          "size": "M",
+          "depends_on": [
+            "02-navigation/01-route-table"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "9997cc6"
+        },
+        {
+          "id": "03-session-config",
+          "size": "S",
+          "depends_on": [
+            "02-navigation/01-route-table"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "59c31d3"
+        },
+        {
+          "id": "04-sidebar",
+          "size": "M",
+          "depends_on": [
+            "02-navigation/02-page-landings",
+            "02-navigation/03-session-config"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "5ec2be4"
+        },
+        {
+          "id": "05-rail-persistence",
+          "size": "S",
+          "depends_on": [
+            "02-navigation/04-sidebar"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "173dde9"
+        }
+      ]
+    },
+    {
+      "id": "03-topbar-and-menu",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-topbar-and-theme-toggle",
+          "size": "M",
+          "depends_on": [
+            "02-navigation/05-rail-persistence"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "9d45945"
+        },
+        {
+          "id": "02-user-menu",
+          "size": "M",
+          "depends_on": [
+            "03-topbar-and-menu/01-topbar-and-theme-toggle"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "2c6831d"
+        }
+      ]
+    },
+    {
+      "id": "04-palette",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-palette-dialog-and-commands",
+          "size": "M",
+          "depends_on": [
+            "03-topbar-and-menu/02-user-menu"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "3fea8ba"
+        },
+        {
+          "id": "02-ask-row-and-items",
+          "size": "S",
+          "depends_on": [
+            "04-palette/01-palette-dialog-and-commands"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "5208f3c"
+        },
+        {
+          "id": "03-shortcuts-mode-and-sequences",
+          "size": "M",
+          "depends_on": [
+            "04-palette/02-ask-row-and-items"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "246ec4c"
+        }
+      ]
+    },
+    {
+      "id": "05-http-and-proxy",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-http-client",
+          "size": "M",
+          "depends_on": [
+            "01-app-foundation/02-test-runner"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "5493275"
+        },
+        {
+          "id": "02-assistant-proxy",
+          "size": "S",
+          "depends_on": [
+            "05-http-and-proxy/01-http-client"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "a3c2636"
+        }
+      ]
+    },
+    {
+      "id": "06-decisions-and-rules",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-adr-web-architecture",
+          "size": "S",
+          "depends_on": [
+            "04-palette/03-shortcuts-mode-and-sequences",
+            "05-http-and-proxy/02-assistant-proxy"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "779085b"
+        },
+        {
+          "id": "02-app-readme",
+          "size": "S",
+          "depends_on": [
+            "06-decisions-and-rules/01-adr-web-architecture"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "83d916b"
+        },
+        {
+          "id": "03-ui-skill-consumer",
+          "size": "S",
+          "depends_on": [
+            "06-decisions-and-rules/01-adr-web-architecture"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "4b03c44"
+        }
+      ]
+    }
+  ],
+  "closed": "2026-11-09"
+}

@@ -1,226 +1,131 @@
 {
   "feature": "tasks-page",
-  "title": "The Tasks page",
+  "title": "The Tasks page in the conversation-first design",
   "branch": "feat/tasks-page",
   "worktree": "/home/andres/Helios/titration/.claude/worktrees/tasks-page",
   "slot": 2,
-  "pr": "https://github.com/HeliosSoftware/titration/pull/204",
-  "closed": "2026-11-12",
-  "created": "2026-11-11",
+  "pr": "https://github.com/HeliosSoftware/titration/pull/372",
+  "closed": "2026-11-23",
+  "created": "2026-11-23",
   "paused": null,
   "epics": [
     {
-      "id": "01-tasks-service",
+      "id": "01-task-passage",
       "status": "done",
       "manual": "pass",
       "tickets": [
         {
-          "id": "01-store-create-get",
+          "id": "01-reference-passage",
           "size": "L",
           "depends_on": [],
           "status": "done",
           "attempts": 0,
           "last_failure": null,
-          "commit": "aa0caa87"
+          "commit": "a61c2826"
         },
         {
-          "id": "02-list-tasks",
-          "size": "M",
-          "depends_on": [
-            "01-tasks-service/01-store-create-get"
-          ],
-          "status": "done",
-          "attempts": 0,
-          "last_failure": null,
-          "commit": "984a9e15"
-        },
-        {
-          "id": "03-status-and-notes",
-          "size": "M",
-          "depends_on": [
-            "01-tasks-service/01-store-create-get"
-          ],
-          "status": "done",
-          "attempts": 0,
-          "last_failure": null,
-          "commit": "a0132202"
-        },
-        {
-          "id": "04-update-task",
+          "id": "02-assistant-tools-passage",
           "size": "S",
           "depends_on": [
-            "01-tasks-service/03-status-and-notes"
+            "01-task-passage/01-reference-passage"
           ],
           "status": "done",
           "attempts": 0,
           "last_failure": null,
-          "commit": "bfe81291"
-        },
-        {
-          "id": "05-search-references",
-          "size": "M",
-          "depends_on": [
-            "01-tasks-service/01-store-create-get"
-          ],
-          "status": "done",
-          "attempts": 0,
-          "last_failure": null,
-          "commit": "71abab6d"
+          "commit": "798adb8c"
         }
       ]
     },
     {
-      "id": "02-tasks-page",
+      "id": "02-task-list",
       "status": "done",
       "manual": "pass",
       "tickets": [
         {
-          "id": "01-ui-parts",
+          "id": "01-page-head",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "edbd7f9a"
+        },
+        {
+          "id": "02-task-rows",
           "size": "M",
           "depends_on": [],
           "status": "done",
           "attempts": 0,
           "last_failure": null,
-          "commit": "2a66106b"
-        },
-        {
-          "id": "02-web-service-and-store",
-          "size": "S",
-          "depends_on": [
-            "01-tasks-service/05-search-references"
-          ],
-          "status": "done",
-          "attempts": 0,
-          "last_failure": null,
-          "commit": "21c4f76e"
-        },
-        {
-          "id": "03-list-and-views",
-          "size": "M",
-          "depends_on": [
-            "02-tasks-page/01-ui-parts",
-            "02-tasks-page/02-web-service-and-store"
-          ],
-          "status": "done",
-          "attempts": 0,
-          "last_failure": null,
-          "commit": "517854f0"
-        },
-        {
-          "id": "04-task-detail",
-          "size": "M",
-          "depends_on": [
-            "02-tasks-page/03-list-and-views"
-          ],
-          "status": "done",
-          "attempts": 0,
-          "last_failure": null,
-          "commit": "e7b31c12"
-        },
-        {
-          "id": "05-loading-and-error",
-          "size": "S",
-          "depends_on": [
-            "02-tasks-page/04-task-detail"
-          ],
-          "status": "done",
-          "attempts": 0,
-          "last_failure": null,
-          "commit": "b5e59407"
+          "commit": "2761267d"
         }
       ]
     },
     {
-      "id": "03-create-and-edit",
+      "id": "03-task-detail",
       "status": "done",
       "manual": "pass",
       "tickets": [
         {
-          "id": "01-new-task-form",
-          "size": "M",
-          "depends_on": [
-            "02-tasks-page/04-task-detail"
-          ],
-          "status": "done",
-          "attempts": 1,
-          "last_failure": null,
-          "commit": "6eef3953"
-        },
-        {
-          "id": "02-edit-and-point-at",
-          "size": "M",
-          "depends_on": [
-            "03-create-and-edit/01-new-task-form"
-          ],
-          "status": "done",
-          "attempts": 1,
-          "last_failure": null,
-          "commit": "fc964b9d"
-        }
-      ]
-    },
-    {
-      "id": "04-status-and-notes",
-      "status": "done",
-      "manual": "pass",
-      "tickets": [
-        {
-          "id": "01-status-band-notes",
-          "size": "M",
-          "depends_on": [
-            "02-tasks-page/04-task-detail"
-          ],
-          "status": "done",
-          "attempts": 0,
-          "last_failure": null,
-          "commit": "b4bc37da"
-        }
-      ]
-    },
-    {
-      "id": "05-ask-bar",
-      "status": "done",
-      "manual": "pass",
-      "tickets": [
-        {
-          "id": "01-palette-query-rows",
+          "id": "01-detail-head-and-details",
           "size": "M",
           "depends_on": [],
           "status": "done",
           "attempts": 0,
           "last_failure": null,
-          "commit": "58cea3bb"
+          "commit": "2e59a3b1"
         },
         {
-          "id": "02-create-task-row",
-          "size": "S",
+          "id": "02-quoted-passage-part",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "086ed423"
+        },
+        {
+          "id": "03-where-it-comes-from",
+          "size": "M",
           "depends_on": [
-            "05-ask-bar/01-palette-query-rows",
-            "03-create-and-edit/01-new-task-form"
+            "01-task-passage/01-reference-passage",
+            "03-task-detail/02-quoted-passage-part"
           ],
           "status": "done",
           "attempts": 0,
           "last_failure": null,
-          "commit": "3871c277"
+          "commit": "ce769e1c"
+        },
+        {
+          "id": "04-open-at-this-passage",
+          "size": "M",
+          "depends_on": [
+            "03-task-detail/03-where-it-comes-from"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "8c545efa"
         }
       ]
     },
     {
-      "id": "06-home-and-sidebar",
+      "id": "04-docs",
       "status": "done",
       "manual": "pass",
       "tickets": [
         {
-          "id": "01-home-reads-tasks",
-          "size": "M",
+          "id": "01-roadmap-matrix-readme",
+          "size": "S",
           "depends_on": [
-            "01-tasks-service/02-list-tasks",
-            "02-tasks-page/02-web-service-and-store"
+            "03-task-detail/04-open-at-this-passage",
+            "02-task-list/02-task-rows",
+            "01-task-passage/02-assistant-tools-passage"
           ],
           "status": "done",
           "attempts": 0,
           "last_failure": null,
-          "commit": "1e7db568"
+          "commit": "ec260a78"
         }
       ]
     }

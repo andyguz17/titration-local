@@ -1,15 +1,15 @@
 ---
 name: gate-red-environment-push-and-watch-ci
-description: "When the local pre-push gate is red and it is probably the environment or the gate itself, push the PR anyway and monitor CI; CI decides (Andy, 2026-11-11)"
+description: "No local pre-push gate in /execute: once everything is validated, push the branch, open the PR and monitor CI; CI reds are real, never the environment (Andy, 2026-11-22; supersedes the 2026-11-11 version)"
 metadata:
   node_type: memory
   type: feedback
-  originSessionId: 847b6949-98f2-419e-985b-99936e9ded1f
-  modified: 2026-11-11T16:38:24.614Z
+  originSessionId: d2bdd5de-c201-4833-8c51-2a2e18b16bd4
+  modified: 2026-11-22T15:52:48.545Z
 ---
 
-When the pre-push gate (`gate.js`, /execute step 4) fails and the failure is probably environmental and not a real bug of our changes, do not stop and ask: push, open the PR and monitor CI until it ends. CI is what really says whether the change is fine.
+Rule from Andy, 2026-11-22 (after shell-frame, where the local gate first failed on a stale Node path): the pre-push gate does not need to run locally; it only delays things. Once every ticket is validated, the branch is pushed, the PR opened and CI monitored until it ends.
 
-**Why:** Andy said on 2026-11-11 (analysis-row-windows, gate red on a `compose.python-runtime.yaml` step that exists neither in main nor in CI) that "this already happened several times" and stopping wastes his time. Related: [[local-delivery-workflow]] (CI is the gate), [[ci-minutes]].
+**Why:** his words: the local run "solamente atrasa las cosas" and pushing straight to CI means "las fallas no son atribuidas al ambiente". Earlier step of the same idea on 2026-11-11: a local gate red by environment was already "push anyway and watch CI".
 
-**How to apply:** check quickly whether the red step touches the change (does main fail too, does CI run that step, is a local tool or file missing). If environmental: PR with a line in the body naming the locally red step, then watch the CI run; a CI red is real and goes back to an implementer. A red test, check or build of a touched area is still a real failure: stop and report. My interpretation: this covers /execute and any other pre-push run. The file-guard blocks edits to `<root>/.claude/workflow/gate.js` from a worktree session, so a stale gate step is for Andy to fix (`!`), not a reason to hold the PR.
+**How to apply:** `/execute` step 4 (skill, committer agent and workflow README rewritten 2026-11-22): stack down, committer pushes and opens the PR with no gate, I watch `gh pr checks <n> --watch`; a CI red goes back to an implementer with the job's error line, then push and watch again. `gate.js` stays only as a tool Andy may run by hand. My interpretation: this also covers any other push I prepare (fix branches, docs PRs), not only /execute. Related: [[local-delivery-workflow]], [[ci-minutes]], [[pr-merge-is-andys]].

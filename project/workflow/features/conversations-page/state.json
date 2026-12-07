@@ -1,0 +1,172 @@
+{
+  "feature": "conversations-page",
+  "title": "The list of conversations",
+  "branch": "feat/conversations-page",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/conversations-page",
+  "slot": 4,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/393",
+  "closed": "2026-11-23",
+  "created": "2026-11-23",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-assistant-contract",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-decision-record",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "8c02ed90"
+        },
+        {
+          "id": "02-list",
+          "size": "M",
+          "depends_on": [
+            "01-assistant-contract/01-decision-record"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "4e70d1ee"
+        },
+        {
+          "id": "03-rename",
+          "size": "M",
+          "depends_on": [
+            "01-assistant-contract/01-decision-record"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "72b6e384"
+        },
+        {
+          "id": "04-delete",
+          "size": "L",
+          "depends_on": [
+            "01-assistant-contract/01-decision-record"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d6edbf5b"
+        }
+      ]
+    },
+    {
+      "id": "02-page",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-web-client",
+          "size": "M",
+          "depends_on": [
+            "01-assistant-contract/02-list"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "79405c1a"
+        },
+        {
+          "id": "02-page-and-route",
+          "size": "M",
+          "depends_on": [
+            "02-page/01-web-client"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "95afc630"
+        },
+        {
+          "id": "03-search-and-date",
+          "size": "M",
+          "depends_on": [
+            "02-page/02-page-and-route"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "f677721d"
+        },
+        {
+          "id": "04-states",
+          "size": "S",
+          "depends_on": [
+            "02-page/02-page-and-route"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "91fd27fa"
+        }
+      ]
+    },
+    {
+      "id": "03-rename",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-rename-in-place",
+          "size": "M",
+          "depends_on": [
+            "01-assistant-contract/03-rename",
+            "02-page/02-page-and-route"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "aa5962d1"
+        }
+      ]
+    },
+    {
+      "id": "04-select-and-delete",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-selection-foot",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "ac8af683"
+        },
+        {
+          "id": "02-select-and-delete",
+          "size": "M",
+          "depends_on": [
+            "01-assistant-contract/04-delete",
+            "02-page/02-page-and-route",
+            "04-select-and-delete/01-selection-foot"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "23617bdb"
+        },
+        {
+          "id": "03-task-origin-deleted",
+          "size": "S",
+          "depends_on": [
+            "01-assistant-contract/04-delete"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "04bbda75"
+        }
+      ]
+    }
+  ]
+}

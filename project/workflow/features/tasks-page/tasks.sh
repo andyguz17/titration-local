@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Validation helper of the tasks-page feature (slot 2). Test tooling only: never copied into the repository.
+# Validation helper of the tasks-page feature (slot 2, conversation-first design). Test tooling only: never copied into the repository.
 # Every command talks to the titration service of the slot as the default person of Northgate Health.
 #   tasks.sh tomorrow                      the day after today in the Organization's time zone (YYYY-MM-DD)
 #   tasks.sh today                         today in the Organization's time zone

@@ -1,0 +1,296 @@
+{
+  "feature": "conversation-page",
+  "title": "The conversation as a page",
+  "branch": "feat/conversation-page",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/conversation-page",
+  "slot": 3,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/403",
+  "closed": "2026-11-23",
+  "created": "2026-11-23",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-ui-parts",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-orb",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c2ce2449"
+        },
+        {
+          "id": "02-start-composer-and-starters",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "01f5fd04"
+        },
+        {
+          "id": "03-suggestions",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c57fdceb"
+        },
+        {
+          "id": "04-in-product-link",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "923457f6"
+        },
+        {
+          "id": "05-thread-status-line",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "859328ab"
+        },
+        {
+          "id": "06-queued-message",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "fd22f8e4"
+        }
+      ]
+    },
+    {
+      "id": "02-assistant-in-a-conversation",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-conversation-page-kind",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "888caf3c"
+        },
+        {
+          "id": "02-start-starters",
+          "size": "M",
+          "depends_on": [
+            "02-assistant-in-a-conversation/01-conversation-page-kind"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "3df7c9cd"
+        },
+        {
+          "id": "03-suggestions-in-a-turn",
+          "size": "M",
+          "depends_on": [
+            "02-assistant-in-a-conversation/01-conversation-page-kind"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "4d38d47e"
+        },
+        {
+          "id": "04-prompt-links-and-limits",
+          "size": "S",
+          "depends_on": [
+            "02-assistant-in-a-conversation/01-conversation-page-kind"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "e52aa546"
+        }
+      ]
+    },
+    {
+      "id": "03-start-and-conversation-page",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-routes-and-new-conversation",
+          "size": "M",
+          "depends_on": [
+            "02-assistant-in-a-conversation/01-conversation-page-kind"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "00a65c2d"
+        },
+        {
+          "id": "02-one-conversation-per-page-store",
+          "size": "M",
+          "depends_on": [
+            "03-start-and-conversation-page/01-routes-and-new-conversation"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "216cfeb6"
+        },
+        {
+          "id": "03-start-page",
+          "size": "M",
+          "depends_on": [
+            "01-ui-parts/01-orb",
+            "01-ui-parts/02-start-composer-and-starters",
+            "02-assistant-in-a-conversation/02-start-starters",
+            "03-start-and-conversation-page/02-one-conversation-per-page-store"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "cbf2ff50"
+        },
+        {
+          "id": "04-conversation-page",
+          "size": "L",
+          "depends_on": [
+            "01-ui-parts/05-thread-status-line",
+            "03-start-and-conversation-page/02-one-conversation-per-page-store"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "34ef391e"
+        },
+        {
+          "id": "05-recent-and-title",
+          "size": "S",
+          "depends_on": [
+            "03-start-and-conversation-page/04-conversation-page"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "27d97e27"
+        }
+      ]
+    },
+    {
+      "id": "04-the-whole-answer",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-suggestions-under-the-answer",
+          "size": "S",
+          "depends_on": [
+            "01-ui-parts/03-suggestions",
+            "02-assistant-in-a-conversation/03-suggestions-in-a-turn",
+            "03-start-and-conversation-page/04-conversation-page"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d6ba86f6"
+        },
+        {
+          "id": "02-links-and-data-date-line",
+          "size": "S",
+          "depends_on": [
+            "01-ui-parts/04-in-product-link",
+            "02-assistant-in-a-conversation/04-prompt-links-and-limits",
+            "03-start-and-conversation-page/04-conversation-page"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "ac5fd121"
+        },
+        {
+          "id": "03-queue-and-send-now",
+          "size": "M",
+          "depends_on": [
+            "01-ui-parts/06-queued-message",
+            "03-start-and-conversation-page/04-conversation-page"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d5048a30"
+        }
+      ]
+    },
+    {
+      "id": "05-retire-dock-ask-palette-home",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-remove-dock-and-palette",
+          "size": "L",
+          "depends_on": [
+            "04-the-whole-answer/03-queue-and-send-now"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "a79109be"
+        },
+        {
+          "id": "02-remove-assistant-controls-on-earlier-pages",
+          "size": "M",
+          "depends_on": [
+            "05-retire-dock-ask-palette-home/01-remove-dock-and-palette"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "76ffeb62"
+        },
+        {
+          "id": "03-remove-home",
+          "size": "M",
+          "depends_on": [
+            "05-retire-dock-ask-palette-home/02-remove-assistant-controls-on-earlier-pages"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "cdca2dc0"
+        },
+        {
+          "id": "04-remove-dock-parts-from-ui",
+          "size": "M",
+          "depends_on": [
+            "05-retire-dock-ask-palette-home/03-remove-home"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "44763ff6"
+        },
+        {
+          "id": "05-roadmap-and-design-system",
+          "size": "S",
+          "depends_on": [
+            "05-retire-dock-ask-palette-home/04-remove-dock-parts-from-ui"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "2549e583"
+        }
+      ]
+    }
+  ]
+}

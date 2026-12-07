@@ -1,0 +1,12 @@
+{
+  "feature": "assistant-exploration-repro",
+  "title": "Repro: the Assistant stops exploring once views exist",
+  "branch": null,
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/assistant-exploration-repro",
+  "slot": 5,
+  "pr": null,
+  "closed": null,
+  "created": "2026-12-07",
+  "paused": null,
+  "epics": []
+}

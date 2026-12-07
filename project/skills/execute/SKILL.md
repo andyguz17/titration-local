@@ -10,7 +10,7 @@ You are the orchestrator: the expensive model that reads little and writes less.
 
 ## Rules that save tokens
 
-- Never open a source file, a test or a diff. Never run `pnpm`, `git diff` or the app yourself.
+- Never open a source file, a test or a diff. Never run `pnpm`, `git diff`, the local gate or the app yourself.
 - Pass paths, not contents. Prompts to subagents are under fifteen lines.
 - `<root>` is the main checkout where the session started (`/home/andres/Helios/titration`). The feature folder, the helper, the agents and the skills live under `<root>/.claude/` and are absent from the worktree, so every path you type or hand to a subagent is absolute under `<root>`: `node "<root>/.claude/workflow/state.js" <slug> ...` and `<root>/.claude/workflow/features/<slug>/...`.
 - State lives in `state.json`; touch it only through the helper. Use `show`, do not read the JSON.
@@ -94,7 +94,11 @@ Disjoint tickets (backend vs web) may be implemented in parallel; their commits 
    The whole feature is implemented; other validators run at the same time. Create and remove only your own test data.
    Report PASS or FAIL in the one-line format.
    ```
-   Limits to the fan-out: validators that drive the browser share one Playwright browser, so run those one after another (the offline and API ones still run in parallel beside them); validators that need a different stack configuration run as a later batch after the stack is restarted with it.
+   Browser validators run in parallel too: each drives its own headless Chromium, never the shared `mcp__playwright` browser. Before launching, `mkdir -p .playwright-mcp && ln -sfn "$PWD/packages/ui/node_modules" .playwright-mcp/node_modules` in the worktree (git-ignored), and add to each prompt:
+   ```
+   Browser: do NOT use the mcp__playwright browser tools. Write small scripts as .playwright-mcp/<ticket>-*.mjs (`import { chromium } from 'playwright'`; if the bundled browser is missing, pass `executablePath` of the cached chromium_headless_shell under ~/.cache/ms-playwright) and run them with `node` in the foreground with a 120 s timeout, never in the background; every script closes its browser. The catalog applies the theme a moment after a story renders: wait for the attribute. In the rail, labels stay in the DOM: judge by geometry.
+   ```
+   Limit to the fan-out: validators that need a different stack configuration run as a later batch after the stack is restarted with it.
 3. Each `PASS`: `set <id> status done`. Each `FAIL`: `fail <id> "<the validator's observed-versus-expected line>"`.
 4. One progress line to the person with the tally. Go back to `next`: failed tickets return to phase A, where the implementer receives the failure line and fixes on top of the finished feature; when the fixes are committed `next` answers `VALIDATE` again with only the tickets not yet `done`. If a fix touched files of a ticket already `done`, set that ticket back to `implemented` so it is validated again.
 
@@ -113,9 +117,9 @@ Disjoint tickets (backend vs web) may be implemented in parallel; their commits 
 
 ## 4. Finish
 
-When `next` returns `DONE`:
+When `next` returns `DONE`. **No local gate** (rule, 2026-11-22): once every ticket is validated the branch is pushed and CI is watched. The local pre-push run only delays the pull request and its reds get blamed on the environment; CI is the gate. `gate.js` stays as a tool for the person; `/execute` never runs it.
 
-0. Stop the stack so the gate runs on a quiet machine and on clean files (the port shift breaks `HostSnapshotSecretsTests`):
+0. Stop the stack so the pushed tree is clean (the port shift must never reach a commit):
    ```sh
    python3 "<root>/.claude/workflow/stack.py" <slug> down
    ```
@@ -123,13 +127,23 @@ When `next` returns `DONE`:
 1. Committer, `subagent_type: committer`, `model: sonnet`, mode pr:
    ```
    Mode: pr. Feature <slug>, branch feat/<slug>, base main. Run everything in the current directory (the feature worktree).
-   Gate: node "<root>/.claude/workflow/gate.js" <slug>   (runs only the CI areas the change touches)
+   No local gate: push and open the pull request; CI is the gate.
    Brief: <root>/.claude/workflow/features/<slug>/brief.md
    No footer and no attribution line of any kind in the body (no "Generated with", no session link).
    Under Links: one `Closes #N` line per issue this feature resolves (the brief's issue line); issues only touched or deferred as `Issue #N (context)`.
    ```
-2. `RED`: report the red command to the person and stop; do not fix it yourself and do not open the PR.
-3. `PR <url>`: `pr <url>`. Tell the person: the URL, epics and tickets done, that the stack is down and the slot pristine, and that the next step is `/manual-validation <slug>` in a new session. The worktree and the data volumes stay until `/close-issue <slug>` after the merge; do not remove them.
+2. `PR <url>`: `pr <url>`, one line to the person with the URL, then watch CI in the background:
+   ```sh
+   gh pr checks <number> --watch --fail-fast
+   ```
+   A pull request that conflicts with `main` gets no CI: have the committer merge `main` first.
+   The roadmap moves in this pull request (rule, 2026-11-23). When the feature has a brief under `docs/modules/`, check it yourself before watching CI:
+   ```sh
+   gh pr view <number> --json files --jq '[.files[].path] | index("ROADMAP.md") != null'
+   ```
+   `false`: send the committer back (mode pr, "the pull request is open as <url>; do step 4 for ROADMAP.md, commit and push"). A committer that answers `ERROR · ROADMAP.md · ...` (no row for the feature) is a question for the person: report the line and stop; never accept "N/A".
+3. CI red: it is a real failure, never "the environment". Take the failing job and its first error line (`gh run view <run-id> --log-failed`, the tail only), find the ticket that owns the files, `fail <id> "<CI job · error line>"` and go back to phase A: the implementer fixes with that line, the committer commits `fix(<scope>): ...` and pushes, and you watch CI again. A fix that changes behaviour a validator checked sends that ticket through phase B again (start the stack again for it). The same job red three times: step 3a.
+4. CI green: tell the person the URL, epics and tickets done, that CI is green, that the stack is down and the slot pristine, and that the next step is `/manual-validation <slug>` in a new session. The worktree and the data volumes stay until `/close-issue <slug>` after the merge; do not remove them.
 
 ## Leaving early
 

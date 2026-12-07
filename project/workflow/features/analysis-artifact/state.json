@@ -1,0 +1,268 @@
+{
+  "feature": "analysis-artifact",
+  "title": "An analysis beside the conversation",
+  "branch": "feat/analysis-artifact",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/analysis-artifact",
+  "slot": 3,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/419",
+  "closed": "2026-11-24",
+  "created": "2026-11-24",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-page-frame",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-artifact-frame",
+          "size": "L",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "f2b7d2ee"
+        },
+        {
+          "id": "02-page-kit",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "462c99dc"
+        },
+        {
+          "id": "03-page-scope",
+          "size": "S",
+          "depends_on": [
+            "01-page-frame/02-page-kit"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "1e20d458"
+        },
+        {
+          "id": "04-product-parts",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d42152a1"
+        }
+      ]
+    },
+    {
+      "id": "02-analysis-model",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-page-analysis-model",
+          "size": "L",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "587d2ef1"
+        },
+        {
+          "id": "02-write-calculation",
+          "size": "M",
+          "depends_on": [
+            "02-analysis-model/01-page-analysis-model"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "505d1b00"
+        },
+        {
+          "id": "03-write-page",
+          "size": "M",
+          "depends_on": [
+            "02-analysis-model/01-page-analysis-model",
+            "01-page-frame/03-page-scope"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "55f07cbb"
+        }
+      ]
+    },
+    {
+      "id": "03-calculation-runs",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-run-calculations",
+          "size": "L",
+          "depends_on": [
+            "02-analysis-model/02-write-calculation"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "7fa79408"
+        },
+        {
+          "id": "02-reads-refresh-and-limits",
+          "size": "M",
+          "depends_on": [
+            "03-calculation-runs/01-run-calculations"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "9639c0b2"
+        }
+      ]
+    },
+    {
+      "id": "04-assistant-authoring",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-mcp-tools",
+          "size": "M",
+          "depends_on": [
+            "02-analysis-model/03-write-page",
+            "03-calculation-runs/02-reads-refresh-and-limits"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "86da8732"
+        },
+        {
+          "id": "02-authoring-skill",
+          "size": "M",
+          "depends_on": [
+            "04-assistant-authoring/01-mcp-tools",
+            "01-page-frame/03-page-scope"
+          ],
+          "status": "done",
+          "attempts": 2,
+          "last_failure": null,
+          "commit": "e19925f8"
+        }
+      ]
+    },
+    {
+      "id": "05-panel",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-panel-open-close",
+          "size": "M",
+          "depends_on": [
+            "01-page-frame/04-product-parts",
+            "04-assistant-authoring/02-authoring-skill"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "49ba8ba4"
+        },
+        {
+          "id": "02-live-fill",
+          "size": "M",
+          "depends_on": [
+            "05-panel/01-panel-open-close",
+            "01-page-frame/01-artifact-frame",
+            "01-page-frame/02-page-kit",
+            "03-calculation-runs/01-run-calculations"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "cd27ad5f"
+        },
+        {
+          "id": "03-render-check",
+          "size": "M",
+          "depends_on": [
+            "05-panel/02-live-fill"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "03aec9d7"
+        },
+        {
+          "id": "04-delete-with-conversation",
+          "size": "S",
+          "depends_on": [
+            "05-panel/01-panel-open-close"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "8166d94d"
+        }
+      ]
+    },
+    {
+      "id": "06-page-controls",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-controls-and-requests",
+          "size": "M",
+          "depends_on": [
+            "05-panel/02-live-fill",
+            "03-calculation-runs/02-reads-refresh-and-limits"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "aaf00074"
+        }
+      ]
+    },
+    {
+      "id": "07-change-by-asking",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-update-in-place",
+          "size": "M",
+          "depends_on": [
+            "05-panel/03-render-check"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "9aece5e3"
+        }
+      ]
+    },
+    {
+      "id": "08-source",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-source-view",
+          "size": "S",
+          "depends_on": [
+            "05-panel/01-panel-open-close",
+            "01-page-frame/04-product-parts"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c1fdbc5f"
+        }
+      ]
+    }
+  ]
+}

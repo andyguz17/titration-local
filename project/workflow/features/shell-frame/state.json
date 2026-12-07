@@ -1,252 +1,125 @@
 {
   "feature": "shell-frame",
-  "title": "Shell frame",
+  "title": "The frame of the conversation-first product",
   "branch": "feat/shell-frame",
   "worktree": "/home/andres/Helios/titration/.claude/worktrees/shell-frame",
-  "pr": "https://github.com/HeliosSoftware/titration/pull/6",
-  "created": "2026-10-20",
+  "slot": 1,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/369",
+  "closed": null,
+  "created": "2026-11-20",
   "paused": null,
   "epics": [
     {
-      "id": "01-app-foundation",
+      "id": "01-ui-frame-parts",
       "status": "done",
       "manual": "pass",
       "tickets": [
         {
-          "id": "01-library-consumer",
+          "id": "01-topbar-title",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "1fbdf39f"
+        },
+        {
+          "id": "02-bell",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "64cf1ab6"
+        },
+        {
+          "id": "03-sidebar-recent",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c879a045"
+        },
+        {
+          "id": "04-split",
           "size": "M",
           "depends_on": [],
           "status": "done",
           "attempts": 0,
           "last_failure": null,
-          "commit": "9037bd5"
-        },
-        {
-          "id": "02-test-runner",
-          "size": "S",
-          "depends_on": [
-            "01-app-foundation/01-library-consumer"
-          ],
-          "status": "done",
-          "attempts": 0,
-          "last_failure": null,
-          "commit": "6f91f66"
-        },
-        {
-          "id": "03-theme-store",
-          "size": "S",
-          "depends_on": [
-            "01-app-foundation/02-test-runner"
-          ],
-          "status": "done",
-          "attempts": 0,
-          "last_failure": null,
-          "commit": "a6547a6"
+          "commit": "0f361241"
         }
       ]
     },
     {
-      "id": "02-navigation",
+      "id": "02-menu",
       "status": "done",
       "manual": "pass",
       "tickets": [
         {
-          "id": "01-route-table",
+          "id": "01-entries-and-routes",
           "size": "M",
-          "depends_on": [
-            "01-app-foundation/03-theme-store"
-          ],
+          "depends_on": [],
           "status": "done",
           "attempts": 0,
           "last_failure": null,
-          "commit": "f1f98ed"
+          "commit": "03fcc1d1"
         },
         {
-          "id": "02-page-landings",
+          "id": "02-app-menu",
           "size": "M",
           "depends_on": [
-            "02-navigation/01-route-table"
-          ],
-          "status": "done",
-          "attempts": 0,
-          "last_failure": null,
-          "commit": "9997cc6"
-        },
-        {
-          "id": "03-session-config",
-          "size": "S",
-          "depends_on": [
-            "02-navigation/01-route-table"
-          ],
-          "status": "done",
-          "attempts": 0,
-          "last_failure": null,
-          "commit": "59c31d3"
-        },
-        {
-          "id": "04-sidebar",
-          "size": "M",
-          "depends_on": [
-            "02-navigation/02-page-landings",
-            "02-navigation/03-session-config"
+            "02-menu/01-entries-and-routes"
           ],
           "status": "done",
           "attempts": 1,
           "last_failure": null,
-          "commit": "5ec2be4"
+          "commit": "41747ed2"
         },
         {
-          "id": "05-rail-persistence",
+          "id": "03-recent",
           "size": "S",
           "depends_on": [
-            "02-navigation/04-sidebar"
+            "01-ui-frame-parts/03-sidebar-recent",
+            "02-menu/02-app-menu"
           ],
           "status": "done",
-          "attempts": 1,
+          "attempts": 0,
           "last_failure": null,
-          "commit": "173dde9"
+          "commit": "3f0b263a"
         }
       ]
     },
     {
-      "id": "03-topbar-and-menu",
+      "id": "03-top-bar-and-bell",
       "status": "done",
       "manual": "pass",
       "tickets": [
         {
-          "id": "01-topbar-and-theme-toggle",
-          "size": "M",
-          "depends_on": [
-            "02-navigation/05-rail-persistence"
-          ],
-          "status": "done",
-          "attempts": 0,
-          "last_failure": null,
-          "commit": "9d45945"
-        },
-        {
-          "id": "02-user-menu",
-          "size": "M",
-          "depends_on": [
-            "03-topbar-and-menu/01-topbar-and-theme-toggle"
-          ],
-          "status": "done",
-          "attempts": 0,
-          "last_failure": null,
-          "commit": "2c6831d"
-        }
-      ]
-    },
-    {
-      "id": "04-palette",
-      "status": "done",
-      "manual": "pass",
-      "tickets": [
-        {
-          "id": "01-palette-dialog-and-commands",
-          "size": "M",
-          "depends_on": [
-            "03-topbar-and-menu/02-user-menu"
-          ],
-          "status": "done",
-          "attempts": 0,
-          "last_failure": null,
-          "commit": "3fea8ba"
-        },
-        {
-          "id": "02-ask-row-and-items",
+          "id": "01-top-bar",
           "size": "S",
           "depends_on": [
-            "04-palette/01-palette-dialog-and-commands"
+            "01-ui-frame-parts/01-topbar-title"
           ],
           "status": "done",
           "attempts": 0,
           "last_failure": null,
-          "commit": "5208f3c"
+          "commit": "8d045d99"
         },
         {
-          "id": "03-shortcuts-mode-and-sequences",
-          "size": "M",
-          "depends_on": [
-            "04-palette/02-ask-row-and-items"
-          ],
-          "status": "done",
-          "attempts": 1,
-          "last_failure": null,
-          "commit": "246ec4c"
-        }
-      ]
-    },
-    {
-      "id": "05-http-and-proxy",
-      "status": "done",
-      "manual": "pass",
-      "tickets": [
-        {
-          "id": "01-http-client",
-          "size": "M",
-          "depends_on": [
-            "01-app-foundation/02-test-runner"
-          ],
-          "status": "done",
-          "attempts": 0,
-          "last_failure": null,
-          "commit": "5493275"
-        },
-        {
-          "id": "02-assistant-proxy",
+          "id": "02-bell-to-tasks",
           "size": "S",
           "depends_on": [
-            "05-http-and-proxy/01-http-client"
+            "01-ui-frame-parts/02-bell",
+            "03-top-bar-and-bell/01-top-bar"
           ],
           "status": "done",
           "attempts": 0,
           "last_failure": null,
-          "commit": "a3c2636"
-        }
-      ]
-    },
-    {
-      "id": "06-decisions-and-rules",
-      "status": "done",
-      "manual": "pass",
-      "tickets": [
-        {
-          "id": "01-adr-web-architecture",
-          "size": "S",
-          "depends_on": [
-            "04-palette/03-shortcuts-mode-and-sequences",
-            "05-http-and-proxy/02-assistant-proxy"
-          ],
-          "status": "done",
-          "attempts": 0,
-          "last_failure": null,
-          "commit": "779085b"
-        },
-        {
-          "id": "02-app-readme",
-          "size": "S",
-          "depends_on": [
-            "06-decisions-and-rules/01-adr-web-architecture"
-          ],
-          "status": "done",
-          "attempts": 0,
-          "last_failure": null,
-          "commit": "83d916b"
-        },
-        {
-          "id": "03-ui-skill-consumer",
-          "size": "S",
-          "depends_on": [
-            "06-decisions-and-rules/01-adr-web-architecture"
-          ],
-          "status": "done",
-          "attempts": 0,
-          "last_failure": null,
-          "commit": "4b03c44"
+          "commit": "e094b260"
         }
       ]
     }
-  ],
-  "closed": "2026-11-09"
+  ]
 }

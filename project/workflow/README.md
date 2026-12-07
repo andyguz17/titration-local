@@ -23,7 +23,7 @@ Pipeline for a module with several features: module brief → `/extract-features
 |---|---|---|
 | `implementer` | sonnet (opus for size L) | Implements one ticket, writes tests, runs checks. Never commits. |
 | `validator` | sonnet | Black box: runs the ticket's `validation.md`, answers PASS or FAIL. A hook denies access to source code. |
-| `committer` | haiku (sonnet for the PR) | One commit per implemented ticket and one per fix; pre-push and the pull request at the end. |
+| `committer` | haiku (sonnet for the PR) | One commit per implemented ticket and one per fix; the push and the pull request at the end (no local gate). |
 | `council-member` | opus, effort max | One assigned stance in a council debate. Read-only. |
 
 ## One worktree per feature
@@ -31,7 +31,7 @@ Pipeline for a module with several features: module brief → `/extract-features
 Every feature is implemented in its own git worktree so several features can be analysed and built in parallel without sharing a working tree:
 
 - `/analyze` creates it once the structure is agreed: `git worktree add "<root>/.claude/worktrees/<slug>" -b feat/<slug> origin/main`, then `pnpm install --frozen-lockfile` inside it (worktrees do not share `node_modules`). The absolute path goes to `state.json` (`worktree`).
-- `/execute` enters it with the `EnterWorktree` tool (`path`) before the first ticket. From then on the session, its subagents and every command run inside the worktree; the committer's branch check and the pre-push gate happen there.
+- `/execute` enters it with the `EnterWorktree` tool (`path`) before the first ticket. From then on the session, its subagents and every command run inside the worktree; the committer's branch check and the push happen there.
 - `/manual-validation` tells the person to run the Start commands in the worktree folder.
 - The worktree is removed after the pull request is merged by `/close-issue <slug>`, never before: manual validation runs there.
 
@@ -54,9 +54,13 @@ Several sessions build several features at once on one machine. They never share
 - `/execute` and `/manual-validation` always end with `down`. Nothing of a feature stays running after its session. A session must leave the machine as it found it, minus its own work.
 - The shift must never be committed: `gate.js` refuses to run while it is applied, and the committer never stages those eight files unless the implementer listed them.
 
-## The gate runs what CI would run
+## CI is the gate; the local gate is optional
 
-`node <root>/.claude/workflow/gate.js <slug>` is the pre-pull-request gate of the committer. It reads the `changes` filters of `.github/workflows/ci.yml`, maps the files changed since `origin/main` to CI's areas (web, titration, ingest, mcp-assistant, packages, compose) and runs exactly the commands those CI jobs run, after `pnpm install --frozen-lockfile`, plus the artboard check for changed mockup folders. A frontend-only change never runs the backend suites. The titration and ingest test suites (PostgreSQL containers) run under a machine-wide lock (`locks/gate.lock`): a second worktree waits instead of competing for the box. `--dry-run` prints the plan. CI remains the full gate on GitHub; the repo's `pre-push` skill describes the team procedure and is untouched.
+Rule (2026-11-22): `/execute` does not run a local gate before pushing. When every ticket is validated the committer pushes the branch and opens the pull request, and the orchestrator watches CI (`gh pr checks <n> --watch`). A CI red is a real failure and goes back to an implementer; nothing is blamed on the environment of this machine. The local run only delayed the pull request.
+
+`gate.js` below stays as a tool the person can run by hand:
+
+`node <root>/.claude/workflow/gate.js <slug>` reproduces CI locally. It reads the `changes` filters of `.github/workflows/ci.yml`, maps the files changed since `origin/main` to CI's areas (web, titration, ingest, mcp-assistant, packages, compose) and runs exactly the commands those CI jobs run, after `pnpm install --frozen-lockfile`, plus the artboard check for changed mockup folders. A frontend-only change never runs the backend suites. The titration and ingest test suites (PostgreSQL containers) run under a machine-wide lock (`locks/gate.lock`): a second worktree waits instead of competing for the box. `--dry-run` prints the plan. CI remains the full gate on GitHub; the repo's `pre-push` skill describes the team procedure and is untouched.
 
 ## Implement first, validate last
 

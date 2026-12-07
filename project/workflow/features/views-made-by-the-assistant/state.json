@@ -1,0 +1,130 @@
+{
+  "feature": "views-made-by-the-assistant",
+  "title": "The Assistant makes the views it needs",
+  "branch": "feat/views-made-by-the-assistant",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/views-made-by-the-assistant",
+  "slot": 2,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/437",
+  "closed": "2026-11-25",
+  "created": "2026-11-25",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-data-shape",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-resource-counts",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "5d6c9dd7"
+        },
+        {
+          "id": "02-resource-shape",
+          "size": "M",
+          "depends_on": [
+            "01-data-shape/01-resource-counts"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "39f2b929"
+        },
+        {
+          "id": "03-shape-tools",
+          "size": "S",
+          "depends_on": [
+            "01-data-shape/02-resource-shape"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "032a7772"
+        }
+      ]
+    },
+    {
+      "id": "02-view-door",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-create-view",
+          "size": "L",
+          "depends_on": [
+            "01-data-shape/01-resource-counts"
+          ],
+          "status": "done",
+          "attempts": 2,
+          "last_failure": null,
+          "commit": "da0ac01a"
+        },
+        {
+          "id": "02-usable-at-once",
+          "size": "M",
+          "depends_on": [
+            "02-view-door/01-create-view"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "e8f28b81"
+        },
+        {
+          "id": "03-create-view-tool",
+          "size": "S",
+          "depends_on": [
+            "02-view-door/02-usable-at-once"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "74249296"
+        }
+      ]
+    },
+    {
+      "id": "03-end-to-end",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-assistant-guidance",
+          "size": "M",
+          "depends_on": [
+            "01-data-shape/03-shape-tools",
+            "02-view-door/03-create-view-tool"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "468b75ba"
+        },
+        {
+          "id": "02-no-views-copy",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "2b20e0fd"
+        },
+        {
+          "id": "03-readmes",
+          "size": "S",
+          "depends_on": [
+            "02-view-door/03-create-view-tool"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "920ebacc"
+        }
+      ]
+    }
+  ]
+}

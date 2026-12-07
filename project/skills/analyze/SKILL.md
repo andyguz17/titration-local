@@ -60,6 +60,16 @@ git worktree add "<root>/.claude/worktrees/<slug>" -b feat/<slug> origin/main
 pnpm install --frozen-lockfile                      # run with cwd = the new worktree; it does not share node_modules
 ```
 
+**Take the feature in the roadmap** (rule, 2026-11-23; `ROADMAP.md`, "How this document is kept": taking a feature is a pull request of its own). Only when the request is a feature brief under `docs/modules/`. Read the feature's row in `origin/main`:
+
+```sh
+git show origin/main:ROADMAP.md | grep -F '[`<slug>`]'
+```
+
+- `🔨 In progress` with the person's GitHub name: already taken, go on.
+- `🟢 Available`: take it. In a throwaway worktree on `docs/take-<slug>` from `origin/main` (never on `main`, never on `feat/<slug>`: that branch lands only when the feature ships) set the row to `🔨 In progress` with the person's GitHub name, move its node from the `available` to the `progress` class line of the tree, adjust the counts of the opening paragraphs, commit `docs(roadmap): take <slug>`, push, `gh pr create`, remove the throwaway worktree. One line to the person with the URL (the merge is theirs) and move the feature's card on the board to In progress (the `gh project item-edit` recipe is in `/close-issue` step 5, with the option named "In progress"). Then go on; do not wait for the merge.
+- `🔒 Blocked`, taken by someone else, or no row at all: stop and ask the person. A feature with no row is not built ("Nothing is built that is not here").
+
 Do not enter the worktree yourself; `/execute` does. If `pnpm install` is red, tell the person and stop; the folder is still written in step 6 so nothing is lost.
 
 Then, once `state.json` exists (step 6), give the feature its slot and read its ports:

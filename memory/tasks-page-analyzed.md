@@ -27,3 +27,5 @@ Pitfalls for the next /execute and merge:
 - While a PR is open every merge to main conflicts on ROADMAP's "Last updated" line; after merging main, rebuild `@helios/ui` before the web check, and expect other features' new handlers to need registering in this feature's tests (and migration numbers to clash).
 
 Open observations given to Andy: `/tasks` requests the list three times on load; Home "Coming up" task entries show "00:00"; About reports aria-expanded=true with no list after the prefilled form opens from the Ask bar; Tab in the Ask bar runs the first enabled Tab row whichever row is active.
+
+**2026-11-23 — the slug was reused for the conversation-first rebuild.** The folder above is now `features/tasks-page-2026-11`. New `features/tasks-page`: slot 2, worktree `.claude/worktrees/tasks-page`, 4 epics / 9 tickets, first commit 0297cba1 (pending rows 239-241, row 238 corrected). Andy's decisions: creating and editing by hand stay, three states stay, no Mine/Team until identity (do not plan it), quote + section stored now. Next: `/execute tasks-page`. See [[mockup-is-guide-use-logic]].

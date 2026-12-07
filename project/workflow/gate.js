@@ -18,9 +18,17 @@ const { spawnSync } = require("node:child_process");
 const ROOT = "/home/andres/Helios/titration";
 const WORKFLOW = __dirname;
 const LOCK = path.join(WORKFLOW, "locks", "gate.lock");
+// The newest installed Node 26 (a pinned patch version broke the gate when nvm moved to 26.13.1, 2026-11-22).
+const NODE_ROOT = "/home/andres/.nvm/versions/node";
+const NODE_BIN = path.join(
+  NODE_ROOT,
+  require("node:fs").readdirSync(NODE_ROOT).filter((d) => d.startsWith("v26."))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).pop(),
+  "bin",
+);
 const ENV = {
   ...process.env,
-  PATH: `/home/andres/.nvm/versions/node/v26.13.0/bin:/home/andres/.dotnet:/home/andres/.dotnet/tools:${ROOT}/.claude/toolchain/bin:/home/andres/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`,
+  PATH: `${NODE_BIN}:/home/andres/.dotnet:/home/andres/.dotnet/tools:${ROOT}/.claude/toolchain/bin:/home/andres/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`,
   DOTNET_ROOT: "/home/andres/.dotnet",
   SSL_CERT_DIR: "/home/andres/.aspnet/dev-certs/trust:/usr/lib/ssl/certs",
   DOTNET_CLI_TELEMETRY_OPTOUT: "1",
