@@ -1,0 +1,153 @@
+{
+  "feature": "external-agents-connector",
+  "title": "One door for outside agents",
+  "branch": "feat/external-agents-connector",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/external-agents-connector",
+  "slot": 3,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/786",
+  "closed": null,
+  "created": "2026-12-22",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-door",
+      "status": "in_progress",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-service-and-door",
+          "size": "L",
+          "depends_on": [],
+          "status": "implemented",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "35b343589"
+        },
+        {
+          "id": "02-behind-the-door",
+          "size": "M",
+          "depends_on": [
+            "01-door/01-service-and-door"
+          ],
+          "status": "implemented",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        }
+      ]
+    },
+    {
+      "id": "02-reading",
+      "status": "in_progress",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-start-find-open",
+          "size": "M",
+          "depends_on": [
+            "01-door/02-behind-the-door"
+          ],
+          "status": "implemented",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        },
+        {
+          "id": "02-data",
+          "size": "M",
+          "depends_on": [
+            "01-door/02-behind-the-door"
+          ],
+          "status": "implemented",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        }
+      ]
+    },
+    {
+      "id": "03-analyses",
+      "status": "in_progress",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-page-check",
+          "size": "L",
+          "depends_on": [
+            "01-door/01-service-and-door"
+          ],
+          "status": "implemented",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        },
+        {
+          "id": "02-create-and-change",
+          "size": "L",
+          "depends_on": [
+            "01-door/02-behind-the-door",
+            "03-analyses/01-page-check"
+          ],
+          "status": "implemented",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        }
+      ]
+    },
+    {
+      "id": "04-reports-and-tasks",
+      "status": "in_progress",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-reports-tasks-schedule",
+          "size": "M",
+          "depends_on": [
+            "03-analyses/02-create-and-change"
+          ],
+          "status": "implemented",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        }
+      ]
+    },
+    {
+      "id": "05-view-in-the-agent",
+      "status": "in_progress",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-analysis-view",
+          "size": "L",
+          "depends_on": [
+            "03-analyses/02-create-and-change"
+          ],
+          "status": "implemented",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        }
+      ]
+    },
+    {
+      "id": "06-running-it",
+      "status": "in_progress",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-compose-release-and-address",
+          "size": "M",
+          "depends_on": [
+            "01-door/01-service-and-door"
+          ],
+          "status": "implemented",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": null
+        }
+      ]
+    }
+  ]
+}

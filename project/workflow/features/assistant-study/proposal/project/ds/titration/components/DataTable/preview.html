@@ -1,0 +1,34 @@
+<!-- @dsCard group="Data" height=330 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DataTable</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Test</th><th class="col-num">Pending</th><th class="col-num">Median hours to result</th><th class="col-num">Never resulted</th><th>Type</th><th class="col-actions"></th></tr></thead>
+      <tbody>
+        <tr aria-selected="true"><td><span class="code">Blood culture</span></td><td class="col-num">412</td><td class="col-num">48.2</td><td class="col-num">6</td><td><span class="tag tag--muted">In house</span></td><td class="col-actions"><button class="icon-button" aria-label="Open test"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></button></td></tr>
+        <tr><td><span class="code">Vitamin D 25-OH</span></td><td class="col-num">377</td><td class="col-num">96.0</td><td class="col-num">41</td><td><span class="tag tag--accent">Send-out</span></td><td class="col-actions"><button class="icon-button" aria-label="Open test"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></button></td></tr>
+        <tr><td><span class="code">HbA1c</span></td><td class="col-num">331</td><td class="col-num">22.4</td><td class="col-num">12</td><td><span class="tag tag--muted">In house</span></td><td class="col-actions"><button class="icon-button" aria-label="Open test"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></button></td></tr>
+        <tr><td><span class="code">TSH</span></td><td class="col-num">298</td><td class="col-num">27.9</td><td class="col-num">9</td><td><span class="tag tag--muted">In house</span></td><td class="col-actions"><button class="icon-button" aria-label="Open test"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></button></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-foot"><span>4 of 10 tests</span><span>Data as of 2026-10-06 04:12</span></div>
+</div>
+</body>
+</html>

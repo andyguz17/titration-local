@@ -1,0 +1,114 @@
+{
+  "feature": "playbook-edit-installed",
+  "title": "Edit a playbook made here",
+  "branch": "feat/playbook-edit-installed",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/playbook-edit-installed",
+  "slot": 8,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/657",
+  "closed": "2026-12-16",
+  "created": "2026-12-16",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-edit-and-remove",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-head-controls",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "22a22d47"
+        }
+      ]
+    },
+    {
+      "id": "02-edit-always-opens",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-deleting-a-conversation-keeps-the-playbook",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "da3e4398"
+        },
+        {
+          "id": "02-move-to-a-new-conversation",
+          "size": "M",
+          "depends_on": [
+            "02-edit-always-opens/01-deleting-a-conversation-keeps-the-playbook"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "a7194192"
+        },
+        {
+          "id": "03-edit-opens-a-new-conversation",
+          "size": "S",
+          "depends_on": [
+            "01-edit-and-remove/01-head-controls",
+            "02-edit-always-opens/02-move-to-a-new-conversation"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "0136e253"
+        }
+      ]
+    },
+    {
+      "id": "03-origin-by-id",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-origin-keeps-the-playbook-id",
+          "size": "L",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "182d0bea"
+        },
+        {
+          "id": "02-library-and-links-by-id",
+          "size": "S",
+          "depends_on": [
+            "03-origin-by-id/01-origin-keeps-the-playbook-id"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "b7b55d2e"
+        }
+      ]
+    },
+    {
+      "id": "04-saved-by-the-team",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-count-and-line",
+          "size": "M",
+          "depends_on": [
+            "01-edit-and-remove/01-head-controls",
+            "03-origin-by-id/01-origin-keeps-the-playbook-id"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "353b4e41"
+        }
+      ]
+    }
+  ]
+}

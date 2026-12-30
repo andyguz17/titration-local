@@ -1,0 +1,51 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Titration</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--bg-content); color:var(--text-strong); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  /* the composition: a 480-wide box on the right half of the 960 layout, clear of the name */
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .brand { fill:var(--accent); }
+  .strong { fill:var(--accent-strong); }
+  .ink { fill:var(--text-strong); }
+  .series { fill:var(--series-2); }
+  .tint { fill:var(--muted-soft); }
+  .cut { fill:var(--bg-content); }
+  .blk { rx:var(--radius-card); }
+  .words { position:absolute; left:var(--space-9); right:var(--space-9); bottom:var(--space-9); max-width:440px; }
+  .name { margin:0; font-size:80px; line-height:.95; font-weight:600; letter-spacing:-.02em; color:var(--text-strong); }
+  .tag { margin:var(--space-3) 0 0 4px; font-size:13px; line-height:18px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      accent 208x208 (space-9 multiples of 16) bled off the top, the big block · text-strong slab 256x192 bled off the right · accent-strong 96x64 · muted-soft 96x64 relief tint · series-2 32x32 once (one signal hue, small)
+  arrangement one big accent block and a tall ink slab side by side, a short strip of satellites on one baseline space-6 above the bottom edge, space-6 gutters
+  pattern     dot grid at a space-6 (16px) pitch, 8x5 dots cut from the ink slab in the ground colour, from the dense-data-tool, tabular-numerics character of the product
+  scales      sides in space-6 multiples; gutters space-6; corners radius-card (16px, the series-2 chip is a disc at half its side)
+-->
+<rect class="brand blk" x="16" y="-16" width="208" height="208" rx="16"/>
+<rect class="ink blk" x="240" y="32" width="256" height="192" rx="16"/>
+<rect class="strong blk" x="16" y="208" width="96" height="64" rx="16"/>
+<rect class="tint blk" x="128" y="208" width="96" height="64" rx="16"/>
+<rect class="series" x="240" y="240" width="32" height="32" rx="16"/>
+<defs><pattern id="dots" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse"><circle class="cut" cx="8" cy="8" r="2"/></pattern></defs>
+<rect x="272" y="64" width="128" height="80" fill="url(#dots)"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Titration</h1>
+<p class="tag">Laboratory intelligence for stewardship programs.</p>
+</div>
+</div>
+</body>
+</html>

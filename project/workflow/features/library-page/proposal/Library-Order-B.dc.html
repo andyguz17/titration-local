@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Library, order menu</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/titration/tokens.css">
+<link rel="stylesheet" href="ds/titration/components/bundle.css">
+<link rel="stylesheet" href="conversation-first.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap');
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:15px}
+a{color:var(--accent-text)}a:hover{color:var(--text)}
+</style>
+</helmet>
+<div class="cv-app" style="min-height:900px">
+  <aside class="sidebar sidebar--static cv-side" aria-label="Menu">
+    <a class="brand" href="#"><img class="brand__logo" src="/_blob/af51a1022c903a255a4f436832433903" alt=""><span class="brand__text"><span class="brand__name">Titration</span><span class="brand__org">Northgate Health</span></span></a>
+    <button class="cv-new"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg> New conversation <span class="cv-kbd">Ctrl N</span></button>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><span class="nav-item__label">Search</span></a>
+      <a class="nav-item nav-item--on" aria-current="page" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h4v9h-4zM6.5 3.5h3.5v9H6.5zM10.6 4.4l2.9-.8 2 8.3-2.9.8z"/></svg><span class="nav-item__label">Library</span></a>
+      <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM11.25 9v4.5M9 11.25h4.5"/></svg><span class="nav-item__label">Playbooks</span></a>
+      <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h11v11h-11z"/><path d="M5 8.2l2.2 2.2L11 6"/></svg><span class="nav-item__label">Tasks</span></a>
+      <p class="nav__section cv-navsec">Recent <a href="#">See all</a></p>
+      <a class="cv-recent" href="#">Oncology send-out tests</a>
+      <a class="cv-recent" href="#">Draft of the Q3 executive briefing</a>
+      <a class="cv-recent" href="#">Blood cultures still pending at discharge</a>
+      <a class="cv-recent" href="#">Repeat HbA1c inside 90 days</a>
+      <a class="cv-recent" href="#">Is the Riverside feed complete?</a>
+    </nav>
+    <div class="sidebar__foot">
+      <nav class="nav" aria-label="Setup">
+        <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg><span class="nav-item__label">Data</span></a>
+        <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2"/><path d="M8 2v1.5M8 12.5V14M2 8h1.5M12.5 8H14M3.8 3.8l1 1M11.2 11.2l1 1M12.2 3.8l-1 1M4.8 11.2l-1 1"/></svg><span class="nav-item__label">Admin</span></a>
+      </nav>
+      <hr class="divider cv-collapse__rule">
+      <button class="nav-item cv-collapse" aria-expanded="true" title="Collapse menu · Ctrl B"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v9h-11zM6 3.5v9"/></svg><span class="nav-item__label">Collapse menu</span></button>
+    </div>
+  </aside>
+  <main class="cv-main">
+    <div class="topbar cv-top">
+      <div class="topbar__tools">
+        <a class="cv-bell" href="#" aria-label="2 new for you, opens Tasks" title="2 new for you"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 11V7.5a4 4 0 0 1 8 0V11l1.2 1.5H2.8zM6.7 14h2.6"/></svg><i>2</i></a>
+        <div class="theme-toggle" role="group" aria-label="Theme">
+          <button aria-pressed="true" aria-label="Light theme"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5V3M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg></button>
+          <button aria-pressed="false" aria-label="Dark theme"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 9.5A5 5 0 0 1 6.5 3.5a5 5 0 1 0 6 6z"/></svg></button>
+        </div>
+        <span class="topbar__avatar" role="img" aria-label="Maya Okafor">MO</span>
+      </div>
+    </div>
+    <div class="cv-content">
+      <div class="cv-pagehead"><div><h1 class="page-head__title">Library</h1><p class="page-head__lede">Everything you and your team have saved: analyses and reports.</p></div><button class="cv-pill-btn cv-pill-btn--primary"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg> New conversation</button></div>
+      <div class="cv-filters">
+        <div class="tn-segmented" role="group" aria-label="Show"><button class="tn-segmented__opt" aria-pressed="true">All<span class="tn-segmented__count">4</span></button><button class="tn-segmented__opt" aria-pressed="false">Analyses<span class="tn-segmented__count">4</span></button><button class="tn-segmented__opt" aria-pressed="false" disabled>Reports</button></div>
+        <label class="cv-search"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><span class="cv-sr">Search the Library</span><input type="search" placeholder="Search by name, playbook or person"></label>
+        <span class="cv-pop"><button class="cv-tool" aria-expanded="true">Updated, newest first <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="tn-menu cv-pop__menu" role="menu" aria-label="Order"><button class="tn-menu__item" role="menuitemradio" aria-checked="true">Updated, newest first<span class="tn-menu__check"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></span></button><button class="tn-menu__item" role="menuitemradio" aria-checked="false">Updated, oldest first</button><button class="tn-menu__item" role="menuitemradio" aria-checked="false">Name, A to Z</button></div></span>
+      </div>
+      <div class="table-wrap">
+      <table class="cv-lib">
+        <thead><tr><th>Name</th><th>Data</th><th>Owner</th><th>Updated</th></tr></thead>
+        <tbody>
+          <tr><td><span class="cv-lib__name"><span class="cv-piece__ic cv-kind--a"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h11M4.5 11V7.5M8 11V4M11.5 11V8.5"/></svg></span><span><a href="#">Tests pending at discharge, Q3 2026</a><small>Analysis · from the playbook Tests Pending at Discharge · version 2</small></span></span></td><td>As of 2026-10-06 04:12</td><td>Maya Okafor</td><td class="cv-lib__when">Today 09:14</td></tr>
+          <tr><td><span class="cv-lib__name"><span class="cv-piece__ic cv-kind--a"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h11M4.5 11V7.5M8 11V4M11.5 11V8.5"/></svg></span><span><a href="#">Most common pending tests, Q3 2026</a><small>Analysis · made by the Assistant, no playbook · version 1</small></span></span></td><td>As of 2026-10-06 04:12</td><td>Maya Okafor</td><td class="cv-lib__when">Today 08:51</td></tr>
+          <tr><td><span class="cv-lib__name"><span class="cv-piece__ic cv-kind--a"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h11M4.5 11V7.5M8 11V4M11.5 11V8.5"/></svg></span><span><a href="#">Minimum retest interval, Q3 2026</a><small>Analysis · from the playbook Minimum Retest Interval · version 3</small></span></span></td><td>As of 2026-10-06 04:12</td><td>Maya Okafor</td><td class="cv-lib__when">2026-10-05</td></tr>
+          <tr><td><span class="cv-lib__name"><span class="cv-piece__ic cv-kind--a"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h11M4.5 11V7.5M8 11V4M11.5 11V8.5"/></svg></span><span><a href="#">Physician benchmarking</a><small>Analysis · made by the Assistant, no playbook · version 4</small></span></span></td><td>As of 2026-10-05 04:10</td><td>Maya Okafor</td><td class="cv-lib__when">2026-10-05</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

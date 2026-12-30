@@ -13,3 +13,5 @@ Andy's rule (2026-11-10, reviewing Angela's Sources/Transforms/Monitoring pass o
 **Why:** he was being asked to rule on every icon and copy difference; the canvas is already his decision.
 
 **How to apply:** triage a review list into (a) fix to match the board, no question, and (b) logic differences, each shown as a pair in a temporary canvas (board left, 2x capture of the real app right) per [[undrawn-ui-options-in-canvas]]. The output of the review is only the description of what we ask the developer to change; she opens the PR. Related: [[artboard-copy-is-guidance]] (stale artboard copy is the exception: honest wording wins and a pending row is raised).
+
+Exception settled 2026-12-15 (PR #592): the 1 px vertical line between a list and its detail is always there; board P1 (`Playbooks-About`) that omits it is the one that is wrong and is to be corrected.

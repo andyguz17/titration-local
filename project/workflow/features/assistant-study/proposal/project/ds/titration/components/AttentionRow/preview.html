@@ -1,0 +1,32 @@
+<!-- @dsCard group="Shell" height=417 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AttentionRow</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+</style>
+</head>
+<body>
+<div class="pv-col" style="max-width: 880px; gap: 24px">
+  <section class="tn-section" aria-label="Needs you">
+    <div class="tn-section__head"><h2 class="tn-section__title">Needs you<span class="tn-section__count">4</span></h2></div>
+    <div class="tn-attention"><span class="tn-attention__kind"><span class="tag tag--warn">Needs review</span></span><div><p class="tn-attention__title">Approve the clinical draft in Tests Pending at Discharge</p><p class="tn-attention__meta">Interpretation, block 1 &middot; drafted by the assistant, requested by Daniel Reyes</p></div><span class="tn-attention__when">2 h</span><span class="tn-attention__actions"><button class="btn btn--icon tn-attention__ask" aria-label="Ask the assistant about this" title="Ask the assistant" style="opacity: 1"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg></button><button class="btn">Review</button></span></div>
+    <div class="tn-attention"><span class="tn-attention__kind"><span class="tag tag--accent">Changes requested</span></span><div><p class="tn-attention__title">Dr. Fletcher left a comment on the Q3 2026 Executive Briefing</p><p class="tn-attention__meta">&quot;Safety framing&quot; in Findings &middot; v1.1.0 in review</p></div><span class="tn-attention__when">5 h</span><span class="tn-attention__actions"><button class="btn btn--icon tn-attention__ask" aria-label="Ask the assistant about this" title="Ask the assistant"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg></button><button class="btn">Open comment</button></span></div>
+    <div class="tn-attention"><span class="tn-attention__kind"><span class="tag tag--danger">Run failed</span></span><div><p class="tn-attention__title">Monday run of Minimum Retest Interval failed</p><p class="tn-attention__meta">Column collected_ts missing in the Riverside feed &middot; scheduled 06:30</p></div><span class="tn-attention__when">6 h</span><span class="tn-attention__actions"><button class="btn btn--icon tn-attention__ask" aria-label="Ask the assistant about this" title="Ask the assistant"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg></button><button class="btn">Open run</button></span></div>
+    <div class="tn-attention"><span class="tn-attention__kind"><span class="tag tag--danger">Broken reference</span></span><div><p class="tn-attention__title">The Executive Briefing cites an output that no longer exists</p><p class="tn-attention__meta">tail &middot; never_resulted, after re-pin to run_01JB2K…</p></div><span class="tn-attention__when">yesterday</span><span class="tn-attention__actions"><button class="btn btn--icon tn-attention__ask" aria-label="Ask the assistant about this" title="Ask the assistant"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg></button><button class="btn">Fix</button></span></div>
+  </section>
+  <div><p class="pv-lab">Loading</p>
+    <div class="tn-attention" aria-hidden="true"><span class="tn-attention__kind"><span class="tn-skeleton" style="width: 84px; height: 20px; border-radius: 999px"></span></span><div><span class="tn-skeleton" style="width: 52%; display: block"></span><span class="tn-skeleton" style="width: 34%; height: 10px; margin-top: 8px; display: block"></span></div><span class="tn-skeleton" style="width: 24px"></span><span class="tn-skeleton" style="width: 72px; height: 30px; border-radius: 4px"></span></div>
+  </div>
+</div>
+</body>
+</html>

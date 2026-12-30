@@ -1,0 +1,43 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-15T18:00:00Z"
+ },
+ "title": "Analysis \u00b7 proposal 2026-12-15 \u00b7 the mark on a changed part",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "N1-Changed-Says-New.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1320,
+   "title": "A \u00b7 A part the version changed carries the same mark as one it added: New in version 2. The line counts both",
+   "expand": "fill"
+  },
+  "N2-Changed-Says-Changed.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1320,
+   "title": "B \u00b7 A changed part says Changed in version 2, an added one New in version 2. The line counts each: 1 new, 1 changed",
+   "expand": "fill"
+  },
+  "N3-Only-Added.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1320,
+   "title": "C \u00b7 Only what the version added is marked. The chart it changed carries nothing",
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "N1-Changed-Says-New.dc.html",
+  "N2-Changed-Says-Changed.dc.html",
+  "N3-Only-Added.dc.html"
+ ]
+}

@@ -1,0 +1,36 @@
+<!-- @dsCard group="Data" height=255 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StatTile</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+</style>
+</head>
+<body>
+<div class="pv-col" style="max-width: 760px; gap: 28px">
+  <div><p class="pv-lab">Summary</p>
+  <div class="tn-stats">
+    <div class="tn-stat"><span class="tn-stat__label">Discharges</span><span class="tn-stat__value">11,482</span></div>
+    <div class="tn-stat"><span class="tn-stat__label">With at least one pending</span><span class="tn-stat__value">2,134</span><span class="tn-stat__delta">18.6% of discharges</span></div>
+    <div class="tn-stat"><span class="tn-stat__label">Pending tests</span><span class="tn-stat__value">3,917</span></div>
+    <div class="tn-stat"><span class="tn-stat__label">Median hours to result</span><span class="tn-stat__value">31.4<span class="tn-stat__unit">h</span></span></div>
+  </div></div>
+  <div><p class="pv-lab">With a delta and its word</p>
+  <div class="tn-stats">
+    <div class="tn-stat"><span class="tn-stat__label">Pending rate</span><span class="tn-stat__value">18.6<span class="tn-stat__unit">%</span></span><span class="tn-stat__delta tn-stat__delta--danger">+1.4 pp vs Q2</span></div>
+    <div class="tn-stat"><span class="tn-stat__label">Median hours to result</span><span class="tn-stat__value">31.4<span class="tn-stat__unit">h</span></span><span class="tn-stat__delta tn-stat__delta--ok">-2.1 h vs Q2</span></div>
+    <div class="tn-stat"><span class="tn-stat__label">Never resulted in 30 days</span><span class="tn-stat__value">412</span><span class="tn-stat__delta">10.5% of pending tests</span></div>
+    <div class="tn-stat"><span class="tn-stat__label">Follow-up documented</span><span class="tn-stat__value">22<span class="tn-stat__unit">%</span></span><span class="tn-stat__delta tn-stat__delta--ok">+4.0 pp vs Q2</span></div>
+  </div></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,176 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-09T21:00:00Z"
+ },
+ "title": "Playbooks and files · proposal 2026-12-09",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "attachments": {},
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "A1 · A change asked for after Publish makes the next version, not published yet: the selector says which version you see and which one people get, and Publish changes publishes it",
+   "expand": "fill"
+  },
+  "Version-Menu.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "A2 · The selector open: every version, what changed in each and which one is installed. Only one is published at a time; choosing another version and publishing it is how you go back",
+   "expand": "fill"
+  },
+  "Republished.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "A3 · After Publish changes: version 1.1.0 is the one installed; 1.0.0 stays in the selector",
+   "expand": "fill"
+  },
+  "Publish-Asking.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "A4 · The Assistant can publish when asked, the same as the button, and says which version people get",
+   "expand": "fill"
+  },
+  "Draft-Versions.dc.html": {
+   "x": 0,
+   "y": 1420,
+   "w": 1440,
+   "h": 1000,
+   "title": "B1 · A draft always says what it is and each piece says its own version, in the strip and beside the preview line",
+   "expand": "fill"
+  },
+  "Playbooks-Open.dc.html": {
+   "x": 0,
+   "y": 2840,
+   "w": 1440,
+   "h": 900,
+   "title": "C1 · A playbook this Organization made has Open in the studio: its conversation opens with the pieces, About and Source, and it can be changed and published again",
+   "expand": "fill"
+  },
+  "Report-Figure.dc.html": {
+   "x": 0,
+   "y": 4160,
+   "w": 1440,
+   "h": 1240,
+   "title": "D1 · A figure of a report is drawn in the studio as its reader will see it, with the Organization data; the parts written later stay as marked slots",
+   "expand": "fill"
+  },
+  "Empty-Journey.dc.html": {
+   "x": 0,
+   "y": 5820,
+   "w": 1440,
+   "h": 1080,
+   "title": "E1 · New playbook: the path of a playbook drawn as a line that fills stop by stop on a loop, then the three steps with a real example each. It goes away with the first piece",
+   "expand": "fill"
+  },
+  "Drop-Column.dc.html": {
+   "x": 0,
+   "y": 7320,
+   "w": 1440,
+   "h": 900,
+   "title": "F1 · A file dragged anywhere over the conversation: one plain message, and dropping attaches it",
+   "expand": "fill"
+  },
+  "Paste-Image.dc.html": {
+   "x": 1520,
+   "y": 7320,
+   "w": 1440,
+   "h": 900,
+   "title": "F2 · Ctrl+V with an image copied: it shows as a chip, like any attachment",
+   "expand": "fill"
+  },
+  "Add-Pressed.dc.html": {
+   "x": 0,
+   "y": 8640,
+   "w": 1440,
+   "h": 1000,
+   "title": "G1 · The Add button takes you to the composer with two ways to start, instead of only moving the cursor there",
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Version-Menu.dc.html",
+  "Republished.dc.html",
+  "Publish-Asking.dc.html",
+  "Draft-Versions.dc.html",
+  "Playbooks-Open.dc.html",
+  "Report-Figure.dc.html",
+  "Empty-Journey.dc.html",
+  "Drop-Column.dc.html",
+  "Paste-Image.dc.html",
+  "Add-Pressed.dc.html"
+ ],
+ "notes": {
+  "r0": {
+   "x": 0,
+   "y": -150,
+   "text": "A · Versions of a playbook: one selector says what is installed, and you publish the version you want",
+   "kind": "title1",
+   "maxW": 4400
+  },
+  "r1": {
+   "x": 0,
+   "y": 1270,
+   "text": "B · A draft says its versions too",
+   "kind": "title1",
+   "maxW": 4400
+  },
+  "r2": {
+   "x": 0,
+   "y": 2690,
+   "text": "C · Getting back into a playbook made here, from Playbooks",
+   "kind": "title1",
+   "maxW": 4400
+  },
+  "r3": {
+   "x": 0,
+   "y": 4010,
+   "text": "D · A report as a piece draws its figures",
+   "kind": "title1",
+   "maxW": 4400
+  },
+  "r4": {
+   "x": 0,
+   "y": 5670,
+   "text": "E · New playbook: how one is made",
+   "kind": "title1",
+   "maxW": 4400
+  },
+  "r5": {
+   "x": 0,
+   "y": 7170,
+   "text": "F · Files without Attach: drop anywhere, paste a screenshot",
+   "kind": "title1",
+   "maxW": 4400
+  },
+  "r6": {
+   "x": 0,
+   "y": 8490,
+   "text": "G · The Add button of the strip",
+   "kind": "title1",
+   "maxW": 4400
+  }
+ },
+ "designSystems": [
+  {
+   "artifact": "https://claude.ai/artifact/19o4VfMviVLUmAhnMyovqj",
+   "copiedAt": "2026-11-17T14:00:00Z",
+   "namespace": "titration",
+   "title": "Titration Design System",
+   "version": "1791485698-1fc9"
+  }
+ ]
+}

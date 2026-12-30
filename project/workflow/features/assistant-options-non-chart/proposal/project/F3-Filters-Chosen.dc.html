@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chosen: the page has the four controls</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/titration/tokens.css">
+<link rel="stylesheet" href="ds/titration/components/bundle.css">
+<link rel="stylesheet" href="conversation-first.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap');
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:15px}
+a{color:var(--accent-text)}a:hover{color:var(--text)}
+
+.pf-choose{margin-top:4px;margin-bottom:30px}
+.pf-leave{color:var(--text-strong);font-weight:600}
+</style>
+</helmet>
+<div class="cv-app" style="min-height:1000px">
+  <nav class="cv-rail" aria-label="Menu">
+    <img class="cv-rail__logo" src="/_blob/5c8516255452def76f99f016bfec1edb" alt="Titration">
+    <button class="cv-rail__btn cv-rail__btn--new" aria-label="New conversation" title="New conversation"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
+    <button class="cv-rail__btn" aria-label="Search" title="Search"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg></button>
+    <button class="cv-rail__btn" aria-label="Library" title="Library"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h4v9h-4zM6.5 3.5h3.5v9H6.5zM10.6 4.4l2.9-.8 2 8.3-2.9.8z"/></svg></button>
+    <button class="cv-rail__btn" aria-label="Playbooks" title="Playbooks"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM11.25 9v4.5M9 11.25h4.5"/></svg></button>
+    <button class="cv-rail__btn" aria-label="Tasks" title="Tasks"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h11v11h-11z"/><path d="M5 8.2l2.2 2.2L11 6"/></svg></button>
+    <span class="cv-rail__sp"></span>
+    <button class="cv-rail__btn" aria-label="Expand menu" title="Expand menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v9h-11zM6 3.5v9"/></svg></button>
+  </nav>
+  <div class="cv-split">
+    <div class="topbar topbar--ask cv-top">
+      <h1 class="cv-bar__title">Tests pending at discharge</h1>
+      <div class="topbar__tools">
+        <a class="cv-bell" href="#" aria-label="2 new for you, opens Tasks" title="2 new for you"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 11V7.5a4 4 0 0 1 8 0V11l1.2 1.5H2.8zM6.7 14h2.6"/></svg><i>2</i></a>
+        <div class="theme-toggle" role="group" aria-label="Theme">
+          <button aria-pressed="true" aria-label="Light theme"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5V3M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg></button>
+          <button aria-pressed="false" aria-label="Dark theme"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 9.5A5 5 0 0 1 6.5 3.5a5 5 0 1 0 6 6z"/></svg></button>
+        </div>
+        <span class="topbar__avatar" role="img" aria-label="Maya Okafor">MO</span>
+      </div>
+    </div>
+    <main class="cv-main">
+      <div class="cv-col cv-thread">
+<div class="cv-said"><p>How are we doing on tests pending at discharge?</p></div>
+<p class="cv-work"><button aria-expanded="false"><img src="/_blob/5c8516255452def76f99f016bfec1edb" alt=""> Worked for 14 s <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></button></p>
+<p class="cv-text">In Q3, <strong>18.6% of discharges</strong> left with at least one test still pending, and the share is rising. Oncology is the highest service. The full analysis is on the right.</p>
+<div class="cv-art cv-art--on"><span class="cv-piece__ic cv-kind--a"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h11M4.5 11V7.5M8 11V4M11.5 11V8.5"/></svg></span><p class="cv-art__t">Tests pending at discharge, Q3 2026<span>Analysis · open on the right</span></p></div>
+<div class="cv-said" style="margin-top:22px"><p>I want to be able to filter this</p></div>
+<p class="cv-work"><button aria-expanded="false"><img src="/_blob/5c8516255452def76f99f016bfec1edb" alt=""> Worked for 7 s <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></button></p>
+<p class="cv-text">The page already lets you choose the period, the hospital and the service. Your data allows <strong>two more</strong>, and one I cannot offer. They are at the top of the analysis, where the controls are: tick the ones you want.</p>
+<p class="px-acted"><span>You chose Period, Hospital, Service, and Sent out or in house</span></p>
+<p class="cv-work"><button aria-expanded="false"><img src="/_blob/5c8516255452def76f99f016bfec1edb" alt=""> Worked for 9 s <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></button></p>
+<p class="cv-text">The page has a fourth choice, <strong>Sent out or in house</strong>, and every figure follows it.</p>
+<ul class="px-done" aria-label="What changed"><li><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span>Tests pending at discharge, Q3 2026 · Version 2</span></li></ul>
+      </div>
+      <div class="cv-col cv-dock">
+        <div class="cv-composer cv-composer--small">
+          <label class="cv-sr" for="msg">Message to the Assistant</label>
+          <textarea class="cv-composer__input" id="msg" rows="1" placeholder="Ask, or say what to change on the right"></textarea>
+          <div class="cv-composer__tools"><button class="cv-tool"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 7.5 8 12a3 3 0 0 1-4.2-4.2l5-5a2 2 0 0 1 2.8 2.8l-5 5a1 1 0 0 1-1.4-1.4L9.5 5"/></svg> Attach</button><span class="cv-composer__data"></span><button class="cv-send" aria-label="Send"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button></div>
+        </div>
+        <p class="cv-fine">Every change you ask for becomes a new version.</p>
+      </div>
+    </main>
+    <section class="cv-artf" aria-label="Artifact">
+      <header class="cv-artf__head">
+        <span class="cv-piece__ic cv-kind--a"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h11M4.5 11V7.5M8 11V4M11.5 11V8.5"/></svg></span>
+        <h2 class="cv-artf__t">Tests pending at discharge, Q3 2026<span>Analysis · draft, not saved yet · from the playbook <a href="#">Tests Pending at Discharge</a></span></h2>
+        <div class="tn-segmented" role="group" aria-label="Show as"><button class="tn-segmented__opt" aria-pressed="true">Visual</button><button class="tn-segmented__opt" aria-pressed="false">Source</button></div><button class="cv-pill-btn cv-pill-btn--primary">Save to Library</button><button class="cv-round" aria-label="Export PDF" title="Export PDF"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M5 7.5l3 3 3-3M3 13.5h10"/></svg></button><button class="cv-round" aria-label="More" title="More"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h.01M8 8h.01M12.5 8h.01"/></svg></button><button class="cv-round" aria-label="Close" title="Close"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+      </header>
+      <div class="cv-runline" role="group" aria-label="Data"><span>Data as of 2026-10-06 04:12</span><span class="cv-runline__sp"></span><span class="cv-vsw"><button class="cv-vpill" aria-haspopup="menu" aria-expanded="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 13.5 5.5 8 8.5 2.5 5.5zM2.5 8.5 8 11.5l5.5-3"/></svg> <strong>Version 2</strong> <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></span><span class="cv-vnote">Added the choice Sent out or in house<i>Today 09:05</i></span></div>
+      <div class="cv-artf__bar" role="group" aria-label="What this shows"><button class="cv-tool"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v10h-11zM2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg> <strong>Q3 2026</strong> <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><button class="cv-tool"><strong>Both hospitals</strong> <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><button class="cv-tool"><strong>All services</strong> <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><button class="cv-tool"><strong>Sent out and in house</strong> <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div>
+      <div class="cv-artf__body cv-page">
+        <h3 class="cv-page__h">Tests pending at discharge</h3>
+        <p class="cv-page__lede">Patients who left the hospital with at least one lab test still without a result. Jul 1 to Sep 30, 2026.</p>
+        <p class="cv-text">In Q3, <strong>18.6% of discharges</strong> left with at least one test still pending.</p>
+        <div class="cv-nums">
+          <div class="cv-num"><span class="cv-num__label">Discharges with a pending test</span><span class="cv-num__value">18.6<small>%</small></span><span class="cv-num__sub">2,134 of 11,482</span></div>
+          <div class="cv-num"><span class="cv-num__label">Pending tests</span><span class="cv-num__value">3,917</span><span class="cv-num__sub">across both hospitals</span></div>
+          <div class="cv-num"><span class="cv-num__label">Median time to result</span><span class="cv-num__value">31.4<small>h</small></span><span class="cv-num__sub">after discharge</span></div>
+          <div class="cv-num"><span class="cv-num__label">Never resulted</span><span class="cv-num__value">10.5<small>%</small></span><span class="cv-num__sub">412 tests</span></div>
+        </div>
+        <p class="cv-text">The share <strong>rose through the quarter</strong>, from 17.2% to 19.9%, with a dip in week 9.</p>
+        <figure class="cv-fig">
+          <figcaption class="cv-fig__label">Share of discharges with a pending test, by week</figcaption>
+          <svg class="cv-chart" viewBox="0 0 708 152" role="img" aria-label="Weekly share, from 17.2% in week 1 to 19.9% in week 13, with a dip in week 9">
+            <defs><linearGradient id="cvfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--series-1);stop-opacity:.28"/><stop offset="1" style="stop-color:var(--series-1);stop-opacity:0"/></linearGradient></defs>
+            <path class="g" d="M36 124H700M36 84H700M36 44H700"/><text x="0" y="128">16%</text><text x="0" y="88">18%</text><text x="0" y="48">20%</text>
+            <path class="a" fill="url(#cvfill)" d="M48 100C57.4 98.9 81.3 94.7 100 94C118.7 93.3 133.3 97.4 152 96C170.7 94.6 185.3 88.5 204 86C222.7 83.5 237.3 83.8 256 82C274.7 80.2 289.3 77.8 308 76C326.7 74.2 341.3 73.8 360 72C378.7 70.2 393.3 63.1 412 66C430.7 68.9 445.3 87.6 464 88C482.7 88.4 497.3 73.0 516 68C534.7 63.0 549.3 62.9 568 60C586.7 57.1 601.3 54.5 620 52C638.7 49.5 662.6 47.1 672 46L672 124L48 124Z"/>
+            <path class="l" d="M48 100C57.4 98.9 81.3 94.7 100 94C118.7 93.3 133.3 97.4 152 96C170.7 94.6 185.3 88.5 204 86C222.7 83.5 237.3 83.8 256 82C274.7 80.2 289.3 77.8 308 76C326.7 74.2 341.3 73.8 360 72C378.7 70.2 393.3 63.1 412 66C430.7 68.9 445.3 87.6 464 88C482.7 88.4 497.3 73.0 516 68C534.7 63.0 549.3 62.9 568 60C586.7 57.1 601.3 54.5 620 52C638.7 49.5 662.6 47.1 672 46"/>
+            <circle class="d" cx="48" cy="100" r="4"/><circle class="d" cx="464" cy="88" r="4"/><circle class="d" cx="672" cy="46" r="4"/>
+            <text class="v" x="48" y="89" text-anchor="middle">17.2%</text><text class="v" x="672" y="35" text-anchor="middle">19.9%</text>
+            <text x="48" y="146" text-anchor="middle">Wk 1</text><text x="464" y="146" text-anchor="middle">Wk 9</text><text x="672" y="146" text-anchor="middle">Wk 13</text>
+          </svg>
+        </figure>
+        <p class="cv-text"><strong>Blood culture</strong> is the test most often still pending when the patient leaves.</p>
+        <figure class="cv-fig" style="margin-bottom:0">
+          <figcaption class="cv-fig__label">Tests most often pending at discharge</figcaption>
+          <table class="cv-table">
+            <thead><tr><th>Test</th><th class="n">Pending</th></tr></thead>
+            <tbody>
+              <tr><td>Blood culture</td><td class="n">612</td></tr>
+              <tr><td>Vitamin D 25-OH<span class="tag tag--muted">Send-out</span></td><td class="n">388</td></tr>
+              <tr><td>HbA1c</td><td class="n">301</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

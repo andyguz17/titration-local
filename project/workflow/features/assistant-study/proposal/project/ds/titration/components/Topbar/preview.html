@@ -1,0 +1,30 @@
+<!-- @dsCard group="Shell" height=198 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Topbar</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+</style>
+</head>
+<body>
+<div class="pv-col">
+  <div><p class="pv-lab">Default</p><header class="topbar topbar--ask" style="border-radius: var(--radius-card)">
+    <button class="tn-ask" aria-label="Ask or search, shortcut Command K"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg><span class="tn-ask__label">Ask or search</span><span class="tn-kbd">⌘K</span></button>
+    <div class="topbar__tools"><div class="theme-toggle" role="group" aria-label="Theme"><button aria-pressed="true" aria-label="Light theme"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5V3M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg></button><button aria-pressed="false" aria-label="Dark theme"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 9.5A5 5 0 0 1 6.5 3.5a5 5 0 1 0 6 6z"/></svg></button></div><span class="topbar__avatar" role="img" aria-label="Maya Okafor">MO</span></div>
+  </header></div>
+  <div><p class="pv-lab">User menu open</p><header class="topbar topbar--ask" style="border-radius: var(--radius-card)">
+    <button class="tn-ask" aria-label="Ask or search, shortcut Command K"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg><span class="tn-ask__label">Ask or search</span><span class="tn-kbd">⌘K</span></button>
+    <div class="topbar__tools"><div class="theme-toggle" role="group" aria-label="Theme"><button aria-pressed="true" aria-label="Light theme"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5V3M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg></button><button aria-pressed="false" aria-label="Dark theme"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 9.5A5 5 0 0 1 6.5 3.5a5 5 0 1 0 6 6z"/></svg></button></div><button class="topbar__avatar topbar__avatar--on" aria-expanded="true" aria-label="User menu, Maya Okafor">MO</button></div>
+  </header></div>
+</div>
+</body>
+</html>

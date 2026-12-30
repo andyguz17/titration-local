@@ -1,0 +1,240 @@
+{
+  "feature": "assistant-question-box",
+  "title": "The Assistant's question box, saved work first, and Publish that asks",
+  "branch": "feat/assistant-question-box",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/assistant-question-box",
+  "slot": 9,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/715",
+  "closed": "2026-12-18",
+  "created": "2026-12-17",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-question-box",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-box-component",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "419fcc7e5"
+        },
+        {
+          "id": "02-answers-bubble-and-waiting-line",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "e4c064e61"
+        },
+        {
+          "id": "03-ask-tool-carries-the-box",
+          "size": "L",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "96e77ebd6"
+        },
+        {
+          "id": "04-box-in-the-conversation",
+          "size": "M",
+          "depends_on": [
+            "01-question-box/01-box-component",
+            "01-question-box/02-answers-bubble-and-waiting-line",
+            "01-question-box/03-ask-tool-carries-the-box"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "6d6bd0e93"
+        }
+      ]
+    },
+    {
+      "id": "02-saved-analysis-opens",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-library-facts-for-the-assistant",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "09cd39dc9"
+        },
+        {
+          "id": "02-open-saved-in-this-conversation",
+          "size": "M",
+          "depends_on": [
+            "02-saved-analysis-opens/01-library-facts-for-the-assistant"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "09cd39dc9"
+        },
+        {
+          "id": "03-opened-line-and-composer-line",
+          "size": "M",
+          "depends_on": [
+            "02-saved-analysis-opens/02-open-saved-in-this-conversation"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "09cd39dc9"
+        },
+        {
+          "id": "04-saved-work-first-guideline",
+          "size": "S",
+          "depends_on": [
+            "02-saved-analysis-opens/02-open-saved-in-this-conversation"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "09cd39dc9"
+        }
+      ]
+    },
+    {
+      "id": "03-asks-which-saved",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-which-one-question",
+          "size": "M",
+          "depends_on": [
+            "01-question-box/04-box-in-the-conversation",
+            "02-saved-analysis-opens/04-saved-work-first-guideline"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "0c2d43f85"
+        },
+        {
+          "id": "02-open-a-different-one",
+          "size": "S",
+          "depends_on": [
+            "03-asks-which-saved/01-which-one-question",
+            "02-saved-analysis-opens/03-opened-line-and-composer-line"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "bfe633bb5"
+        }
+      ]
+    },
+    {
+      "id": "04-playbook-name-and-details",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-name-origin-and-assumptions-stored",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "f3fef1bc6"
+        },
+        {
+          "id": "02-assistant-writes-and-keeps-details",
+          "size": "M",
+          "depends_on": [
+            "04-playbook-name-and-details/01-name-origin-and-assumptions-stored"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "8f45f0d5d"
+        },
+        {
+          "id": "03-name-in-the-header-and-turn-lines",
+          "size": "M",
+          "depends_on": [
+            "04-playbook-name-and-details/01-name-origin-and-assumptions-stored"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "58fb179d6"
+        },
+        {
+          "id": "04-save-as-playbook-starts-a-turn",
+          "size": "S",
+          "depends_on": [
+            "04-playbook-name-and-details/02-assistant-writes-and-keeps-details"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c6c3e7783"
+        },
+        {
+          "id": "05-boards-and-briefs-without-the-guide",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "df07bc002"
+        }
+      ]
+    },
+    {
+      "id": "05-publish-asks",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-publish-no-longer-refuses",
+          "size": "M",
+          "depends_on": [
+            "04-playbook-name-and-details/01-name-origin-and-assumptions-stored"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "420a52bc4"
+        },
+        {
+          "id": "02-publish-always-on-starts-a-turn",
+          "size": "M",
+          "depends_on": [
+            "05-publish-asks/01-publish-no-longer-refuses",
+            "04-playbook-name-and-details/04-save-as-playbook-starts-a-turn"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "420a52bc4"
+        },
+        {
+          "id": "03-publish-turn-guideline",
+          "size": "M",
+          "depends_on": [
+            "05-publish-asks/02-publish-always-on-starts-a-turn",
+            "01-question-box/04-box-in-the-conversation"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "420a52bc4"
+        }
+      ]
+    }
+  ]
+}

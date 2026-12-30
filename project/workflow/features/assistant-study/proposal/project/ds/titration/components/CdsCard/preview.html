@@ -1,0 +1,39 @@
+<!-- @dsCard group="CDS" height=520 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CdsCard</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+</style>
+</head>
+<body>
+<div class="pv-row pv-top" style="gap: 24px">
+  <div class="tn-cds-card">
+    <div class="tn-cds-card__indicator tn-cds-card__indicator--warning"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 14 13H2z"/><path d="M8 7v2.5M8 11.5h.01"/></svg> Warning · Encounter discharge</div>
+    <div class="tn-cds-card__body">
+      <h3 class="tn-cds-card__summary">3 tests pending at discharge</h3>
+      <div class="tn-cds-card__detail">Results are expected after the patient leaves. Responsible provider: PR-0417.
+        <ul><li>Blood culture, expected 2026-10-08 06:00</li><li>Vitamin D 25-OH (send-out), expected 2026-10-12</li><li>TSH, expected 2026-10-07 14:00</li></ul></div>
+      <p class="tn-cds-card__source">Source: <a href="#">Tests Pending at Discharge v1.3.0</a></p>
+    </div>
+    <div class="tn-cds-card__suggestions"><button class="btn btn--primary">Create follow-up task</button><button class="btn">Dismiss</button></div>
+    <div class="tn-cds-card__links"><a href="#">View pending tests</a><a href="#">Open policy</a></div>
+    <div class="tn-cds-card__override">Override reason
+      <div class="tn-cds-card__reasons"><button class="chip">Patient transferred</button><button class="chip">Results reviewed</button><button class="chip">Not clinically relevant</button></div></div>
+  </div>
+  <div class="pv-col" style="width: 300px">
+    <div class="tn-cds-card" style="width: 100%"><div class="tn-cds-card__indicator"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 7.5V11M8 5h.01"/></svg> Info</div><div class="tn-cds-card__body"><h3 class="tn-cds-card__summary">1 test pending at discharge</h3></div></div>
+    <div class="tn-cds-card" style="width: 100%"><div class="tn-cds-card__indicator tn-cds-card__indicator--critical"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 14 13H2z"/><path d="M8 7v2.5M8 11.5h.01"/></svg> Critical</div><div class="tn-cds-card__body"><h3 class="tn-cds-card__summary">Abnormal result after discharge</h3></div></div>
+  </div>
+</div>
+</body>
+</html>

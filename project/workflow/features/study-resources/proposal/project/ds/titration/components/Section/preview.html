@@ -1,0 +1,64 @@
+<!-- @dsCard group="Layout" height=513 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Section</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+  .pv-scale { zoom: 0.7; }
+</style>
+</head>
+<body>
+<div class="pv-col">
+  <div class="pv-grid2">
+    <div>
+      <p class="pv-lab">Titled section</p>
+      <section class="tn-section" aria-label="Needs you">
+        <div class="tn-section__head"><h2 class="tn-section__title">Needs you<span class="tn-section__count">4</span></h2><a class="tn-section__link" href="#">All</a></div>
+        <div class="tn-row"><p class="tn-row__title">Approve the clinical draft in Tests Pending at Discharge</p><span class="tn-row__when">2 h</span><p class="tn-row__meta">Interpretation, block 1 · requested by Daniel Reyes</p></div>
+        <div class="tn-row"><p class="tn-row__title">Monday run of Minimum Retest Interval failed</p><span class="tn-row__when">6 h</span><p class="tn-row__meta">Column collected_ts missing in the Riverside feed</p></div>
+        <p class="tn-section__more"><a href="#">7 more</a> · older items, same page</p>
+      </section>
+      <section class="tn-section" aria-label="Needs you, quiet">
+        <div class="tn-section__head"><h2 class="tn-section__title">Needs you</h2></div>
+        <p class="tn-section__quiet"><strong>Nothing needs you right now.</strong> Last cleared yesterday at 17:40.</p>
+      </section>
+    </div>
+    <div>
+      <p class="pv-lab">Micro label</p>
+      <p class="tn-label">On this analysis<span class="tn-label__count">4</span></p>
+      <a class="tn-row tn-row--link" href="#"><span class="tn-row__title">September rise</span><span class="tn-row__when"><span class="tn-row__open">open</span> · 09:42</span><span class="tn-row__meta">Weekly pending rate · 2 messages · 1 change proposed</span></a><a class="tn-row tn-row--link" href="#"><span class="tn-row__title">Week 13 jump</span><span class="tn-row__when"><span class="tn-row__open">open</span> · 09:30</span><span class="tn-row__meta">Weekly pending rate, W13 · 1 message</span></a><a class="tn-row tn-row--link" href="#"><span class="tn-row__title">Q3 vs Q2</span><span class="tn-row__when"><span class="tn-row__open">open</span> · 2 d</span><span class="tn-row__meta">Whole analysis · 4 messages</span></a><a class="tn-row tn-row--link" href="#"><span class="tn-row__title">Shorter, for the executive briefing</span><span class="tn-row__when"><span class="tn-row__open">open</span> · 3 d</span><span class="tn-row__meta">Interpretation · change accepted</span></a>
+    </div>
+  </div>
+  <div>
+    <p class="pv-lab">Page with a margin, scaled down</p>
+    <div class="pv-scale">
+      <div class="tn-margin-layout">
+        <div>
+          <section class="tn-section" aria-label="Needs you">
+            <div class="tn-section__head"><h2 class="tn-section__title">Needs you<span class="tn-section__count">4</span></h2></div>
+            <div class="tn-attention"><span class="tn-attention__kind"><span class="tag tag--warn">Needs review</span></span><div><p class="tn-attention__title">Approve the clinical draft in Tests Pending at Discharge</p><p class="tn-attention__meta">Interpretation, block 1 · drafted by the assistant, requested by Daniel Reyes</p></div><span class="tn-attention__when">2 h</span><span class="tn-attention__actions"><button class="btn btn--icon tn-attention__ask" aria-label="Ask the assistant about this"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg></button><button class="btn">Review</button></span></div>
+            <div class="tn-attention"><span class="tn-attention__kind"><span class="tag tag--danger">Run failed</span></span><div><p class="tn-attention__title">Monday run of Minimum Retest Interval failed</p><p class="tn-attention__meta">Column collected_ts missing in the Riverside feed · scheduled 06:30</p></div><span class="tn-attention__when">6 h</span><span class="tn-attention__actions"><button class="btn btn--icon tn-attention__ask" aria-label="Ask the assistant about this"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg></button><button class="btn">Open run</button></span></div>
+          </section>
+        </div>
+        <aside class="tn-margin" aria-label="At a glance">
+          <section class="tn-section" aria-label="Pick up where you left off">
+            <div class="tn-section__head"><h2 class="tn-section__title">Pick up where you left off</h2><a class="tn-section__link" href="#">All</a></div>
+            <div class="tn-row"><p class="tn-row__title">Tests Pending at Discharge</p><span class="tn-lifecycle tn-lifecycle--published">Published</span><p class="tn-row__meta">edited 3 h ago by you</p></div>
+            <div class="tn-row"><p class="tn-row__title">Q3 2026 Executive Briefing</p><span class="tn-lifecycle tn-lifecycle--in-review">In review</span><p class="tn-row__meta"><span class="tn-agent"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg> 2 changes proposed by the assistant</span></p></div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

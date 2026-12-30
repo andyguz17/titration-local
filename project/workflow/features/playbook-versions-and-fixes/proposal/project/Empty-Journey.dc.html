@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New playbook · how one is made</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/titration/tokens.css">
+<link rel="stylesheet" href="ds/titration/components/bundle.css">
+<link rel="stylesheet" href="conversation-first.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap');
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:15px}
+a{color:var(--accent-text)}a:hover{color:var(--text)}
+
+.pp-changed{margin-left:6px;padding:1px 7px;border-radius:4px;background:var(--accent-soft);font-size:10px;font-weight:600;letter-spacing:.3px;color:var(--accent-text)}
+.pp-what{max-width:560px;margin:56px auto 0;text-align:left}
+.pp-what h2{margin:0 0 6px;font-size:17px;line-height:24px;font-weight:600;color:var(--text-strong)}
+.pp-what>p{margin:0 0 18px;font-size:14px;line-height:21px;color:var(--muted-text)}
+.pp-what .cv-line--piece{border-top:1px solid var(--surface-border);padding:12px 0;margin:0}
+.pp-what .cv-line--piece:last-of-type{border-bottom:1px solid var(--surface-border)}
+.pp-step{display:grid;grid-template-columns:28px 1fr;gap:0 10px;padding:12px 0;border-top:1px solid var(--surface-border);margin:0}
+.pp-step:last-of-type{border-bottom:1px solid var(--surface-border)}
+.pp-step i{grid-row:1/3;font-style:normal;font-family:var(--font-mono);font-size:12px;line-height:21px;color:var(--accent-text)}
+.pp-step strong{font-size:14px;line-height:21px;font-weight:600;color:var(--text-strong)}
+.pp-step span{font-size:13px;line-height:19px;color:var(--muted-text)}
+.pp-what .pp-next{margin:18px 0 0;font-size:13px;line-height:19px;color:var(--muted-text)}
+.pp-drop{border-style:dashed !important;border-color:var(--accent) !important;background:var(--accent-soft) !important}
+.pp-drop__say{display:flex;align-items:center;justify-content:center;gap:8px;min-height:1080px;margin:0;font-size:14px;font-weight:600;color:var(--accent-text)}
+.pp-drop__say small{font-weight:400;color:var(--muted-text)}
+.pp-drop__say .icon{width:16px;height:16px}
+.pp-dropcol{position:relative}
+.pp-dropcol::after{content:"";position:absolute;inset:8px;border:1.5px dashed var(--accent);border-radius:14px;background:var(--accent-soft);opacity:.55;pointer-events:none}
+.pp-dropcol__say{position:absolute;left:0;right:0;top:44%;z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px;margin:0;font-size:15px;font-weight:600;color:var(--accent-text)}
+.pp-dropcol__say small{font-size:13px;font-weight:400;color:var(--muted-text)}
+.pp-what--wide{max-width:720px;margin-top:36px}
+.pp-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;border-top:1px solid var(--surface-border);border-bottom:1px solid var(--surface-border)}
+.pp-row .pp-step{border:0 !important}
+.pp-step em{grid-column:2;margin-top:6px;justify-self:start;padding:5px 11px;border-radius:12px;background:var(--accent-soft);font-style:normal;font-size:12px;line-height:18px;color:var(--text)}
+.pp-eg__label{margin:26px 0 8px !important;font-size:12px !important;line-height:17px !important;color:var(--muted) !important}
+.pp-eg__label strong{margin-right:6px;font-size:10px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--accent-text)}
+.pp-eg{padding:14px 18px 6px;border:1px dashed var(--outline);border-radius:12px;opacity:.55;pointer-events:none}
+.pp-eg .cv-pieces{margin:0 0 14px;padding:0;border:0}
+.pp-eg .cv-page__h{margin-top:0;font-size:17px}
+.pp-eyebrow{display:flex;align-items:baseline;gap:12px;margin:0 0 10px}
+.pp-eyebrow span{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pp-eyebrow span:first-child{color:var(--accent-text)}
+.pp-eyebrow i{flex:1;height:1px;background:var(--surface-border)}
+.pp-what--wide h2{font-size:22px;line-height:28px;letter-spacing:-.01em}
+.pp-journey{display:block;width:100%;height:auto;margin:14px 0 18px}
+.pp-j__base{stroke:var(--outline);stroke-width:2}
+.pp-j__go{stroke-width:2.5;stroke-linecap:round;stroke-dasharray:165;stroke-dashoffset:0;animation:9s linear infinite}
+.pp-j__stop{stroke-width:2;animation:9s linear infinite}
+.pp-j__go--1{stroke:var(--series-1);animation-name:pp-g1}
+@keyframes pp-g1{0%,0%{stroke-dashoffset:165}16%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:165}}
+.pp-j__go--2{stroke:var(--series-2);animation-name:pp-g2}
+@keyframes pp-g2{0%,16%{stroke-dashoffset:165}32%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:165}}
+.pp-j__go--3{stroke:var(--series-3);animation-name:pp-g3}
+@keyframes pp-g3{0%,32%{stroke-dashoffset:165}48%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:165}}
+.pp-j__go--4{stroke:var(--series-5);animation-name:pp-g4}
+@keyframes pp-g4{0%,48%{stroke-dashoffset:165}64%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:165}}
+.pp-j__stop--1{fill:var(--series-1);stroke:var(--series-1);animation-name:pp-s1}
+@keyframes pp-s1{0%,0%{fill:var(--bg-content)}1%,94%{fill:var(--series-1)}100%{fill:var(--bg-content)}}
+.pp-j__stop--2{fill:var(--series-2);stroke:var(--series-2);animation-name:pp-s2}
+@keyframes pp-s2{0%,15%{fill:var(--bg-content)}17%,94%{fill:var(--series-2)}100%{fill:var(--bg-content)}}
+.pp-j__stop--3{fill:var(--series-3);stroke:var(--series-3);animation-name:pp-s3}
+@keyframes pp-s3{0%,31%{fill:var(--bg-content)}33%,94%{fill:var(--series-3)}100%{fill:var(--bg-content)}}
+.pp-j__stop--4{fill:var(--series-5);stroke:var(--series-5);animation-name:pp-s4}
+@keyframes pp-s4{0%,47%{fill:var(--bg-content)}49%,94%{fill:var(--series-5)}100%{fill:var(--bg-content)}}
+.pp-j__stop--5{fill:var(--ok);stroke:var(--ok);animation-name:pp-s5}
+@keyframes pp-s5{0%,63%{fill:var(--bg-content)}65%,94%{fill:var(--ok)}100%{fill:var(--bg-content)}}
+.pp-j__dot{fill:var(--text-strong);animation:pp-dot 9s linear infinite}
+.pp-j__l{fill:var(--text-strong);font-size:13px;font-weight:600}
+.pp-j__n{fill:var(--muted-text);font-size:11.5px}
+@keyframes pp-dot{0%{transform:translateX(0);opacity:1}64%{transform:translateX(660px);opacity:1}70%,100%{transform:translateX(660px);opacity:0}}
+.pp-step--01 i{color:var(--series-1)}.pp-step--01 em{background:color-mix(in srgb,var(--series-1) 14%,transparent)}
+.pp-step--02 i{color:var(--series-3)}.pp-step--02 em{background:color-mix(in srgb,var(--series-3) 14%,transparent)}
+.pp-step--03 i{color:var(--series-5)}.pp-step--03 em{background:color-mix(in srgb,var(--series-5) 14%,transparent)}
+</style>
+</helmet>
+<div class="cv-app" style="min-height:1000px">
+  <nav class="cv-rail" aria-label="Menu">
+    <img class="cv-rail__logo" src="/_blob/a4661b092cfe33e06afb1efa000979d6" alt="Titration">
+    <button class="cv-rail__btn cv-rail__btn--new" aria-label="New conversation" title="New conversation"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
+    <button class="cv-rail__btn" aria-label="Search" title="Search"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg></button>
+    <button class="cv-rail__btn" aria-label="Library" title="Library"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h4v9h-4zM6.5 3.5h3.5v9H6.5zM10.6 4.4l2.9-.8 2 8.3-2.9.8z"/></svg></button>
+    <button class="cv-rail__btn" aria-label="Playbooks" title="Playbooks"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM11.25 9v4.5M9 11.25h4.5"/></svg></button>
+    <button class="cv-rail__btn" aria-label="Tasks" title="Tasks"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h11v11h-11z"/><path d="M5 8.2l2.2 2.2L11 6"/></svg></button>
+    <span class="cv-rail__sp"></span>
+    <button class="cv-rail__btn" aria-label="Expand menu" title="Expand menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v9h-11zM6 3.5v9"/></svg></button>
+  </nav>
+  <div class="cv-split">
+    <div class="topbar topbar--ask cv-top">
+      <h1 class="cv-bar__title">New playbook<span class="cv-studio">Playbook studio</span></h1>
+      <div class="topbar__tools">
+        <a class="cv-bell" href="#" aria-label="2 new for you, opens Tasks" title="2 new for you"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 11V7.5a4 4 0 0 1 8 0V11l1.2 1.5H2.8zM6.7 14h2.6"/></svg><i>2</i></a>
+        <div class="theme-toggle" role="group" aria-label="Theme">
+          <button aria-pressed="true" aria-label="Light theme"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5V3M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg></button>
+          <button aria-pressed="false" aria-label="Dark theme"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 9.5A5 5 0 0 1 6.5 3.5a5 5 0 1 0 6 6z"/></svg></button>
+        </div>
+        <span class="topbar__avatar" role="img" aria-label="Maya Okafor">MO</span>
+      </div>
+    </div>
+    <main class="cv-main">
+      <div class="cv-col cv-thread">
+        <p class="cv-sys"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg> Making a new playbook</p>
+        <p class="cv-text">Start by asking for an analysis, as you would in any conversation. It becomes the first piece of the playbook. I write the Guide once there is something to write it from.</p>
+        <div class="cv-next" role="group" aria-label="You could ask next"><button class="cv-q"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg> Which tests are most often still pending at discharge?</button><button class="cv-q"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg> How long do critical results take to be called?</button></div>
+      </div>
+      <div class="cv-col cv-dock">
+        <div class="cv-composer cv-composer--small cv-composer--focus">
+          <label class="cv-sr" for="msg">Message to the Assistant</label>
+          <textarea class="cv-composer__input" id="msg" rows="1" placeholder="Say what the playbook should show or let people choose"></textarea>
+          <div class="cv-composer__tools"><button class="cv-tool"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 7.5 8 12a3 3 0 0 1-4.2-4.2l5-5a2 2 0 0 1 2.8 2.8l-5 5a1 1 0 0 1-1.4-1.4L9.5 5"/></svg> Attach</button><span class="cv-composer__data"></span><button class="cv-send" aria-label="Send"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button></div>
+        </div>
+        <p class="cv-fine">You are making a playbook. Nothing is published until you choose Publish.</p>
+      </div>
+    </main>
+    <section class="cv-artf" aria-label="Artifact">
+      <header class="cv-artf__head">
+        <span class="cv-piece__ic cv-kind--t"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM11.25 9v4.5M9 11.25h4.5"/></svg></span>
+        <h2 class="cv-artf__t">New playbook<span>Playbook · draft, not published</span></h2>
+        
+        <div class="tn-segmented" role="group" aria-label="Show as"><button class="tn-segmented__opt" aria-pressed="true">Page</button><button disabled title="Comes with Try it" class="tn-segmented__opt" aria-pressed="false">Try it</button><button class="tn-segmented__opt" aria-pressed="false">About</button><button class="tn-segmented__opt" aria-pressed="false">Source</button></div><button class="cv-pill-btn cv-pill-btn--primary" disabled title="Nothing to publish yet">Publish</button><button class="cv-round" aria-label="Discard this playbook" title="Discard this playbook"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5v-2h3v2M4.5 4.5l.6 9h5.8l.6-9M6.8 7v4M9.2 7v4"/></svg></button><button class="cv-round" aria-label="Close" title="Close"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+      </header>
+      <div class="cv-artf__body cv-page">
+        <div class="cv-files cv-pieces" role="group" aria-label="What is inside this playbook"><button class="cv-file"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg> Guide for the Assistant<small>Always</small></button><button class="cv-file cv-file--add"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg> Add an analysis or a report</button></div>
+        <div class="pp-what pp-what--wide"><div class="pp-eyebrow"><span>New playbook</span><i></i><span>How one is made</span></div><h2>What you know about a topic, ready for everyone to use</h2><p>A playbook is a reusable answer to a kind of question. You make it by asking, and the Assistant uses it for anyone at Northgate Health who asks.</p><svg class="pp-journey" viewBox="0 0 800 150" role="img" aria-label="How a playbook is made: you ask, it becomes a piece, you answer what only you know, you publish, and everyone who asks gets your answer"><line class="pp-j__base" x1="70" y1="52" x2="730" y2="52"/><line class="pp-j__go pp-j__go--1" x1="70" y1="52" x2="235" y2="52"/><line class="pp-j__go pp-j__go--2" x1="235" y1="52" x2="400" y2="52"/><line class="pp-j__go pp-j__go--3" x1="400" y1="52" x2="565" y2="52"/><line class="pp-j__go pp-j__go--4" x1="565" y1="52" x2="730" y2="52"/><circle class="pp-j__stop pp-j__stop--1" cx="70" cy="52" r="7"/><text class="pp-j__l" x="70" y="112" text-anchor="middle">You ask</text><text class="pp-j__n" x="70" y="130" text-anchor="middle">an analysis, a report</text><circle class="pp-j__stop pp-j__stop--2" cx="235" cy="52" r="7"/><text class="pp-j__l" x="235" y="112" text-anchor="middle">It becomes a piece</text><text class="pp-j__n" x="235" y="130" text-anchor="middle">previewed with your data</text><circle class="pp-j__stop pp-j__stop--3" cx="400" cy="52" r="7"/><text class="pp-j__l" x="400" y="112" text-anchor="middle">You answer</text><text class="pp-j__n" x="400" y="130" text-anchor="middle">what only you know</text><circle class="pp-j__stop pp-j__stop--4" cx="565" cy="52" r="7"/><text class="pp-j__l" x="565" y="112" text-anchor="middle">You publish</text><text class="pp-j__n" x="565" y="130" text-anchor="middle">one version, installed</text><circle class="pp-j__stop pp-j__stop--5" cx="730" cy="52" r="9"/><text class="pp-j__l" x="730" y="112" text-anchor="middle">Everyone asks</text><text class="pp-j__n" x="730" y="130" text-anchor="middle">and gets your answer</text><circle class="pp-j__dot" cx="70" cy="52" r="4"/></svg><p class="pp-step pp-step--01"><i>01</i><strong>Ask for an analysis</strong><span>As in any conversation. It becomes the first piece; reports are added the same way.</span><em>Which tests are most often still pending at discharge?</em></p><p class="pp-step pp-step--02"><i>02</i><strong>Answer what only you know</strong><span>The Assistant writes the Guide from the pieces and asks you what it cannot work out.</span><em>From what share of send-outs should I call it high?</em></p><p class="pp-step pp-step--03"><i>03</i><strong>Publish</strong><span>From then on the Assistant uses it whenever someone asks a question it answers.</span><em>Anyone asking about pending tests gets your analysis, read your way</em></p></div>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

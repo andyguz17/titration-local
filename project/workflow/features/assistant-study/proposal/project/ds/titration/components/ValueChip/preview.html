@@ -1,0 +1,33 @@
+<!-- @dsCard group="Report" height=330 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ValueChip</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+</style>
+</head>
+<body>
+<div class="pv-col">
+  <p class="pv-prose">In Q3 2026, <span class="tn-value-chip-wrap"><button class="tn-value-chip">18.6%</button></span> of discharges had at least one pending test, up from <span class="tn-value-chip-wrap"><button class="tn-value-chip tn-value-chip--newer-run" aria-expanded="true">17.2%</button>
+    <span class="tn-value-chip__pop" role="dialog" aria-label="Binding details">
+      <span class="tag tag--warn" style="margin: 0 0 8px">Newer run available</span>
+      <dl style="margin: 0">
+        <span class="tn-value-chip__row"><dt>Bound to</dt><dd>run_01JA7Q…</dd></span>
+        <span class="tn-value-chip__row"><dt>Version</dt><dd>v1.3.0</dd></span>
+        <span class="tn-value-chip__row"><dt>Data as of</dt><dd>2026-10-06 04:12</dd></span>
+        <span class="tn-value-chip__row"><dt>Newer run</dt><dd>run_01JB2C…</dd></span>
+      </dl>
+      <span class="tn-value-chip__actions"><button class="btn btn--primary">Update to newer run</button><button class="btn">Open run</button></span>
+    </span></span> in Q2. The median time to result was <span class="tn-value-chip-wrap"><button class="tn-value-chip tn-value-chip--broken">31.4 h</button></span>.</p>
+</div>
+</body>
+</html>

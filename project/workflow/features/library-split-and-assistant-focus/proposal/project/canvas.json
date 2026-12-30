@@ -1,0 +1,81 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-21T20:00:00Z"
+ },
+ "title": "Library split and message context \u00b7 proposal 2026-12-21",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "M1-Analyses-Menu-A.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "726 \u00b7 A \u00b7 Search (disabled, as today) and Tasks stay \u00b7 label Analyses \u00b7 the page keeps By playbook / By date and search",
+   "expand": "fill"
+  },
+  "M2-Reports-Menu-A.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "726 \u00b7 A \u00b7 Reports, its own page \u00b7 Made from the analysis opens that analysis",
+   "expand": "fill"
+  },
+  "M3-Analysis-Menu-B.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "726 \u00b7 B \u00b7 Exactly the issue's order: Search leaves the menu, Tasks only from the bell \u00b7 label Analysis",
+   "expand": "fill"
+  },
+  "M4-Reports-Of-One-Analysis.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "726 \u00b7 '1 report' on an analysis row opens Reports searched by that analysis",
+   "expand": "fill"
+  },
+  "C1-Context-Tint.dc.html": {
+   "x": 0,
+   "y": 1100,
+   "w": 1440,
+   "h": 1100,
+   "title": "724 \u00b7 Look A \u00b7 the bubble in the accent tint, bold: a sign of where you are, never greyed",
+   "expand": "fill"
+  },
+  "C2-Context-Outline.dc.html": {
+   "x": 1520,
+   "y": 1100,
+   "w": 1440,
+   "h": 1100,
+   "title": "724 \u00b7 Look B \u00b7 white with an accent outline and dark text",
+   "expand": "fill"
+  },
+  "C3-Context-Nothing-Open.dc.html": {
+   "x": 3040,
+   "y": 1100,
+   "w": 1440,
+   "h": 1100,
+   "title": "724 \u00b7 Nothing open on the right, in look A: On the conversation",
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "M1-Analyses-Menu-A.dc.html",
+  "M2-Reports-Menu-A.dc.html",
+  "M3-Analysis-Menu-B.dc.html",
+  "M4-Reports-Of-One-Analysis.dc.html",
+  "C1-Context-Tint.dc.html",
+  "C2-Context-Outline.dc.html",
+  "C3-Context-Nothing-Open.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}

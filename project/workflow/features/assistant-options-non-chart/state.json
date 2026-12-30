@@ -1,0 +1,77 @@
+{
+  "feature": "assistant-options-non-chart",
+  "title": "The same choice for what is not a chart",
+  "branch": "feat/assistant-options-non-chart",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/assistant-options-non-chart",
+  "slot": 6,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/599",
+  "closed": "2026-12-15",
+  "created": "2026-12-15",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-design-only-new",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-boards-only-new",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "85155adf"
+        }
+      ]
+    },
+    {
+      "id": "02-only-new-things",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-offer-only-new",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "dad4e16d"
+        },
+        {
+          "id": "02-ui-plain-block",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "aab7dfde"
+        },
+        {
+          "id": "03-web-no-ticks-on-arrival",
+          "size": "S",
+          "depends_on": [
+            "02-only-new-things/01-offer-only-new",
+            "02-only-new-things/02-ui-plain-block"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "6f2abdd4"
+        },
+        {
+          "id": "04-assistant-guidance",
+          "size": "S",
+          "depends_on": [
+            "02-only-new-things/01-offer-only-new"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "b0cc46e2"
+        }
+      ]
+    }
+  ]
+}

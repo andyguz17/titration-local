@@ -1,0 +1,43 @@
+<!-- @dsCard group="Workbook" height=292 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RunMeta</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+</style>
+</head>
+<body>
+<div class="pv-grid2 pv-top">
+  <div><p class="pv-lab">Legacy</p>
+<div class="tn-run-meta">
+  <div class="tn-run-meta__item"><span class="tn-run-meta__label">Run</span><span class="tn-run-meta__value">run_01JA7Q…</span></div>
+  <div class="tn-run-meta__item"><span class="tn-run-meta__label">Version</span><span class="tn-run-meta__value">v1.3.0</span></div>
+  <div class="tn-run-meta__item"><span class="tn-run-meta__label">Parameters</span><span class="tn-run-meta__value">start 2026-07-01 &middot; end 2026-09-30</span></div>
+  <div class="tn-run-meta__item"><span class="tn-run-meta__label">Data as of</span><span class="tn-run-meta__value">2026-10-06 04:12</span></div>
+  <div class="tn-run-meta__item"><span class="tn-run-meta__label">Value set</span><span class="tn-run-meta__value">titration/tests-ed-prolonged-tat v2026.09</span></div>
+  <div class="tn-run-meta__item"><span class="tn-run-meta__label">Triggered by</span><span class="tn-run-meta__value">Schedule, Monday 06:00</span></div>
+</div></div>
+  <div class="pv-col">
+    <div><p class="pv-lab">Replacement: one line under a result</p><div class="tn-source"><span>Output <code>by_service_line</code></span><span>Run <code>run_01JA7Q…</code> &middot; v1.3.0 &middot; data as of 2026-10-06 04:12</span></div></div>
+    <div><p class="pv-lab">Replacement: facts of the selected run</p>
+<dl class="tn-facts" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
+  <div><dt>Triggered by</dt><dd>Schedule, Monday 06:00</dd></div>
+  <div><dt>Started</dt><dd>2026-10-06 06:00:12 &middot; 48 s</dd></div>
+  <div><dt>Version</dt><dd>v1.3.0</dd></div>
+  <div><dt>Data as of</dt><dd>2026-10-06 04:12</dd></div>
+  <div><dt>Parameters</dt><dd>Jul 1 &ndash; Sep 30, 2026 &middot; All</dd></div>
+  <div><dt>Value set</dt><dd>tests-ed-prolonged-tat v2026.09</dd></div>
+</dl></div>
+  </div>
+</div>
+</body>
+</html>

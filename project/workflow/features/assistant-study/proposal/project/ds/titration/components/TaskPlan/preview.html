@@ -1,0 +1,56 @@
+<!-- @dsCard group="Assistant" height=497 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TaskPlan</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+  .pv-fit { grid-template-columns: 440px 1fr; align-items: start; }
+  .pv-wl { margin: 0 0 12px; }
+  .data-table .n { text-align: right; }
+</style>
+</head>
+<body>
+<div class="pv-grid2 pv-fit">
+  <div>
+    <p class="pv-lab">In the chat</p>
+    <div class="tn-turn">
+      <p class="tn-turn__q">Build the Q3 analysis and draft the interpretation.</p>
+      <div class="tn-turn__a">
+        <p>Here is the plan. I work on the de-identified sample; each change comes here for you to accept.</p>
+        <ol class="tn-plan">
+          <li class="tn-plan__step tn-plan__step--done"><span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg></span><span>Read the template and the Q3 parameters</span><a href="#">2 documents</a></li>
+          <li class="tn-plan__step tn-plan__step--done"><span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg></span><span>Run the workbook on the sample</span><a href="#">Preview</a></li>
+          <li class="tn-plan__step tn-plan__step--done"><span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg></span><span>Add the weekly trend with the organization average</span><a href="#">Block 6 · accepted</a></li>
+          <li class="tn-plan__step tn-plan__step--asking"><span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 14 13H2z"/><path d="M8 6.5v3M8 11.2v.3"/></svg></span><span>Check how Emergency is counted</span><a href="#">Block 4</a>
+          <div class="tn-plan__ask">Block 4 counts observation discharges in Emergency, which lowers its rate to 9.2%. Keep them in, or leave them out? If you leave them out, I propose the change to block 4 here.<div class="tn-btns"><button class="btn">Leave them out</button><button class="btn btn--primary">Keep them in</button></div></div></li>
+          <li class="tn-plan__step tn-plan__step--pending"><span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.5"/></svg></span><span>Draft the interpretation (clinical draft)</span><span></span></li>
+          <li class="tn-plan__step tn-plan__step--pending"><span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.5"/></svg></span><span>Check the outputs before you publish</span><span></span></li>
+        </ol>
+        <p class="tn-plan__foot"><span>Plan approved 10:02 · 3 of 6 done · waiting for your answer</span><button class="icon-button" aria-label="Pause" title="Pause"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg></button><button class="icon-button" aria-label="Stop" title="Stop"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1"/></svg></button></p>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="pv-lab">On the page</p>
+    <p class="tn-waiting-line pv-wl"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg> The assistant is asking about the Emergency row. Answer in the chat.</p>
+    <table class="data-table">
+      <thead><tr><th>Service line</th><th class="n">Discharges</th><th class="n">Pending rate</th></tr></thead>
+      <tbody>
+        <tr><td>Oncology</td><td class="n">1,150</td><td class="n">24.8%</td></tr>
+        <tr class="tn-highlight"><td>Emergency</td><td class="n">1,290</td><td class="n">9.2%</td></tr>
+        <tr><td>Pediatrics</td><td class="n">920</td><td class="n">12.6%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

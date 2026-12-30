@@ -1,0 +1,24 @@
+<!-- @dsCard group="CDS" height=146 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ModeSwitch</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+</style>
+</head>
+<body>
+<div class="pv-col">
+  <div><div class="tn-mode-switch" role="radiogroup" aria-label="Hook mode"><button class="tn-mode-switch__opt" role="radio" aria-checked="false">Off</button><button class="tn-mode-switch__opt" role="radio" aria-checked="true">Shadow</button><button class="tn-mode-switch__opt" role="radio" aria-checked="false">Silent log</button><span class="tn-mode-switch__sep"></span><button class="tn-mode-switch__opt tn-mode-switch__opt--live" role="radio" aria-checked="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg> Live</button></div><p class="tn-mode-switch__hint">Shadow since 2026-09-22 · 1,284 invocations in 14 days · 341 cards would have fired.</p></div>
+  <div><div class="tn-mode-switch" role="radiogroup" aria-label="Hook mode, live selected"><button class="tn-mode-switch__opt" role="radio" aria-checked="false">Off</button><button class="tn-mode-switch__opt" role="radio" aria-checked="false">Shadow</button><button class="tn-mode-switch__opt" role="radio" aria-checked="false">Silent log</button><span class="tn-mode-switch__sep"></span><button class="tn-mode-switch__opt tn-mode-switch__opt--live" role="radio" aria-checked="true"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg> Live</button></div></div>
+</div>
+</body>
+</html>

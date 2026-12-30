@@ -1,0 +1,29 @@
+{
+  "feature": "study-steps-kind-colour",
+  "title": "The rows of Steps in Study carry the colour of their kind of step",
+  "branch": "fix/study-steps-kind-colour",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/study-steps-kind-colour",
+  "slot": 1,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/784",
+  "closed": "2026-12-22",
+  "created": "2026-12-22",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-steps-rows-as-drawn",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-colour-of-each-step",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "1b6e5e02f"
+        }
+      ]
+    }
+  ]
+}

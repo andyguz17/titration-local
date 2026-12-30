@@ -1,0 +1,261 @@
+{
+  "feature": "report-studio-page",
+  "title": "Report studio: the page edited in place",
+  "branch": "feat/report-studio-page",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/report-studio-page",
+  "slot": 8,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/642",
+  "closed": "2026-12-16",
+  "created": "2026-12-15",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-parts-with-id-and-title",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-kit-id-and-title",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "f691b1ccc"
+        },
+        {
+          "id": "02-page-check-named-parts",
+          "size": "M",
+          "depends_on": [
+            "01-parts-with-id-and-title/01-kit-id-and-title"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "033feef2"
+        },
+        {
+          "id": "03-blocks-by-id",
+          "size": "L",
+          "depends_on": [
+            "01-parts-with-id-and-title/02-page-check-named-parts"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "b67d5f91"
+        },
+        {
+          "id": "04-report-references-by-id",
+          "size": "M",
+          "depends_on": [
+            "01-parts-with-id-and-title/03-blocks-by-id"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "73c6492d"
+        }
+      ]
+    },
+    {
+      "id": "02-design-fold",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-boards-and-brief",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "137576498"
+        }
+      ]
+    },
+    {
+      "id": "03-report-content-blocks",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-block-model",
+          "size": "L",
+          "depends_on": [
+            "01-parts-with-id-and-title/04-report-references-by-id"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "48be7ab9"
+        },
+        {
+          "id": "02-change-use-cases",
+          "size": "M",
+          "depends_on": [
+            "03-report-content-blocks/01-block-model"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "44620606"
+        },
+        {
+          "id": "03-endpoints",
+          "size": "M",
+          "depends_on": [
+            "03-report-content-blocks/02-change-use-cases"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "6256dbc3"
+        },
+        {
+          "id": "04-places-in-new-report",
+          "size": "S",
+          "depends_on": [
+            "03-report-content-blocks/01-block-model"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "add4d254"
+        }
+      ]
+    },
+    {
+      "id": "04-studio-frame",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-studio-label",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "4acd2650d"
+        },
+        {
+          "id": "02-page-width-and-scroll",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "012203fe9"
+        },
+        {
+          "id": "03-composer-lines",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c1208dc7f"
+        }
+      ]
+    },
+    {
+      "id": "05-places-and-typing",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-place-and-typed-components",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "28992025"
+        },
+        {
+          "id": "02-typing-in-the-page",
+          "size": "M",
+          "depends_on": [
+            "05-places-and-typing/01-place-and-typed-components",
+            "03-report-content-blocks/03-endpoints",
+            "03-report-content-blocks/04-places-in-new-report"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "6cab4bfb"
+        }
+      ]
+    },
+    {
+      "id": "06-block-under-pointer",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-block-bar-component",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "b3bea7a6"
+        },
+        {
+          "id": "02-move-and-take-out",
+          "size": "M",
+          "depends_on": [
+            "06-block-under-pointer/01-block-bar-component",
+            "03-report-content-blocks/03-endpoints"
+          ],
+          "status": "done",
+          "attempts": 2,
+          "last_failure": null,
+          "commit": "34c2aa80"
+        },
+        {
+          "id": "03-controls-off",
+          "size": "S",
+          "depends_on": [
+            "06-block-under-pointer/02-move-and-take-out",
+            "05-places-and-typing/02-typing-in-the-page"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "ff162e5f"
+        }
+      ]
+    },
+    {
+      "id": "07-by-the-assistant",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-report-block-tools",
+          "size": "M",
+          "depends_on": [
+            "03-report-content-blocks/03-endpoints"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "f5945f54"
+        },
+        {
+          "id": "02-studio-context-and-skill",
+          "size": "S",
+          "depends_on": [
+            "07-by-the-assistant/01-report-block-tools"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "fbe5fe68"
+        }
+      ]
+    }
+  ]
+}

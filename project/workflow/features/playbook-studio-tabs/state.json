@@ -1,0 +1,161 @@
+{
+  "feature": "playbook-studio-tabs",
+  "title": "The studio: one tab per analysis",
+  "branch": "feat/playbook-studio-tabs",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/playbook-studio-tabs",
+  "slot": 9,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/626",
+  "closed": "2026-12-16",
+  "created": "2026-12-15",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-boards-and-brief",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-boards",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "e75751408"
+        },
+        {
+          "id": "02-briefs-and-pending",
+          "size": "S",
+          "depends_on": [
+            "01-boards-and-brief/01-boards"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "640d4c272"
+        }
+      ]
+    },
+    {
+      "id": "02-tabs",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-folder-tabs",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "3f4ce9a56"
+        },
+        {
+          "id": "02-studio-label",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "2f96b84c"
+        },
+        {
+          "id": "03-three-views",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d9b8a393"
+        },
+        {
+          "id": "04-tabs-and-panel",
+          "size": "M",
+          "depends_on": [
+            "02-tabs/01-folder-tabs",
+            "02-tabs/03-three-views"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "db24c547"
+        },
+        {
+          "id": "05-composer-words",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "fee60408"
+        }
+      ]
+    },
+    {
+      "id": "03-one-version",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-record-each-change",
+          "size": "L",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "b111da2c"
+        },
+        {
+          "id": "02-continue-from-an-earlier-change",
+          "size": "M",
+          "depends_on": [
+            "03-one-version/01-record-each-change"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "b111da2c"
+        },
+        {
+          "id": "03-version-line-and-list",
+          "size": "M",
+          "depends_on": [
+            "03-one-version/02-continue-from-an-earlier-change",
+            "02-tabs/04-tabs-and-panel"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "b111da2c"
+        }
+      ]
+    },
+    {
+      "id": "04-nothing-for-the-library",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-starts-from-a-copy",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "f4e22bc0"
+        },
+        {
+          "id": "02-no-save-no-report",
+          "size": "M",
+          "depends_on": [
+            "04-nothing-for-the-library/01-starts-from-a-copy"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "3029fae9"
+        }
+      ]
+    }
+  ]
+}

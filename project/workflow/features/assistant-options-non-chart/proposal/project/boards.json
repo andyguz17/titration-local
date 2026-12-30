@@ -1,0 +1,33 @@
+{
+ "boards": {
+  "F1-Filters-In-Place.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1480,
+   "title": "1 \u00b7 The choices of the page as options, inside the analysis under its controls. The ones on the page arrive ticked; Cancel leaves the page as it was",
+   "expand": "fill"
+  },
+  "F2-Filters-Unticked.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1480,
+   "title": "2 \u00b7 Hospital unticked: the foot says it leaves the page and the button counts what stays",
+   "expand": "fill"
+  },
+  "F3-Filters-Chosen.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "3 \u00b7 After Use the 4 chosen: a fourth control at the top, Version 2",
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "F1-Filters-In-Place.dc.html",
+  "F2-Filters-Unticked.dc.html",
+  "F3-Filters-Chosen.dc.html"
+ ]
+}

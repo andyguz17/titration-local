@@ -1,0 +1,369 @@
+{
+  "feature": "analysis-page-craft",
+  "title": "Analysis pages the Assistant draws freely, sees and checks",
+  "branch": "feat/analysis-page-craft",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/analysis-page-craft",
+  "slot": 6,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/539",
+  "closed": "2026-12-08",
+  "created": "2026-12-07",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-loading-skeleton",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-skeleton-shimmer",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "212a4d27"
+        }
+      ]
+    },
+    {
+      "id": "02-server-page-check",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-adr-server-page-check",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "ed51c392"
+        },
+        {
+          "id": "02-renderer-container",
+          "size": "M",
+          "depends_on": [
+            "02-server-page-check/01-adr-server-page-check"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "a5d4f8fb"
+        },
+        {
+          "id": "03-assistant-drives-renderer",
+          "size": "L",
+          "depends_on": [
+            "02-server-page-check/02-renderer-container"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "a6653321"
+        },
+        {
+          "id": "04-panel-shows-passed-revision",
+          "size": "M",
+          "depends_on": [
+            "02-server-page-check/03-assistant-drives-renderer"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "3a185aa1"
+        },
+        {
+          "id": "05-check-timing",
+          "size": "S",
+          "depends_on": [
+            "02-server-page-check/03-assistant-drives-renderer"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "5fcaf801"
+        }
+      ]
+    },
+    {
+      "id": "03-broken-page-detection",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-measured-drawing-problems",
+          "size": "M",
+          "depends_on": [
+            "02-server-page-check/03-assistant-drives-renderer"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "e8aae26e"
+        },
+        {
+          "id": "02-fields-read-not-returned",
+          "size": "M",
+          "depends_on": [
+            "02-server-page-check/03-assistant-drives-renderer"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "e8aae26e"
+        }
+      ]
+    },
+    {
+      "id": "04-assistant-sight",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-picture-in-write-result",
+          "size": "M",
+          "depends_on": [
+            "02-server-page-check/03-assistant-drives-renderer"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "5b5d8adc"
+        },
+        {
+          "id": "02-attached-image-reaches-assistant",
+          "size": "M",
+          "depends_on": [
+            "04-assistant-sight/01-picture-in-write-result"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "74a66e1c"
+        },
+        {
+          "id": "03-fix-only-broken-guidance",
+          "size": "S",
+          "depends_on": [
+            "04-assistant-sight/01-picture-in-write-result",
+            "03-broken-page-detection/01-measured-drawing-problems"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "6aa00287"
+        }
+      ]
+    },
+    {
+      "id": "05-free-pages",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-frame-allows-page-styles",
+          "size": "M",
+          "depends_on": [
+            "02-server-page-check/03-assistant-drives-renderer"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "45ca9e1c"
+        },
+        {
+          "id": "02-read-reference-pages",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "58771546"
+        },
+        {
+          "id": "03-page-guidance",
+          "size": "M",
+          "depends_on": [
+            "05-free-pages/01-frame-allows-page-styles",
+            "05-free-pages/02-read-reference-pages",
+            "04-assistant-sight/03-fix-only-broken-guidance"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "58771546"
+        }
+      ]
+    },
+    {
+      "id": "06-native-playbooks",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-lab-reports-by-status",
+          "size": "L",
+          "depends_on": [
+            "05-free-pages/01-frame-allows-page-styles"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "2acc88c6"
+        },
+        {
+          "id": "02-laboratory-turnaround-time",
+          "size": "L",
+          "depends_on": [
+            "05-free-pages/01-frame-allows-page-styles"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "24597406"
+        },
+        {
+          "id": "03-repeat-testing-during-a-stay",
+          "size": "L",
+          "depends_on": [
+            "05-free-pages/01-frame-allows-page-styles"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "64027c2f"
+        },
+        {
+          "id": "04-send-out-testing",
+          "size": "L",
+          "depends_on": [
+            "05-free-pages/01-frame-allows-page-styles"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "f5d98948"
+        },
+        {
+          "id": "05-specimen-rejection",
+          "size": "L",
+          "depends_on": [
+            "05-free-pages/01-frame-allows-page-styles"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "81b563c2"
+        },
+        {
+          "id": "06-kit-without-charts",
+          "size": "M",
+          "depends_on": [
+            "06-native-playbooks/01-lab-reports-by-status",
+            "06-native-playbooks/02-laboratory-turnaround-time",
+            "06-native-playbooks/03-repeat-testing-during-a-stay",
+            "06-native-playbooks/04-send-out-testing",
+            "06-native-playbooks/05-specimen-rejection",
+            "05-free-pages/03-page-guidance"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "40085d98"
+        }
+      ]
+    },
+    {
+      "id": "07-new-mark",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-block-fingerprints",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "4e3a407c"
+        },
+        {
+          "id": "02-mark-what-differs",
+          "size": "M",
+          "depends_on": [
+            "07-new-mark/01-block-fingerprints"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c46cc614"
+        }
+      ]
+    },
+    {
+      "id": "08-sources-charts",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-sources-own-charts",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "f714aca3"
+        },
+        {
+          "id": "02-remove-recharts-entry",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d2b3855f"
+        }
+      ]
+    },
+    {
+      "id": "09-chart-catalog-removal",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-earlier-pages-show-rows",
+          "size": "M",
+          "depends_on": [
+            "08-sources-charts/01-sources-own-charts"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "cbeee05b"
+        },
+        {
+          "id": "02-service-without-chart-rules",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "6deb16eb"
+        },
+        {
+          "id": "03-delete-chart-library",
+          "size": "M",
+          "depends_on": [
+            "09-chart-catalog-removal/01-earlier-pages-show-rows",
+            "09-chart-catalog-removal/02-service-without-chart-rules",
+            "06-native-playbooks/06-kit-without-charts"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "5f81ca34"
+        }
+      ]
+    }
+  ]
+}

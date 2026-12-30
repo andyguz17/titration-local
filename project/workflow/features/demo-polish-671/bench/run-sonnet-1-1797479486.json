@@ -1,0 +1,253 @@
+[
+ {
+  "flow": "fact",
+  "step": "ask",
+  "sec": 4.5,
+  "page": null,
+  "options": null,
+  "firstText": 4.5,
+  "begin": "2026-12-17T03:49:12.136457+00:00",
+  "end": "2026-12-17T03:49:16.667093+00:00",
+  "right": true,
+  "end_kind": "done",
+  "tools": [
+   "titration_list_views",
+   "hfs_run_sql"
+  ],
+  "fails": [],
+  "answer": "There were **2,734 lab orders** placed in September 2026. This counts only orders that were really placed, so it leaves out draft, revoked and entered-in-error orders. The count comes from the [laboratory orders view](/data/sources).",
+  "turn": "da7a3d1c-97c7-4f12-9d34-aa3cc38d46b6",
+  "previews": 0,
+  "calls": 3,
+  "out": 271,
+  "cw": 30156,
+  "cr": 57665,
+  "fresh": 8,
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "errors": [],
+  "first": 27724
+ },
+ {
+  "flow": "chart",
+  "step": "ask",
+  "sec": 17.0,
+  "page": 15.0,
+  "options": null,
+  "firstText": 17.0,
+  "begin": "2026-12-17T03:49:16.670745+00:00",
+  "end": "2026-12-17T03:49:33.700684+00:00",
+  "right": true,
+  "end_kind": "done",
+  "tools": [
+   "titration_list_views",
+   "hfs_run_sql",
+   "titration_create_page_analysis",
+   "titration_write_calculation",
+   "titration_write_page",
+   "page_check"
+  ],
+  "fails": [],
+  "answer": "I made the bar chart. Routine orders are 6,206 (70%), urgent 1,819 (20%) and stat 862 (10%). The analysis is [Lab orders by priority](/conversations/8f8e80d7-35aa-4985-b215-e1a91116e194?analysis=analysis-eb536fcf1679). It leaves out draft, revoked and entered-in-error orders.",
+  "turn": "830f3d98-0d8e-4bb7-8f37-cee58cfa30a4",
+  "previews": 0,
+  "calls": 5,
+  "out": 1854,
+  "cw": 13657,
+  "cr": 166008,
+  "fresh": 12,
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "errors": [],
+  "first": 27721
+ },
+ {
+  "flow": "open",
+  "step": "ask",
+  "sec": 27.8,
+  "page": 24.4,
+  "options": null,
+  "firstText": 27.8,
+  "begin": "2026-12-17T03:49:33.704511+00:00",
+  "end": "2026-12-17T03:50:01.503511+00:00",
+  "right": true,
+  "end_kind": "done",
+  "tools": [
+   "titration_list_views",
+   "titration_list_views",
+   "titration_get_resource_shape",
+   "search_tools",
+   "titration_create_view",
+   "hfs_run_sql",
+   "titration_create_page_analysis",
+   "titration_write_calculation",
+   "titration_write_page",
+   "page_check"
+  ],
+  "fails": [],
+  "answer": "Immunoglobulin E is the test ordered most for women aged 65 or older, with 79 orders across 70 patients. Wound culture (76) and prostate specific antigen (74) follow. The 25 most-ordered tests are in the analysis [Lab tests most ordered for women aged 65 or older](/conversations/377019ac-fcdd-41e5-8c2a-4aa54b352f83?analysis=analysis-e189ba8bf34d).\n\nProstate specific antigen is an unusual test to see at that rank for women. That may be a data quality issue in the source, which I didn't check. Age is counted as of today.",
+  "turn": "5d565fa3-f3a1-4c98-b1dc-0198aae11c51",
+  "previews": 0,
+  "calls": 10,
+  "out": 2238,
+  "cw": 20540,
+  "cr": 384002,
+  "fresh": 22,
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "errors": [],
+  "first": 27731
+ },
+ {
+  "flow": "playbook",
+  "step": "ask",
+  "sec": 9.1,
+  "page": 5.7,
+  "options": null,
+  "firstText": 9.1,
+  "begin": "2026-12-17T03:50:01.512226+00:00",
+  "end": "2026-12-17T03:50:10.639889+00:00",
+  "right": true,
+  "end_kind": "done",
+  "tools": [
+   "titration_read_playbook",
+   "titration_create_page_analysis",
+   "titration_create_page_analysis",
+   "page_check"
+  ],
+  "fails": [],
+  "answer": "About 2,196 tests were still pending when patients were discharged. That is 31.4% of the 6,998 tests ordered during the stay, across 1,578 stays discharged from 2026-07-01 to 2026-09-30.\n\n- **Stays affected:** 442 stays (28%) ended with at least one test pending.\n- **How the pending tests ended:** 1,868 arrived after discharge, and 328 never got a result. The page can't tell never-collected orders apart from results that fall after the last data the Organization holds.\n- **Typical wait:** about 5.1 days after discharge, 9 in 10 arrived within 9.1 days, and the longest was 10 days.\n- **Ordered late:** 850 of the pending tests (38.7%) were ordered in the last 24 hours of the stay.\n\nThe page counts timing only, not whether any result was missed or acted on. Its cost estimate rests on assumed prices, not on what the Organization spends.\n\nI made this analysis from the Tests Pending at Discharge playbook, titled [Tests pending at discharge: how many tests](/conversations/659478e9-021e-4529-a380-7c9f6990f9c6?analysis=analysis-22793ed38888). A copy with the plain title \"Tests pending at discharge\" already existed, so I gave this one a longer title.",
+  "turn": "4ff25418-90be-4486-abbb-be5d097ad32b",
+  "previews": 0,
+  "calls": 4,
+  "out": 928,
+  "cw": 13049,
+  "cr": 118281,
+  "fresh": 10,
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "errors": [],
+  "first": 27720
+ },
+ {
+  "flow": "playbook",
+  "step": "follow-up",
+  "sec": 4.2,
+  "page": null,
+  "options": null,
+  "firstText": 4.2,
+  "begin": "2026-12-17T03:50:10.640167+00:00",
+  "end": "2026-12-17T03:50:14.862147+00:00",
+  "right": true,
+  "end_kind": "done",
+  "tools": [],
+  "fails": [],
+  "answer": "Wound culture is the test most often still pending at discharge, with 201 pending tests. Of those, 175 arrived after discharge and 26 never got a result. Its average wait was 5.2 days and its longest was 9.9 days.\n\nThe tests are very close together, so wound culture's lead is small:\n- **Immunoglobulin A:** 200 pending, and 176 arrived after discharge. That is one more arrival than wound culture.\n- **Immunoglobulin G:** 195 pending.\n- **Vitamin B12:** 193 pending.\n- **Carcinoembryonic antigen** and **blood culture:** 186 pending each.\n\nProstate specific antigen had the longest average wait, 5.4 days. I wouldn't call any one test the main driver, because the pending tests are spread fairly evenly across many tests. This counts timing only, not whether a test was needed or acted on.\n\nThe page already shows this in its eight-tests picture, so I added nothing to [Tests pending at discharge: how many tests](/conversations/659478e9-021e-4529-a380-7c9f6990f9c6?analysis=analysis-22793ed38888).",
+  "turn": "1132fd48-a8ba-417d-b881-ddee95bd322c",
+  "previews": 0,
+  "calls": 1,
+  "out": 573,
+  "cw": 4428,
+  "cr": 31801,
+  "fresh": 4,
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "errors": [],
+  "first": 36233
+ },
+ {
+  "flow": "options",
+  "step": "first set",
+  "sec": 45.0,
+  "page": null,
+  "options": 45.0,
+  "firstText": 45.0,
+  "begin": "2026-12-17T03:50:14.862264+00:00",
+  "end": "2026-12-17T03:50:59.830872+00:00",
+  "right": null,
+  "end_kind": "paused",
+  "tools": [
+   "titration_get_page_analysis",
+   "titration_get_page_analysis",
+   "offer_options"
+  ],
+  "fails": [],
+  "answer": "Wound culture is the most often pending test, so these four charts look at it from different sides. The page already shows the eight most-pending tests and results by day for the top five tests together, so I left those out. The options are in the analysis and you choose which to add.",
+  "turn": "8dfc43a5-3e7e-4638-a1a6-ffc0cb6c1df5",
+  "previews": 0,
+  "calls": 4,
+  "out": 7395,
+  "cw": 16197,
+  "cr": 164855,
+  "fresh": 10,
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "errors": [],
+  "first": 37273
+ },
+ {
+  "flow": "options",
+  "step": "more",
+  "sec": 18.7,
+  "page": null,
+  "options": 18.7,
+  "firstText": 18.7,
+  "begin": "2026-12-17T03:50:59.831007+00:00",
+  "end": "2026-12-17T03:51:18.546555+00:00",
+  "right": null,
+  "end_kind": "paused",
+  "tools": [
+   "offer_options"
+  ],
+  "fails": [],
+  "answer": "Three new options, in addition to the four already offered: a dot chart of volume against wait, a stacked bar of what happened to each test, and a heat grid of when each test arrives. They use calculations the page already has. The options are in the analysis and you choose which to add.",
+  "turn": null,
+  "previews": 0,
+  "calls": 1,
+  "out": 3160,
+  "cw": 9309,
+  "cr": 52426,
+  "fresh": 2,
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "errors": [],
+  "first": 61737
+ },
+ {
+  "flow": "options",
+  "step": "choose",
+  "sec": 5.6,
+  "page": 3.4,
+  "options": null,
+  "firstText": 5.6,
+  "begin": "2026-12-17T03:51:18.546708+00:00",
+  "end": "2026-12-17T03:51:24.113562+00:00",
+  "right": null,
+  "end_kind": "done",
+  "tools": [
+   "titration_edit_page",
+   "page_check"
+  ],
+  "fails": [],
+  "answer": "I added the heat grid to [Tests pending at discharge: how many tests](/conversations/659478e9-021e-4529-a380-7c9f6990f9c6?analysis=analysis-22793ed38888). It sits right after the picture of the eight most-pending tests. It shows how many results arrive on each day after discharge (days 0 to 9) for wound culture, blood culture, immunoglobulin A, immunoglobulin G and vitamin B12. Darker squares mean more results.\n\nThe two immunoglobulin rows are drawn with the same truncated label, \"Immunoglobulin\", so you can't tell them apart without pointing at a square. I haven't fixed that.",
+  "turn": null,
+  "previews": 0,
+  "calls": 2,
+  "out": 501,
+  "cw": 9567,
+  "cr": 126849,
+  "fresh": 4,
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "errors": [],
+  "first": 65116
+ }
+]

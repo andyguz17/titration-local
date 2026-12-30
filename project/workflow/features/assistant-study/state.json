@@ -1,0 +1,261 @@
+{
+  "feature": "assistant-study",
+  "title": "Study: what the Assistant did, from the week down to a step",
+  "branch": "feat/assistant-study",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/assistant-study",
+  "slot": 3,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/758",
+  "closed": "2026-12-22",
+  "created": "2026-12-21",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-design-and-decisions",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-boards-and-design-brief",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c484a06d0"
+        },
+        {
+          "id": "02-decision-record-and-roadmap",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "fdeaae9e5"
+        }
+      ]
+    },
+    {
+      "id": "02-record",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-record-store",
+          "size": "L",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "1d6d18221"
+        },
+        {
+          "id": "02-model-requests",
+          "size": "L",
+          "depends_on": [
+            "02-record/01-record-store"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "a1cc11d42"
+        },
+        {
+          "id": "03-tool-calls-and-questions",
+          "size": "M",
+          "depends_on": [
+            "02-record/01-record-store"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "2dda59f60"
+        },
+        {
+          "id": "04-retention-and-deleted",
+          "size": "M",
+          "depends_on": [
+            "02-record/01-record-store"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "dd8f3c468"
+        },
+        {
+          "id": "05-settings-in-every-stack",
+          "size": "S",
+          "depends_on": [
+            "02-record/01-record-store"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d9d2d31bf"
+        }
+      ]
+    },
+    {
+      "id": "03-reading-and-export",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-read-period",
+          "size": "M",
+          "depends_on": [
+            "02-record/03-tool-calls-and-questions",
+            "02-record/02-model-requests"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "7f1246da1"
+        },
+        {
+          "id": "02-read-conversation",
+          "size": "M",
+          "depends_on": [
+            "03-reading-and-export/01-read-period"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "35b551f52"
+        },
+        {
+          "id": "03-read-question",
+          "size": "M",
+          "depends_on": [
+            "03-reading-and-export/01-read-period"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "bb1d1f602"
+        },
+        {
+          "id": "04-export",
+          "size": "S",
+          "depends_on": [
+            "03-reading-and-export/03-read-question"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "5782f6c16"
+        }
+      ]
+    },
+    {
+      "id": "04-insights",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-rules",
+          "size": "M",
+          "depends_on": [
+            "03-reading-and-export/03-read-question"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "0626c1030"
+        },
+        {
+          "id": "02-insights-in-reads",
+          "size": "M",
+          "depends_on": [
+            "04-insights/01-rules"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "0626c1030"
+        }
+      ]
+    },
+    {
+      "id": "05-screens",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-charts-in-the-library",
+          "size": "L",
+          "depends_on": [
+            "01-design-and-decisions/01-boards-and-design-brief"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "96a75db9d"
+        },
+        {
+          "id": "02-study-page",
+          "size": "L",
+          "depends_on": [
+            "05-screens/01-charts-in-the-library",
+            "04-insights/02-insights-in-reads"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "3e2100d2f"
+        },
+        {
+          "id": "03-conversation-screen",
+          "size": "M",
+          "depends_on": [
+            "05-screens/02-study-page"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "821df1061"
+        },
+        {
+          "id": "04-question-screen",
+          "size": "M",
+          "depends_on": [
+            "05-screens/03-conversation-screen"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c0faf58e4"
+        }
+      ]
+    },
+    {
+      "id": "06-connector",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-connector-endpoint",
+          "size": "M",
+          "depends_on": [
+            "04-insights/02-insights-in-reads"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "7c43513be"
+        },
+        {
+          "id": "02-connect-an-agent",
+          "size": "S",
+          "depends_on": [
+            "06-connector/01-connector-endpoint",
+            "05-screens/02-study-page"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "849b29ee8"
+        }
+      ]
+    }
+  ]
+}

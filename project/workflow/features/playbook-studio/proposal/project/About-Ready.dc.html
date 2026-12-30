@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>About, ready to publish</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/titration/tokens.css">
+<link rel="stylesheet" href="ds/titration/components/bundle.css">
+<link rel="stylesheet" href="conversation-first.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap');
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:15px}
+a{color:var(--accent-text)}a:hover{color:var(--text)}
+</style>
+</helmet>
+<div class="cv-app" style="min-height:1100px">
+  <nav class="cv-rail" aria-label="Menu">
+    <img class="cv-rail__logo" src="/_blob/a329fba1ba72ff60fe5a24f6fff053cf" alt="Titration">
+    <button class="cv-rail__btn cv-rail__btn--new" aria-label="New conversation" title="New conversation"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
+    <button class="cv-rail__btn" aria-label="Search" title="Search"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg></button>
+    <button class="cv-rail__btn" aria-label="Library" title="Library"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h4v9h-4zM6.5 3.5h3.5v9H6.5zM10.6 4.4l2.9-.8 2 8.3-2.9.8z"/></svg></button>
+    <button class="cv-rail__btn" aria-label="Playbooks" title="Playbooks"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM11.25 9v4.5M9 11.25h4.5"/></svg></button>
+    <button class="cv-rail__btn" aria-label="Tasks" title="Tasks"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h11v11h-11z"/><path d="M5 8.2l2.2 2.2L11 6"/></svg></button>
+    <span class="cv-rail__sp"></span>
+    <button class="cv-rail__btn" aria-label="Expand menu" title="Expand menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v9h-11zM6 3.5v9"/></svg></button>
+  </nav>
+  <div class="cv-split">
+    <div class="topbar topbar--ask cv-top">
+      <h1 class="cv-bar__title">Most Common Pending Tests<span class="cv-studio">Playbook studio</span></h1>
+      <div class="topbar__tools">
+        <a class="cv-bell" href="#" aria-label="2 new for you, opens Tasks" title="2 new for you"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 11V7.5a4 4 0 0 1 8 0V11l1.2 1.5H2.8zM6.7 14h2.6"/></svg><i>2</i></a>
+        <div class="theme-toggle" role="group" aria-label="Theme">
+          <button aria-pressed="true" aria-label="Light theme"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5V3M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg></button>
+          <button aria-pressed="false" aria-label="Dark theme"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 9.5A5 5 0 0 1 6.5 3.5a5 5 0 1 0 6 6z"/></svg></button>
+        </div>
+        <span class="topbar__avatar" role="img" aria-label="Maya Okafor">MO</span>
+      </div>
+    </div>
+    <main class="cv-main">
+      <div class="cv-col cv-thread">
+        <p class="cv-sys"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg> Making a playbook from Most common pending tests, Q3 2026</p>
+        <p class="cv-text">I turned your analysis into a playbook draft. Whoever uses it can choose the <strong>period</strong> and the <strong>hospital</strong>. It needs lab orders, results and the send-out flag, and your data has all three.</p>
+        <div class="cv-said"><p>Let them choose the service too</p></div>
+        <p class="cv-work"><button aria-expanded="false"><img src="/_blob/a329fba1ba72ff60fe5a24f6fff053cf" alt=""> Worked for 8 s <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></button></p>
+        <p class="cv-text">Added. <strong>Service</strong> is now a choice at the top of the page, and every figure follows it.</p>
+        <div class="cv-said" style="margin-top:22px"><p>Write the questions this playbook answers</p></div>
+        <p class="cv-work"><button aria-expanded="false"><img src="/_blob/a329fba1ba72ff60fe5a24f6fff053cf" alt=""> Worked for 5 s <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></button></p>
+        <p class="cv-text">I wrote three questions from what the page shows. They are under About; change or add any.</p>
+      </div>
+      <div class="cv-col cv-dock">
+        <div class="cv-composer cv-composer--small cv-composer--focus">
+          <label class="cv-sr" for="msg">Message to the Assistant</label>
+          <textarea class="cv-composer__input" id="msg" rows="1" placeholder="Say what the playbook should show or let people choose"></textarea>
+          <div class="cv-composer__tools"><button class="cv-tool"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 7.5 8 12a3 3 0 0 1-4.2-4.2l5-5a2 2 0 0 1 2.8 2.8l-5 5a1 1 0 0 1-1.4-1.4L9.5 5"/></svg> Attach</button><span class="cv-composer__data"></span><button class="cv-send" aria-label="Send"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button></div>
+        </div>
+        <p class="cv-fine">You are making a playbook. Nothing is published until you choose Publish.</p>
+      </div>
+    </main>
+    <section class="cv-artf" aria-label="Artifact">
+      <header class="cv-artf__head">
+        <span class="cv-piece__ic cv-kind--t"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM11.25 9v4.5M9 11.25h4.5"/></svg></span>
+        <h2 class="cv-artf__t">Most Common Pending Tests<span>Playbook · draft, not published</span></h2>
+        
+        <div class="tn-segmented" role="group" aria-label="Show as"><button class="tn-segmented__opt" aria-pressed="false">Page</button><button disabled title="Comes with Try it" class="tn-segmented__opt" aria-pressed="false">Try it</button><button class="tn-segmented__opt" aria-pressed="true">About</button><button class="tn-segmented__opt" aria-pressed="false">Source</button></div><button class="cv-pill-btn cv-pill-btn--primary">Publish</button><button class="cv-round" aria-label="Discard this playbook" title="Discard this playbook"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5v-2h3v2M4.5 4.5l.6 9h5.8l.6-9M6.8 7v4M9.2 7v4"/></svg></button><button class="cv-round" aria-label="Close" title="Close"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+      </header>
+      
+      <div class="cv-artf__body cv-page cv-page--form">
+        <div class="cv-field"><p class="cv-field__l">Name</p><div class="cv-field__b"><p class="cv-input">Most Common Pending Tests</p></div></div>
+        <div class="cv-field"><p class="cv-field__l">What it is for</p><div class="cv-field__b"><p class="cv-input cv-input--area">Shows which lab tests are most often still without a result when the patient leaves, and how many of them are sent to outside labs.</p></div></div>
+        <div class="cv-field"><p class="cv-field__l">What is inside<span>The guide is always there. Analyses and reports are optional.</span></p><div class="cv-field__b"><p class="cv-line cv-line--piece"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg> <span><strong>Guide for the Assistant</strong><small>Always · when to use it, definitions, how to read the result</small></span></p><p class="cv-line cv-line--piece"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h11M4.5 11V7.5M8 11V4M11.5 11V8.5"/></svg> <span><strong>Most common pending tests</strong><small>Analysis</small></span></p><p class="cv-line cv-line--piece"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h5.5L12 5v8.5H4z"/><path d="M9 2.5V5.5h3M6 8.5h4M6 11h4"/></svg> <span><strong>Pending tests briefing</strong><small>Report · filled from the analysis</small></span></p></div></div>
+        <div class="cv-field"><p class="cv-field__l">Questions it answers<span>The Assistant uses this playbook when someone asks one of these, in their own words.</span></p><div class="cv-field__b"><p class="cv-line">Which tests are most often still pending at discharge?</p><p class="cv-line">How many pending tests are sent out?</p><p class="cv-line">Which pending tests come from Oncology?</p><button class="cv-ask cv-ask--add"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg> Add a question</button></div></div>
+        <div class="cv-field"><p class="cv-field__l">Choices people get<span>Shown at the top of the page.</span></p><div class="cv-field__b"><p class="cv-line"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v10h-11zM2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg> Period</p><p class="cv-line">Hospital</p><p class="cv-line">Service</p></div></div>
+        <div class="cv-field"><p class="cv-field__l">What it needs from the data<span>Worked out from the page. Anyone installing it sees this list checked against their own data.</span></p><div class="cv-field__b"><div class="cv-req cv-req--ok"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><p><strong>Lab orders and results</strong><span>Northgate Health has it</span></p></div><div class="cv-req cv-req--ok"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><p><strong>The discharge date of each stay</strong><span>Northgate Health has it</span></p></div><div class="cv-req cv-req--ok"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><p><strong>Whether a test is sent out</strong><span>Northgate Health has it</span></p></div></div></div>
+        <div class="cv-field"><p class="cv-field__l">Who can install it<span>A playbook made here is for this Organization.</span></p><div class="cv-field__b"><p class="cv-line">Northgate Health</p></div></div>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

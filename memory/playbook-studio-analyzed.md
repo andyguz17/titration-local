@@ -1,0 +1,20 @@
+---
+name: playbook-studio-analyzed
+description: playbook-studio CLOSED 2026-12-09 — PR #554 merged, slot 6 free, card Done, canvas v66 published and proposal canvas deleted; follow-up issue #555; decisions and run pitfalls
+metadata:
+  type: project
+---
+
+`/analyze playbook-studio` done 2026-12-09 (issue #388, card In progress, take PR #552 open for Andy to merge). Worktree `.claude/worktrees/playbook-studio`, branch `feat/playbook-studio`, slot 6 (web 5774). 5 epics, 16 tickets (4 L). Next: `/execute playbook-studio`.
+
+Andy's decisions (2026-12-09): Publish is always for the Organization, no "Everyone" option on screen, not even disabled ("no hay otras organizaciones"; to revisit with several Organizations, row 295); Helios takes a playbook to Git by Download in Source plus a hand-made PR, "va a cambiar" (row 296); no Publish with open questions; drafts live in their conversation and show as Draft on Playbooks; New playbook opens an empty studio; a piece is removed by asking, and when a report uses it the Assistant explains and asks whether to fix the report; Save as playbook turns the same conversation into the studio; Publish also installs; Discard is by asking plus a bin icon at the top right (he rejected a text button beside Publish, a row in About and a link under the composer). He is often remote: do the file work myself instead of handing him `!` commands.
+
+Owed after epic 01 of /execute: publish the folded boards to "Titration · conversation first" and delete the proposal canvas "Playbooks · proposal 2026-12-09" (https://claude.ai/artifact/AciK22oyNs7FJPYNTwvGsR; sources in the feature folder under `proposal/`), per [[canvas-publish-without-asking]].
+
+**Pitfall:** once the session runs a command inside the new worktree, file-guard scopes writes to it and subagents cannot write `.claude/workflow/features/<slug>/`. **How to apply:** have epic-writing subagents write to the scratchpad and copy the result myself with `cp` from the main checkout (Andy approved that on 2026-12-09), or write the feature folder before creating the worktree. Related: [[web-serves-ui-dist]], [[undrawn-ui-options-in-canvas]].
+
+**Executed 2026-12-09:** PR #554 (head 01eeb9ac) CI green, mergeable, 16/16 validated, manual validation 5/5 epics run by me, slot 6 pristine (volumes kept, hold test playbooks). Next: Andy merges, then publish the boards to the canvas from origin/main, delete the proposal canvas, `/close-issue playbook-studio`. Two fixes came out of the manual run: the studio stays open when the Assistant makes a new piece (e1c01eeb), and publish gates `no_purpose` / `no_questions` with derived copy I chose (pending row 302, Andy may reword). Left for Andy's eyes: `calculation-results` always empty though pages draw numbers; the "New in version N" orb on every block; author slots of a report barely marked; working notes left empty by the Assistant; Remove of a studio-published playbook only uninstalls.
+
+**Run pitfalls:** a fresh slot has no FHIR data, load it BEFORE launching validators (`pnpm --filter @titration/fhir-load load --hie http://localhost:<hie>`); the stack configures one Organization, so cross-Organization steps answer 400 `invalid_organization` and cannot be validated live; view fixtures need a description per column; validators must wait for the Assistant's turn to end before listing a draft's files; the feature folder is edited from the worktree session with python through Bash (Edit is refused).
+
+**CLOSED 2026-12-09 with /close-issue:** PR #554 merged, stack purged, worktree and branch removed (root-owned `apphost/hie/samples/*/processed` again needed the alpine container), slot 6 free, #388 closed, card Done, ROADMAP row Shipped. Canvas "Titration · conversation first" published as v66 (22 changed files, patch) and the proposal canvas deleted in the same run; a docs PR records v66 as published. Follow-up issue #555 (Andy asked for one issue): calculation results empty, "New in version N" on every block, author slots, working notes, Remove of a studio-published playbook.

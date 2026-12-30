@@ -1,0 +1,41 @@
+<!-- @dsCard group="Report" height=470 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Figure</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+</style>
+</head>
+<body>
+<div class="pv-col" style="max-width: 640px">
+  <figure class="tn-figure">
+    <div class="tn-figure__frame">
+      <h3 class="tn-chart__title">Figure 2. Weekly pending rate, Q3 2026</h3>
+      <svg class="tn-chart__svg" style="margin-top: 12px" viewBox="0 0 680 160" role="img" aria-label="Weekly pending rate rising from 17.2% to 19.9%">
+        <line class="tn-chart__grid" x1="44" y1="20" x2="604" y2="20"/><line class="tn-chart__grid" x1="44" y1="70" x2="604" y2="70"/><line class="tn-chart__grid" x1="44" y1="120" x2="604" y2="120"/>
+        <text class="tn-chart__axis" x="36" y="23" text-anchor="end">20%</text><text class="tn-chart__axis" x="36" y="73" text-anchor="end">18%</text><text class="tn-chart__axis" x="36" y="123" text-anchor="end">16%</text>
+        <text class="tn-chart__axis" x="44" y="146" text-anchor="middle">W1</text><text class="tn-chart__axis" x="604" y="146" text-anchor="middle">W13</text>
+        <polyline class="tn-chart__s1" points="44,109 90.7,98 137.3,103.8 184,89.5 230.7,83.8 277.3,86.3 324,75 370.7,81 417.3,100 464,68 510.7,53 557.3,42 604,26"/>
+        <circle class="tn-chart__d1" cx="604" cy="26" r="3"/><text class="tn-chart__axis" x="612" y="29">19.9%</text>
+      </svg>
+    </div>
+    <figcaption class="tn-figure__caption">Bound to run <code>run_01JA7Q…</code> · v1.3.0 · data as of 2026-10-06 04:12</figcaption>
+  </figure>
+  <figure class="tn-figure tn-figure--newer-run">
+    <figcaption class="tn-figure__caption">Newer run available: <code>run_01JB2C…</code> · <a href="#">Update figure</a></figcaption>
+  </figure>
+  <figure class="tn-figure tn-figure--broken">
+    <figcaption class="tn-figure__caption">Source block was deleted. This figure keeps its last values until you rebind it. <a href="#">Rebind</a></figcaption>
+  </figure>
+</div>
+</body>
+</html>

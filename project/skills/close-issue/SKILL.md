@@ -51,8 +51,10 @@ The slot becomes free for the next `/analyze`. The feature folder stays as the r
 Features have a card on the project board "Titration MVP" (`https://github.com/orgs/HeliosSoftware/projects/1`): an issue whose title ends with the slug in backticks, for example "Tasks: The Tasks page (`tasks-page`)". Find it:
 
 ```sh
-gh project item-list 1 --owner HeliosSoftware --limit 200 --format json --jq '.items[] | select(.title | contains("(`<slug>`)")) | [.id, .status, .content.number] | @tsv'
+gh project item-list 1 --owner HeliosSoftware --limit 500 --format json --jq '.items[] | select((.title // "") | contains("(`<slug>`)") or startswith("<slug> ")) | [.id, .status, .content.number] | @tsv'
 ```
+
+Some cards are drafts titled `<slug> · <summary>` with no issue (`content.number` is null): move them to Done with the `item-edit` steps below and skip the issue steps.
 
 - No line: the feature has no card (a fix, a chore, a feature older than the board). Say so in one line and go on; never create a card here.
 - A line `<item-id> <status> <issue>`: the issue is closed and the card goes to Done. One command per call:

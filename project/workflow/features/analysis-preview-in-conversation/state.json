@@ -1,0 +1,186 @@
+{
+  "feature": "analysis-preview-in-conversation",
+  "title": "What a turn changed, a preview in the answer, and Add to analysis",
+  "branch": "feat/analysis-preview-in-conversation",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/analysis-preview-in-conversation",
+  "slot": 9,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/659",
+  "closed": "2026-12-16",
+  "created": "2026-12-16",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-what-you-did-and-what-changed",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-tag-and-list",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "ea78eff9"
+        },
+        {
+          "id": "02-kept-with-the-conversation",
+          "size": "L",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "8afb2bfb"
+        },
+        {
+          "id": "03-analysis-and-report-lines",
+          "size": "M",
+          "depends_on": [
+            "01-what-you-did-and-what-changed/01-tag-and-list",
+            "01-what-you-did-and-what-changed/02-kept-with-the-conversation"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "55f20076"
+        },
+        {
+          "id": "04-playbook-lines",
+          "size": "M",
+          "depends_on": [
+            "01-what-you-did-and-what-changed/01-tag-and-list",
+            "01-what-you-did-and-what-changed/02-kept-with-the-conversation"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "7caf3981"
+        },
+        {
+          "id": "05-buttons-leave-a-tag",
+          "size": "M",
+          "depends_on": [
+            "01-what-you-did-and-what-changed/03-analysis-and-report-lines",
+            "01-what-you-did-and-what-changed/04-playbook-lines"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "5653ab88"
+        }
+      ]
+    },
+    {
+      "id": "02-preview-in-the-answer",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-offer-a-part",
+          "size": "L",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "0f00e6e0"
+        },
+        {
+          "id": "02-the-preview-box",
+          "size": "M",
+          "depends_on": [
+            "02-preview-in-the-answer/01-offer-a-part"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "9523c7b0"
+        },
+        {
+          "id": "03-discard",
+          "size": "S",
+          "depends_on": [
+            "02-preview-in-the-answer/02-the-preview-box"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "06a0643d"
+        }
+      ]
+    },
+    {
+      "id": "03-add-and-take-out",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-add-makes-the-next-version",
+          "size": "L",
+          "depends_on": [
+            "01-what-you-did-and-what-changed/02-kept-with-the-conversation",
+            "02-preview-in-the-answer/01-offer-a-part"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "5e0d0501"
+        },
+        {
+          "id": "02-after-add-in-the-conversation",
+          "size": "M",
+          "depends_on": [
+            "01-what-you-did-and-what-changed/03-analysis-and-report-lines",
+            "02-preview-in-the-answer/03-discard",
+            "03-add-and-take-out/01-add-makes-the-next-version"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "30d2e9c7"
+        },
+        {
+          "id": "03-asked-in-words",
+          "size": "S",
+          "depends_on": [
+            "01-what-you-did-and-what-changed/03-analysis-and-report-lines",
+            "03-add-and-take-out/02-after-add-in-the-conversation"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "ede1577d"
+        },
+        {
+          "id": "04-take-it-out",
+          "size": "M",
+          "depends_on": [
+            "03-add-and-take-out/02-after-add-in-the-conversation",
+            "03-add-and-take-out/03-asked-in-words"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "6225766a"
+        }
+      ]
+    },
+    {
+      "id": "04-motion",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-pull-across",
+          "size": "M",
+          "depends_on": [
+            "03-add-and-take-out/02-after-add-in-the-conversation"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "f5c1bc4a"
+        }
+      ]
+    }
+  ]
+}

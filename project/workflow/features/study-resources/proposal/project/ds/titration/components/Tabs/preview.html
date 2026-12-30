@@ -1,0 +1,30 @@
+<!-- @dsCard group="Inputs" height=124 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tabs</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+</style>
+</head>
+<body>
+<div class="pv-row pv-top" style="gap: 48px">
+  <div><p class="pv-lab">Legacy</p>
+<div class="tabs" role="tablist">
+  <button class="tab tab--on" role="tab" aria-selected="true">Workbook</button>
+  <button class="tab" role="tab">Runs</button>
+  <button class="tab" role="tab">Versions</button>
+  <button class="tab" role="tab">Activity</button>
+</div></div>
+  <div><p class="pv-lab">Replacement: Segmented</p><div class="tn-segmented" role="tablist" aria-label="Analysis views"><button class="tn-segmented__opt" role="tab" aria-selected="true">Editor</button><button class="tn-segmented__opt" role="tab" aria-selected="false">Document</button><button class="tn-segmented__opt" role="tab" aria-selected="false">Runs<span class="tn-segmented__count">7</span></button><button class="tn-segmented__opt" role="tab" aria-selected="false">History<span class="tn-segmented__count">6</span></button></div></div>
+</div>
+</body>
+</html>

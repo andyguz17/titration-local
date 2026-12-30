@@ -1,0 +1,30 @@
+<!-- @dsCard group="Data" height=130 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sparkline</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+</style>
+</head>
+<body>
+<div class="pv-row pv-top" style="gap: 32px">
+  <div style="width: 160px">
+    <p class="pv-lab">Pending rate, 13 weeks</p>
+    <svg class="tn-sparkline" viewBox="0 0 120 28" preserveAspectRatio="none" role="img" aria-label="Weekly pending rate, 17.2% to 19.9%"><polyline class="tn-sparkline__line" points="0,24.5 10,21.5 20,23 30,19.3 40,17.8 50,18.5 60,15.5 70,17 80,22.3 90,14 100,10.3 110,7.3 120,4.3"/></svg>
+  </div>
+  <div style="width: 160px">
+    <p class="pv-lab">With baseline</p>
+    <svg class="tn-sparkline" viewBox="0 0 120 28" preserveAspectRatio="none" role="img" aria-label="Weekly pending rate with baseline"><line class="tn-sparkline__base" x1="0" y1="14" x2="120" y2="14"/><polyline class="tn-sparkline__line" points="0,24.5 10,21.5 20,23 30,19.3 40,17.8 50,18.5 60,15.5 70,17 80,22.3 90,14 100,10.3 110,7.3 120,4.3"/><circle class="tn-sparkline__end" cx="120" cy="4.3" r="2.5"/></svg>
+  </div>
+</div>
+</body>
+</html>

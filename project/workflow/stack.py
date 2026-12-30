@@ -117,7 +117,10 @@ def all_shifts(p, v):
         ],
         "apphost/SnapshotSecrets.cs": [
             (r"Port=5432;", f"Port={p['postgres']};"),
-            (r"localhost:5432/", f"localhost:{p['postgres']}/"),
+            # One helper builds the localhost and the container address since edc387d34: only localhost moves, a container always
+            # reaches PostgreSQL on 5432. The first alternative is the text of the branches older than that commit.
+            (r"@(localhost|\{host\}):5432/", lambda m: f"@localhost:{p['postgres']}/" if m[1] == "localhost"
+                else f'@{{host}}:{{(host == "localhost" ? {p["postgres"]} : 5432)}}/'),
             (r"endpoint\.Port != 5432", f"endpoint.Port != {p['postgres']}"),
         ],
         "apphost/SqlServerHosting.cs": [(r"Port = 1433;", f"Port = {p['sqlserver']};")],

@@ -1,0 +1,135 @@
+{
+  "feature": "saved-analysis-origin-and-name",
+  "title": "A saved analysis says where it started and names itself",
+  "branch": "feat/saved-analysis-origin-and-name",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/saved-analysis-origin-and-name",
+  "slot": 8,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/606",
+  "closed": "2026-12-15",
+  "created": "2026-12-15",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-rename-boards",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-draw-rename-states",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "7e379696"
+        }
+      ]
+    },
+    {
+      "id": "02-origin-in-header",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-saved-subtitle",
+          "size": "M",
+          "depends_on": [
+            "01-rename-boards/01-draw-rename-states"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "95d7c61f"
+        },
+        {
+          "id": "02-stale-briefs",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "83084258"
+        }
+      ]
+    },
+    {
+      "id": "03-self-naming",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-name-an-analysis",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "7ed79dab"
+        },
+        {
+          "id": "02-sibling-names",
+          "size": "M",
+          "depends_on": [
+            "03-self-naming/01-name-an-analysis"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "166808c1"
+        },
+        {
+          "id": "03-assistant-names",
+          "size": "M",
+          "depends_on": [
+            "03-self-naming/02-sibling-names"
+          ],
+          "status": "done",
+          "attempts": 2,
+          "last_failure": null,
+          "commit": "2b67d90e"
+        },
+        {
+          "id": "04-current-name-everywhere",
+          "size": "M",
+          "depends_on": [
+            "03-self-naming/01-name-an-analysis"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "b1f3eb17"
+        }
+      ]
+    },
+    {
+      "id": "04-rename-by-hand",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-editable-title",
+          "size": "S",
+          "depends_on": [
+            "01-rename-boards/01-draw-rename-states"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "353281ac"
+        },
+        {
+          "id": "02-rename-in-header",
+          "size": "M",
+          "depends_on": [
+            "04-rename-by-hand/01-editable-title",
+            "03-self-naming/02-sibling-names"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "8bdcefab"
+        }
+      ]
+    }
+  ]
+}

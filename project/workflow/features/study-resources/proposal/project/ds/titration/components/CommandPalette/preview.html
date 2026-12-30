@@ -1,0 +1,55 @@
+<!-- @dsCard group="Shell" height=784 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CommandPalette</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+</style>
+</head>
+<body>
+<div class="pv-col">
+  <div>
+    <p class="pv-lab">Ask or search</p>
+    <div class="tn-palette" role="dialog" aria-label="Ask or search">
+      <div class="tn-palette__input"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg><label for="pal-q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Ask or search</label><input id="pal-q" type="text" value="pending at discharge q3"><span class="tn-kbd">Esc</span></div>
+      <div role="listbox" aria-label="Results">
+        <p class="tn-palette__group">Commands</p>
+        <button class="tn-palette__row" role="option" aria-selected="true"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z"/></svg><span class="tn-palette__main">Run Tests Pending at Discharge with Q3 parameters</span><span class="tn-palette__meta">Command</span></button>
+        <button class="tn-palette__row" role="option" aria-selected="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span class="tn-palette__main">New analysis from template</span><span class="tn-palette__meta">Command</span></button>
+        <button class="tn-palette__row" role="option" aria-selected="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h8l2 2v8H3z"/><path d="M5.5 3v3h4V3M5.5 13V9.5h5V13"/></svg><span class="tn-palette__main">Save a version of Tests Pending at Discharge</span><span class="tn-palette__meta">Command</span></button>
+        <p class="tn-palette__group">Items</p>
+        <button class="tn-palette__row" role="option" aria-selected="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M7 2.5v4L3.5 12.5a1 1 0 0 0 .9 1.5h7.2a1 1 0 0 0 .9-1.5L9 6.5v-4"/></svg><span class="tn-palette__main">Tests Pending at Discharge</span><span class="tn-palette__meta">Analysis · <span class="tn-lifecycle tn-lifecycle--published">Published</span> v1.3.0</span></button>
+        <button class="tn-palette__row" role="option" aria-selected="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z"/></svg><span class="tn-palette__main">run_01JA7Q…</span><span class="tn-palette__meta">Run · 2026-10-06</span></button>
+        <button class="tn-palette__row" role="option" aria-selected="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h5.5L12 5v8.5H4z"/><path d="M9 2.5V5.5h3M6 8.5h4M6 11h4"/></svg><span class="tn-palette__main">Laboratory Stewardship: Q3 2026 Executive Briefing</span><span class="tn-palette__meta">Report · <span class="tn-lifecycle tn-lifecycle--in-review">In review</span></span></button>
+        <button class="tn-palette__row tn-palette__ask" role="option" aria-selected="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg><span class="tn-palette__main">Ask the assistant: pending at discharge q3</span><span class="tn-kbd">Enter</span></button>
+      </div>
+      <div class="tn-palette__foot"><span><span class="tn-kbd">↑↓</span> navigate</span><span><span class="tn-kbd">Enter</span> open</span><span><span class="tn-kbd">Esc</span> close</span><span>Type / for assistant commands</span></div>
+    </div>
+  </div>
+  <div>
+    <p class="pv-lab">Shortcuts mode</p>
+    <div class="tn-palette" role="dialog" aria-label="Keyboard shortcuts">
+      <div class="tn-palette__input"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="4" width="13" height="8.5" rx="1.5"/><path d="M4 7h1M7 7h1M10 7h1M5 10h6"/></svg><label for="pal-k" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Filter shortcuts</label><input id="pal-k" type="text" value="?"><span class="tn-palette__meta">Keep typing to filter</span><span class="tn-kbd">Esc</span></div>
+      <div>
+        <p class="tn-palette__group">Everywhere</p>
+        <div class="tn-palette__row"><span class="tn-palette__main">Ask or search</span><span class="tn-palette__keys"><span class="tn-kbd">⌘</span><span class="tn-kbd">K</span></span></div>
+        <div class="tn-palette__row"><span class="tn-palette__main">Ask about the selection</span><span class="tn-palette__keys"><span class="tn-kbd">⌘</span><span class="tn-kbd">I</span></span></div>
+        <div class="tn-palette__row"><span class="tn-palette__main">Go to Home</span><span class="tn-palette__keys"><span class="tn-kbd">G</span><span class="tn-kbd">H</span></span></div>
+        <p class="tn-palette__group">In the assistant</p>
+        <div class="tn-palette__row"><span class="tn-palette__main">Commands</span><span class="tn-palette__keys"><span class="tn-kbd">/</span></span></div>
+        <div class="tn-palette__row"><span class="tn-palette__main">Back to the page</span><span class="tn-palette__keys"><span class="tn-kbd">Esc</span></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

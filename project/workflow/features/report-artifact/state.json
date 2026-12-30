@@ -1,0 +1,266 @@
+{
+  "feature": "report-artifact",
+  "title": "A report made from an analysis",
+  "branch": "feat/report-artifact",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/report-artifact",
+  "slot": 8,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/546",
+  "closed": "2026-12-08",
+  "created": "2026-12-07",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-design-to-repo",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-fold-proposal-boards",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "8a2fbb13"
+        }
+      ]
+    },
+    {
+      "id": "02-report-service",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-report-model-and-create",
+          "size": "L",
+          "depends_on": [
+            "01-design-to-repo/01-fold-proposal-boards"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "84113a72"
+        },
+        {
+          "id": "02-write-and-versions",
+          "size": "M",
+          "depends_on": [
+            "02-report-service/01-report-model-and-create"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "d207753e"
+        },
+        {
+          "id": "03-resolve-references",
+          "size": "M",
+          "depends_on": [
+            "02-report-service/01-report-model-and-create"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "bb20c16f"
+        },
+        {
+          "id": "04-save-to-library",
+          "size": "M",
+          "depends_on": [
+            "02-report-service/02-write-and-versions"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "3eb938c3"
+        },
+        {
+          "id": "05-used-in-query",
+          "size": "S",
+          "depends_on": [
+            "02-report-service/01-report-model-and-create"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "46e15081"
+        },
+        {
+          "id": "06-delete-with-conversation",
+          "size": "S",
+          "depends_on": [
+            "02-report-service/01-report-model-and-create"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "11118661"
+        }
+      ]
+    },
+    {
+      "id": "03-assistant-reports",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-report-tools",
+          "size": "M",
+          "depends_on": [
+            "02-report-service/04-save-to-library",
+            "02-report-service/03-resolve-references"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d14f4abb"
+        },
+        {
+          "id": "02-assistant-knowledge",
+          "size": "S",
+          "depends_on": [
+            "03-assistant-reports/01-report-tools"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "a2a3fa8f"
+        }
+      ]
+    },
+    {
+      "id": "04-page-pieces",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-frame-single-piece",
+          "size": "M",
+          "depends_on": [
+            "01-design-to-repo/01-fold-proposal-boards"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "b16116cf"
+        },
+        {
+          "id": "02-paper-number-slot",
+          "size": "M",
+          "depends_on": [
+            "01-design-to-repo/01-fold-proposal-boards"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "6ce8a0e6"
+        },
+        {
+          "id": "03-embedded-figure",
+          "size": "M",
+          "depends_on": [
+            "04-page-pieces/01-frame-single-piece",
+            "04-page-pieces/02-paper-number-slot"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "c368f4bc"
+        }
+      ]
+    },
+    {
+      "id": "05-report-in-conversation",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-row-and-panel",
+          "size": "M",
+          "depends_on": [
+            "03-assistant-reports/01-report-tools",
+            "04-page-pieces/03-embedded-figure"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "1b034d2a"
+        },
+        {
+          "id": "02-version-line",
+          "size": "M",
+          "depends_on": [
+            "05-report-in-conversation/01-row-and-panel"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "5e26545d"
+        },
+        {
+          "id": "03-source-view",
+          "size": "S",
+          "depends_on": [
+            "05-report-in-conversation/01-row-and-panel"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d159c678"
+        },
+        {
+          "id": "04-save-and-status-lines",
+          "size": "S",
+          "depends_on": [
+            "05-report-in-conversation/02-version-line"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "0cb2cfa8"
+        },
+        {
+          "id": "05-working-states",
+          "size": "S",
+          "depends_on": [
+            "05-report-in-conversation/01-row-and-panel"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "1b034d2a"
+        }
+      ]
+    },
+    {
+      "id": "06-library-and-used-in",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-library-report-rows",
+          "size": "M",
+          "depends_on": [
+            "05-report-in-conversation/04-save-and-status-lines"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "ef8f1fd2"
+        },
+        {
+          "id": "02-used-in-control",
+          "size": "M",
+          "depends_on": [
+            "05-report-in-conversation/01-row-and-panel",
+            "02-report-service/05-used-in-query"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "5e68787f"
+        }
+      ]
+    }
+  ]
+}

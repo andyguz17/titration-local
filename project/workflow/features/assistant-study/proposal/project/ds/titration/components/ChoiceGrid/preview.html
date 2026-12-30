@@ -1,0 +1,50 @@
+<!-- @dsCard group="Inputs" height=484 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ChoiceGrid</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+</style>
+</head>
+<body>
+<div class="pv-col" style="gap: 32px">
+  <div><p class="pv-lab">Legacy</p>
+<div class="choice-grid">
+  <label class="choice-card"><span class="choice-card__title"><input type="radio" name="m" checked> Shadow</span><span class="choice-card__hint">Runs on every discharge and records the cards it would show. Nothing reaches the clinician.</span></label>
+  <label class="choice-card"><span class="choice-card__title"><input type="radio" name="m"> Silent log</span><span class="choice-card__hint">Shows nothing, logs what would have fired.</span></label>
+  <label class="choice-card"><span class="choice-card__title"><input type="radio" name="m"> Live</span><span class="choice-card__hint">Cards appear in the clinician workflow. Needs a reviewed evidence pack.</span></label>
+</div></div>
+  <div><p class="pv-lab">Replacement: ListDetail picks (New analysis)</p>
+    <div class="tn-split">
+      <nav class="tn-split__list" aria-label="Where to start">
+        <p class="tn-label">Templates<span class="tn-label__count">1 ready</span></p>
+        <div class="tn-items">
+          <button class="tn-item" aria-current="true"><span class="tn-item__lead"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M7 2.5v4L3.5 12.5a1 1 0 0 0 .9 1.5h7.2a1 1 0 0 0 .9-1.5L9 6.5v-4"/></svg></span><span class="tn-item__title">Tests Pending at Discharge</span><span class="tn-item__meta">Ready · used by 14 organizations</span></button>
+          <button class="tn-item" disabled><span class="tn-item__lead"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M7 2.5v4L3.5 12.5a1 1 0 0 0 .9 1.5h7.2a1 1 0 0 0 .9-1.5L9 6.5v-4"/></svg></span><span class="tn-item__title">Physician Benchmarking</span><span class="tn-item__meta">Later release</span></button>
+        </div>
+        <p class="tn-label" style="margin-top: 24px">Without a template</p>
+        <div class="tn-items">
+          <button class="tn-item"><span class="tn-item__lead"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg></span><span class="tn-item__title">Describe it to the assistant</span><span class="tn-item__meta">It drafts the workbook from your question</span></button>
+          <button class="tn-item"><span class="tn-item__lead"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></span><span class="tn-item__title">Start empty</span><span class="tn-item__meta">Add blocks yourself</span></button>
+        </div>
+      </nav>
+      <div class="tn-detail">
+        <div class="tn-detail__head"><div><h2 class="tn-detail__title">Tests Pending at Discharge</h2></div><div class="tn-detail__actions"><button class="btn btn--primary">Create from template</button></div></div>
+        <p class="tn-detail__lede" style="margin-top: -12px">Template by Titration · v1.3 · used by 14 organizations</p>
+        <p class="tn-label">What it answers</p>
+        <p style="margin: 0; font-size: 13px; line-height: 20px">Which discharges leave the hospital with laboratory tests still pending, how long those results take, and which ones never come back.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

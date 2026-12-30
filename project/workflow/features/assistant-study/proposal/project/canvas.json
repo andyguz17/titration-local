@@ -1,0 +1,64 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-21T12:00:00Z"
+ },
+ "title": "Admin \u00b7 proposal 2026-12-21",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1370,
+   "title": "1 \u00b7 Study: the insights of the week and the Conversations they flag \u2192 open one",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Study-Conversation.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 880,
+   "title": "2 \u00b7 One Conversation: its context and its questions \u2192 open a question",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Study-Question.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "3 \u00b7 One question, step by step \u2192 open a step",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Study-Conversation.dc.html",
+  "Study-Question.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -300,
+   "text": "Study the Assistant: one flow in three screens (press Play on the first and click through)",
+   "kind": "title1",
+   "maxW": 2960
+  }
+ },
+ "designSystems": [
+  {
+   "title": "Titration Design System",
+   "namespace": "titration",
+   "artifact": "https://claude.ai/artifact/19o4VfMviVLUmAhnMyovqj",
+   "version": "1791485698-1fc9",
+   "copiedAt": "2026-12-21T12:00:00Z"
+  }
+ ]
+}

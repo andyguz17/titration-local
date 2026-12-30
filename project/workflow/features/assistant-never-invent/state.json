@@ -1,0 +1,90 @@
+{
+  "feature": "assistant-never-invent",
+  "title": "The Assistant never invents",
+  "branch": "feat/assistant-never-invent",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/assistant-never-invent",
+  "slot": 6,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/630",
+  "closed": "2026-12-16",
+  "created": "2026-12-15",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-where-i-looked",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-places-tool-and-turn",
+          "size": "L",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "231c3f0c"
+        },
+        {
+          "id": "02-places-list-component",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "04048757"
+        },
+        {
+          "id": "03-places-in-the-answer",
+          "size": "M",
+          "depends_on": [
+            "01-where-i-looked/01-places-tool-and-turn",
+            "01-where-i-looked/02-places-list-component"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "eece0f0d"
+        }
+      ]
+    },
+    {
+      "id": "02-one-rule",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-write-the-rule",
+          "size": "M",
+          "depends_on": [
+            "01-where-i-looked/01-places-tool-and-turn"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "b4d4bba2"
+        },
+        {
+          "id": "02-point-the-copies",
+          "size": "M",
+          "depends_on": [
+            "02-one-rule/01-write-the-rule"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "ebeaf8a6"
+        },
+        {
+          "id": "03-structure-checks",
+          "size": "S",
+          "depends_on": [
+            "02-one-rule/02-point-the-copies"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "ba1122f7"
+        }
+      ]
+    }
+  ]
+}

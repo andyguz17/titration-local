@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Study · one view across Conversations</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/titration/tokens.css">
+<link rel="stylesheet" href="ds/titration/components/bundle.css">
+<link rel="stylesheet" href="conversation-first.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap');
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:15px}
+a{color:var(--accent-text)}a:hover{color:var(--text)}
+</style>
+</helmet>
+<div class="cv-app" style="min-height:1180px">
+  <aside class="sidebar sidebar--static cv-side" aria-label="Menu">
+    <a class="brand" href="#"><img class="brand__logo" src="/_blob/40a787114512d738234260d1987d682e" alt=""><span class="brand__text"><span class="brand__name">Titration</span><span class="brand__org">Northgate Health</span></span></a>
+    <button class="cv-new"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg> New conversation <span class="cv-kbd">Ctrl N</span></button>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-item" aria-disabled="true" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><span class="nav-item__label">Search</span></a>
+      <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM11.25 9v4.5M9 11.25h4.5"/></svg><span class="nav-item__label">Playbooks</span></a>
+      <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h6l2.5 2.5v8.5H4zM10 2.5V5h2.5M6 8h4.5M6 10.5h4.5"/></svg><span class="nav-item__label">Reports</span></a>
+      <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h11M4.5 11V7.5M8 11V4M11.5 11V8.5"/></svg><span class="nav-item__label">Analyses</span></a>
+      <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h11v11h-11z"/><path d="M5 8.2l2.2 2.2L11 6"/></svg><span class="nav-item__label">Tasks</span></a>
+      <p class="nav__section cv-navsec">Recent <a href="#">See all</a></p>
+      <a class="cv-recent" href="#">Oncology send-out tests</a>
+      <a class="cv-recent" href="#">Draft of the Q3 executive briefing</a>
+      <a class="cv-recent" href="#">Blood cultures still pending at discharge</a>
+      <a class="cv-recent" href="#">Repeat HbA1c inside 90 days</a>
+      <a class="cv-recent" href="#">Is the Riverside feed complete?</a>
+    </nav>
+    <div class="sidebar__foot">
+      <nav class="nav" aria-label="Setup">
+        <a class="nav-item nav-item--on" aria-current="page" href="Study.dc.html"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h6M6 8h7.5M4 12h5"/></svg><span class="nav-item__label">Study</span></a>
+        <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg><span class="nav-item__label">Data</span></a>
+        <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2"/><path d="M8 2v1.5M8 12.5V14M2 8h1.5M12.5 8H14M3.8 3.8l1 1M11.2 11.2l1 1M12.2 3.8l-1 1M4.8 11.2l-1 1"/></svg><span class="nav-item__label">Admin</span></a>
+      </nav>
+      <hr class="divider cv-collapse__rule">
+      <button class="nav-item cv-collapse" aria-expanded="true" title="Collapse menu · Ctrl B"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v9h-11zM6 3.5v9"/></svg><span class="nav-item__label">Collapse menu</span></button>
+    </div>
+  </aside>
+  <main class="cv-main">
+    <div class="topbar cv-top">
+      <div class="topbar__tools">
+        <a class="cv-bell" href="#" aria-label="2 new for you, opens Tasks" title="2 new for you"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 11V7.5a4 4 0 0 1 8 0V11l1.2 1.5H2.8zM6.7 14h2.6"/></svg><i>2</i></a>
+        <div class="theme-toggle" role="group" aria-label="Theme">
+          <button aria-pressed="true" aria-label="Light theme"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5V3M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg></button>
+          <button aria-pressed="false" aria-label="Dark theme"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 9.5A5 5 0 0 1 6.5 3.5a5 5 0 1 0 6 6z"/></svg></button>
+        </div>
+        <span class="topbar__avatar" role="img" aria-label="Maya Okafor">MO</span>
+      </div>
+    </div>
+    <div class="cv-content tr-page">
+      <p class="tr-crumb"><a href="Study.dc.html">Study</a><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg><b>service_request_flat</b></p>
+      <div class="tr-top" style="margin-bottom:18px"><div><h1 class="page-head__title rp-title"><i class="rs-k kv">View</i><code>service_request_flat</code><em class="rs-o there">Already there</em></h1><p class="page-head__lede">Part of the product · reads ServiceRequest · 14 columns · the last 7 days</p></div></div>
+      <dl class="tr-stats"><div><i class="tl"></i><dd>41</dd><dt>of 96 Conversations used it</dt></div><div><i class="m"></i><dd>212</dd><dt>uses</dt></div><div><i class="f"></i><dd>14</dd><dt>failed</dt></div><div><i class="an"></i><dd>4</dd><dt>calculations read it</dt></div><div><i class="sl"></i><dd>9 min 20 s</dd><dt>of tools</dt></div></dl>
+      <div class="tr-dash">
+        <nav class="tr-rail" aria-label="How it was used">
+          <h2 class="tr-h">How it was used</h2>
+          <div class="rp-how"><span><i class="rs-v used">Used</i>Queried directly</span><b>118</b><u style="width:100%"></u></div><div class="rp-how"><span><i class="rs-v used">Used</i>Used through a calculation</span><b>61</b><u style="width:52%"></u></div><div class="rp-how"><span><i class="rs-v read">Read</i>Its definition was read</span><b>33</b><u style="width:28%"></u></div>
+          <h2 class="tr-h" style="margin-top:30px">Made again<span>views that repeat it</span></h2>
+          <a class="rp-rep" href="#"><i class="rs-k kv">View</i><b>discharge_pending_flat</b><span class="rs-flag"><svg class="icon tr-flag sv-n" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 14V2.5M4 3h8l-2 2.75L12 8.5H4"/></svg>Never used</span><small>made today · same resource, 5 of its 14 columns</small></a><a class="rp-rep" href="#"><i class="rs-k kv">View</i><b>service_orders_active</b><span>used 2 times</span><small>made on 17 Dec · same resource, 9 of its 14 columns</small></a>
+          <small>A view repeats another when it reads the same resource and its columns are among the other's.</small>
+        </nav>
+        <section class="tr-main">
+          <h2 class="tr-h">Its uses, day by day<span>212 this week · in rose, the ones that failed</span></h2>
+          <div class="rp-days"><svg viewBox="0 0 720 220" role="img" aria-label="Uses of the view per day of the week, 212 in all, 14 failed"><line class="gl" x1="26" x2="720" y1="190" y2="190"/><rect class="rp-bar" style="animation-delay:0ms" x="40" y="95.3" width="56" height="86.8" fill="var(--series-2)"/><rect class="rp-bar" style="animation-delay:0ms" x="40" y="182.1" width="56" height="7.9" fill="var(--series-5)"/><text class="v" x="68" y="87.3" text-anchor="middle">24</text><text class="day" x="68" y="210" text-anchor="middle">Mon 14</text><rect class="rp-bar" style="animation-delay:70ms" x="136" y="67.6" width="56" height="114.5" fill="var(--series-2)"/><rect class="rp-bar" style="animation-delay:70ms" x="136" y="182.1" width="56" height="7.9" fill="var(--series-5)"/><text class="v" x="164" y="59.6" text-anchor="middle">31</text><text class="day" x="164" y="210" text-anchor="middle">Tue 15</text><rect class="rp-bar" style="animation-delay:140ms" x="232" y="40.0" width="56" height="138.2" fill="var(--series-2)"/><rect class="rp-bar" style="animation-delay:140ms" x="232" y="178.2" width="56" height="11.8" fill="var(--series-5)"/><text class="v" x="260" y="32.0" text-anchor="middle">38</text><text class="day" x="260" y="210" text-anchor="middle">Wed 16</text><rect class="rp-bar" style="animation-delay:210ms" x="328" y="75.5" width="56" height="110.5" fill="var(--series-2)"/><rect class="rp-bar" style="animation-delay:210ms" x="328" y="186.1" width="56" height="3.9" fill="var(--series-5)"/><text class="v" x="356" y="67.5" text-anchor="middle">29</text><text class="day" x="356" y="210" text-anchor="middle">Thu 17</text><rect class="rp-bar" style="animation-delay:280ms" x="424" y="55.8" width="56" height="122.4" fill="var(--series-2)"/><rect class="rp-bar" style="animation-delay:280ms" x="424" y="178.2" width="56" height="11.8" fill="var(--series-5)"/><text class="v" x="452" y="47.8" text-anchor="middle">34</text><text class="day" x="452" y="210" text-anchor="middle">Fri 18</text><rect class="rp-bar" style="animation-delay:350ms" x="520" y="103.2" width="56" height="82.9" fill="var(--series-2)"/><rect class="rp-bar" style="animation-delay:350ms" x="520" y="186.1" width="56" height="3.9" fill="var(--series-5)"/><text class="v" x="548" y="95.2" text-anchor="middle">22</text><text class="day" x="548" y="210" text-anchor="middle">Sat 19</text><rect class="rp-bar" style="animation-delay:420ms" x="616" y="55.8" width="56" height="126.3" fill="var(--series-2)"/><rect class="rp-bar" style="animation-delay:420ms" x="616" y="182.1" width="56" height="7.9" fill="var(--series-5)"/><text class="v" x="644" y="47.8" text-anchor="middle">34</text><text class="day" x="644" y="210" text-anchor="middle">Sun 20</text></svg></div>
+          <div class="tr-at"><h2 class="tr-h">Where it is referenced<span>what reads it when it runs</span></h2><a class="rp-ref" href="#"><i class="rs-k kq">SQL query</i><b>pending_at_discharge</b><small>playbook Tests pending at discharge</small><span>12 Conversations</span><span>31 runs</span></a><a class="rp-ref" href="#"><i class="rs-k kc">Calculation</i><b>pending_by_ward</b><small>analysis Pending tests by ward, in Library</small><span>4 Conversations</span><span>13 runs</span></a><a class="rp-ref" href="#"><i class="rs-k kc">Calculation</i><b>repeat_inside_90_days</b><small>made by the Assistant on 15 Dec</small><span>2 Conversations</span><span>9 runs</span></a><a class="rp-ref" href="#"><i class="rs-k kc">Calculation</i><b>cancelled_by_unit</b><small>analysis Cancelled orders by unit, in Library</small><span>3 Conversations</span><span>8 runs</span></a></div>
+        </section>
+      </div>
+      <h2 class="tr-h">Conversations that used it<span>41 this week, the most uses first</span></h2>
+      <div class="rp-cvh"><span>Conversation</span><span>What the Assistant did with it there</span><span class="num">Uses</span><span>Failed</span><span class="num">Tool time</span><span></span></div>
+      <a class="rp-cv" href="Study-Conversation-Picked.dc.html"><span><b>Blood cultures still pending at discharge</b><small>Priya Raman · yesterday 16:31</small></span><span>queried 9 times, used through 2 calculations</span><span class="num">11</span><span class="bad">2 failed</span><span class="num">38 s</span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a><a class="rp-cv" href="Study-Conversation-Picked.dc.html"><span><b>Cancelled orders by unit</b><small>Daniel Reyes · yesterday 10:28</small></span><span>queried 6 times, read once</span><span class="num">7</span><span class="bad"></span><span class="num">21 s</span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a><a class="rp-cv" href="Study-Conversation-Picked.dc.html"><span><b>Oncology send-out tests</b><small>Maya Okafor · today 09:05</small></span><span>queried 5 times, read twice</span><span class="num">7</span><span class="bad">1 failed</span><span class="num">17 s</span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a><a class="rp-cv" href="Study-Conversation-Picked.dc.html"><span><b>Tests pending at discharge, Q3 2026</b><small>Maya Okafor · today 10:42</small></span><span>queried 2 times, read once, used through 1 calculation</span><span class="num">4</span><span class="bad">1 failed</span><span class="num">11.3 s</span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a><a class="rp-cv" href="Study-Conversation-Picked.dc.html"><span><b>Pending tests, September only</b><small>Maya Okafor · 18 Dec 15:14</small></span><span>used through 1 calculation, 3 runs</span><span class="num">3</span><span class="bad"></span><span class="num">6.4 s</span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

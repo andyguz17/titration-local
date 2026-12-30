@@ -1,0 +1,32 @@
+[
+ {
+  "flow": "fact",
+  "step": "ask",
+  "sec": 4.4,
+  "page": null,
+  "options": null,
+  "firstText": 4.4,
+  "begin": "2026-12-17T03:28:29.936527+00:00",
+  "end": "2026-12-17T03:28:34.317492+00:00",
+  "right": true,
+  "end_kind": "done",
+  "tools": [
+   "titration_list_views",
+   "hfs_run_sql"
+  ],
+  "fails": [],
+  "answer": "There were **2,734 lab orders in September 2026**. This counts orders actually placed, so drafts, revoked orders and orders entered in error are left out. I counted them by the date the order was placed, in the [laboratory orders view](/data/sources).",
+  "turn": "eff04419-0d3c-4ebb-a3e6-453e92a5295f",
+  "previews": 0,
+  "calls": 3,
+  "out": 367,
+  "cw": 30167,
+  "cr": 57594,
+  "fresh": 8,
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "errors": [],
+  "first": 27643
+ }
+]

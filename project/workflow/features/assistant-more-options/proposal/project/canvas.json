@@ -1,0 +1,45 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-14T23:10:00Z"
+ },
+ "title": "Analysis \u00b7 proposal 2026-12-14 \u00b7 more options",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "M1-Pages-New.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1700,
+   "title": "A \u00b7 One set at a time. After asking for more: the new ones, page 2 of 2. What is chosen is always named above the buttons",
+   "expand": "fill"
+  },
+  "M2-Pages-First.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1700,
+   "title": "A \u00b7 The arrow goes back to the first four: the two ticks are still there and can be changed",
+   "expand": "fill"
+  },
+  "M3-One-List.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 2260,
+   "title": "B \u00b7 Everything in one list: the first four, then the new ones under them. Nothing hidden, more scrolling",
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "M1-Pages-New.dc.html",
+  "M2-Pages-First.dc.html",
+  "M3-One-List.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}

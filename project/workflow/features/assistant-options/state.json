@@ -1,0 +1,139 @@
+{
+  "feature": "assistant-options",
+  "title": "Options to choose from, inside the analysis",
+  "branch": "feat/assistant-options",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/assistant-options",
+  "slot": 6,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/590",
+  "closed": "2026-12-14",
+  "created": "2026-12-14",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-design-fold",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-boards-in-place",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "1de9de7b"
+        },
+        {
+          "id": "02-briefs-and-pending",
+          "size": "S",
+          "depends_on": [
+            "01-design-fold/01-boards-in-place"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "f142783f"
+        }
+      ]
+    },
+    {
+      "id": "02-offer-and-wait",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-offer-options-tool",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "1466b710"
+        },
+        {
+          "id": "02-answer-the-offer",
+          "size": "M",
+          "depends_on": [
+            "02-offer-and-wait/01-offer-options-tool"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "a6cbed20"
+        },
+        {
+          "id": "03-option-check",
+          "size": "M",
+          "depends_on": [
+            "02-offer-and-wait/01-offer-options-tool"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "f24b07c4"
+        }
+      ]
+    },
+    {
+      "id": "03-options-in-the-page",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-ui-option-parts",
+          "size": "M",
+          "depends_on": [
+            "01-design-fold/01-boards-in-place"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "b698c24f"
+        },
+        {
+          "id": "02-frame-draws-options",
+          "size": "L",
+          "depends_on": [
+            "03-options-in-the-page/01-ui-option-parts",
+            "02-offer-and-wait/01-offer-options-tool"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c7cd47f1"
+        },
+        {
+          "id": "03-panel-and-composer",
+          "size": "M",
+          "depends_on": [
+            "03-options-in-the-page/02-frame-draws-options",
+            "02-offer-and-wait/02-answer-the-offer"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "7fb9a39b"
+        }
+      ]
+    },
+    {
+      "id": "04-choose-and-precise",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-assistant-rule",
+          "size": "M",
+          "depends_on": [
+            "02-offer-and-wait/02-answer-the-offer",
+            "03-options-in-the-page/03-panel-and-composer"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "7f28522a"
+        }
+      ]
+    }
+  ]
+}

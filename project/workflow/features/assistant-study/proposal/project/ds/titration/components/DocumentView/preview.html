@@ -1,0 +1,44 @@
+<!-- @dsCard group="Workbook" height=496 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DocumentView</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+  .pv-doc .tn-doc { grid-template-columns: minmax(0, 1fr) 170px; gap: 0 40px; }
+</style>
+</head>
+<body>
+<div class="pv-doc">
+<div class="tn-doc">
+  <article>
+    <p class="tn-doc__by">Tests Pending at Discharge &middot; v1.3.0 &middot; run run_01JA7Q… &middot; data as of 2026-10-06 04:12</p>
+    <section class="tn-doc__sec">
+      <h2 class="tn-doc__title">Why pending tests at discharge matter<a class="tn-doc__edit" href="#" style="opacity: 1">Edit</a></h2>
+      <div class="tn-block"><div class="tn-block__body tn-prose">
+        <p>A test is pending at discharge when it was ordered during the stay and has no final result at the moment the patient leaves. Northgate Health counts each discharge once, however many tests are pending.</p>
+        <p>In Q3 2026, 412 pending tests never resulted within 30 days, which makes follow-up a process question as much as a laboratory one.</p>
+      </div></div>
+    </section>
+    <section class="tn-doc__sec">
+      <h2 class="tn-doc__title">Interpretation and recommended interventions<span class="tn-agent"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg> 1</span><a class="tn-doc__edit" href="#">Edit</a></h2>
+      <div class="tn-block"><div class="tn-block__body tn-prose">
+        <p>The pending rate rose from 17.2% to 19.9% over the quarter. Oncology (24.8%) and Hospital Medicine (21.3%) sit above the organization average of 18.6%.</p>
+        <ul><li>Add a pending-results line to the discharge checklist in Oncology and Hospital Medicine.</li><li>Pilot the discharge hook card in shadow mode for four weeks.</li></ul>
+      </div></div>
+    </section>
+  </article>
+  <nav class="tn-doc__index" aria-label="Blocks"><p class="tn-label">Blocks<span class="tn-label__count">8</span></p><a href="#" aria-current="true">Why it matters</a><a href="#">Pending tests</a><a href="#">Summary measures</a><a href="#">Breakdown</a><a href="#">Hours to result</a><a href="#">Weekly pending rate</a><a href="#">Top 20 tests</a><a href="#">Interpretation</a></nav>
+</div>
+<p class="pv-lab" style="margin-top: 16px">Edit shows when a section is hovered or focused; shown on the first section here.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,147 @@
+{
+  "feature": "assistant-more-options",
+  "title": "More options, asked for in a sentence",
+  "branch": "feat/assistant-more-options",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/assistant-more-options",
+  "slot": 6,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/596",
+  "closed": "2026-12-15",
+  "created": "2026-12-14",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-design-fold",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-boards-more-options",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d0aa2080"
+        }
+      ]
+    },
+    {
+      "id": "02-ask-for-more",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-more-in-the-same-choice",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "839fefa2"
+        },
+        {
+          "id": "02-ui-pages-and-chosen",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "f11311c3"
+        },
+        {
+          "id": "03-frame-and-store",
+          "size": "M",
+          "depends_on": [
+            "02-ask-for-more/01-more-in-the-same-choice",
+            "02-ask-for-more/02-ui-pages-and-chosen"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "169c79fc"
+        },
+        {
+          "id": "04-drawing-and-failure",
+          "size": "S",
+          "depends_on": [
+            "02-ask-for-more/03-frame-and-store"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "b3dcf836"
+        }
+      ]
+    },
+    {
+      "id": "03-new-calculations",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-options-bring-calculations",
+          "size": "L",
+          "depends_on": [
+            "02-ask-for-more/01-more-in-the-same-choice"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "16872da4"
+        },
+        {
+          "id": "02-chosen-calculations-kept",
+          "size": "M",
+          "depends_on": [
+            "03-new-calculations/01-options-bring-calculations"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c113eb1a"
+        }
+      ]
+    },
+    {
+      "id": "04-not-possible-and-no-repeat",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-ui-option-not-possible",
+          "size": "S",
+          "depends_on": [
+            "02-ask-for-more/02-ui-pages-and-chosen"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "8a355d12"
+        },
+        {
+          "id": "02-not-possible-from-the-data",
+          "size": "M",
+          "depends_on": [
+            "03-new-calculations/01-options-bring-calculations",
+            "04-not-possible-and-no-repeat/01-ui-option-not-possible"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "f3b92bf8"
+        },
+        {
+          "id": "03-never-a-repeat",
+          "size": "M",
+          "depends_on": [
+            "02-ask-for-more/01-more-in-the-same-choice"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "3e0a4a2a"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "feature": "ui-standard-buttons",
+  "title": "One button for the whole product",
+  "branch": "feat/ui-standard-buttons",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/ui-standard-buttons",
+  "slot": 9,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/614",
+  "closed": "2026-12-15",
+  "created": "2026-12-15",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-standard-button",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-corner-and-shadow-tokens",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "2666fe36"
+        },
+        {
+          "id": "02-button-sizes",
+          "size": "M",
+          "depends_on": [
+            "01-standard-button/01-corner-and-shadow-tokens"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "bcb3e70a"
+        }
+      ]
+    },
+    {
+      "id": "02-library-controls",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-composer",
+          "size": "S",
+          "depends_on": [
+            "01-standard-button/02-button-sizes"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "931d10553"
+        },
+        {
+          "id": "02-conversation-controls",
+          "size": "M",
+          "depends_on": [
+            "01-standard-button/02-button-sizes"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "17ee14c7a"
+        },
+        {
+          "id": "03-frame-controls",
+          "size": "M",
+          "depends_on": [
+            "01-standard-button/02-button-sizes"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "a2ed826f2"
+        },
+        {
+          "id": "04-artifact-and-report-controls",
+          "size": "M",
+          "depends_on": [
+            "01-standard-button/02-button-sizes"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "e45e13ba1"
+        }
+      ]
+    },
+    {
+      "id": "03-floating-pieces",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-flat-floating-pieces",
+          "size": "M",
+          "depends_on": [
+            "01-standard-button/01-corner-and-shadow-tokens"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d7d2f0f1d"
+        }
+      ]
+    },
+    {
+      "id": "04-pages",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-page-buttons",
+          "size": "S",
+          "depends_on": [
+            "01-standard-button/02-button-sizes"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "e40c78316"
+        }
+      ]
+    },
+    {
+      "id": "05-guard-and-docs",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-stories-and-geometry",
+          "size": "S",
+          "depends_on": [
+            "01-standard-button/02-button-sizes"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "61db2d95b"
+        },
+        {
+          "id": "02-standard-guard-test",
+          "size": "S",
+          "depends_on": [
+            "02-library-controls/04-artifact-and-report-controls",
+            "03-floating-pieces/01-flat-floating-pieces",
+            "04-pages/01-page-buttons"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "13c3be363"
+        },
+        {
+          "id": "03-docs-say-the-standard",
+          "size": "S",
+          "depends_on": [
+            "01-standard-button/02-button-sizes"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "891c56fcd"
+        }
+      ]
+    }
+  ]
+}

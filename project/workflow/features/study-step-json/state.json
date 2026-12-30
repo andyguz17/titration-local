@@ -1,0 +1,40 @@
+{
+  "feature": "study-step-json",
+  "title": "What a step sent and got back reads as formatted code in Study",
+  "branch": "feat/study-step-json",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/study-step-json",
+  "slot": 2,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/785",
+  "closed": "2026-12-22",
+  "created": "2026-12-22",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-step-content-as-code",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-editor-wraps-long-lines",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "38b98c44d"
+        },
+        {
+          "id": "02-step-boxes-in-the-editor",
+          "size": "M",
+          "depends_on": [
+            "01-step-content-as-code/01-editor-wraps-long-lines"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "f289935ed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+<!-- @dsCard group="Shell" height=338 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PageHead</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+</style>
+</head>
+<body>
+<div class="pv-col" style="gap: 28px">
+  <div><p class="pv-lab">Analysis head</p>
+    <div class="page-head page-head--row" style="margin-bottom: 20px">
+      <div>
+        <a class="back-link" href="#" style="margin-bottom: 12px"><svg class="icon icon--flip" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg> Analyses</a>
+        <h1 class="page-head__title">Tests Pending at Discharge</h1>
+        <p class="page-head__lede">Find discharges with tests still pending and see who follows them up.</p>
+      </div>
+      <div class="pv-row"><span class="tn-lifecycle tn-lifecycle--published">Published</span><button class="btn"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg> Ask</button><button class="btn"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h8l2 2v8H3z"/><path d="M5.5 3v3h4V3M5.5 13V9.5h5V13"/></svg> Save version</button><button class="btn">Publish</button><button class="btn btn--primary"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z"/></svg> Run</button></div>
+    </div>
+    <div class="tn-viewbar">
+    <div class="tn-segmented" role="tablist" aria-label="Analysis views"><button class="tn-segmented__opt" role="tab" aria-selected="true">Editor</button><button class="tn-segmented__opt" role="tab" aria-selected="false">Document</button><button class="tn-segmented__opt" role="tab" aria-selected="false">Runs<span class="tn-segmented__count">7</span></button><button class="tn-segmented__opt" role="tab" aria-selected="false">History<span class="tn-segmented__count">6</span></button></div>
+    <div class="tn-params" aria-label="Parameters">
+      <span>Period</span><button class="tn-param">Jul 1 – Sep 30, 2026 <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+      <span>Service line</span><button class="tn-param">All <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+      <span class="tn-sep">·</span><span>Data as of 2026-10-06 04:12</span>
+    </div>
+  </div>
+  </div>
+  <div><p class="pv-lab">Home greeting</p>
+    <div class="page-head page-head--row">
+      <div>
+        <h1 class="page-head__title">Good morning, Maya</h1>
+        <p class="page-head__lede">Monday 6 October 2026 <span class="tn-sep">·</span> Data as of 04:12 today, all four feeds current <span class="tn-sep">·</span> <a href="#">Sources</a></p>
+      </div>
+      <div><button class="btn"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg> Ask</button></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

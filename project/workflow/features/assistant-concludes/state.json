@@ -1,0 +1,12 @@
+{
+  "feature": "assistant-concludes",
+  "title": "Review of PR 586: every answer leads with its conclusion",
+  "branch": "feat/assistant-concludes",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/assistant-concludes",
+  "slot": 2,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/586",
+  "closed": "2026-12-18",
+  "created": "2026-12-15",
+  "paused": null,
+  "epics": []
+}

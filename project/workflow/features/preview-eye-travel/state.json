@@ -1,0 +1,118 @@
+{
+  "feature": "preview-eye-travel",
+  "title": "The eye of a preview travels, and the colours of what is new",
+  "branch": "feat/preview-eye-travel",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/preview-eye-travel",
+  "slot": 1,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/789",
+  "closed": "2026-12-23",
+  "created": "2026-12-22",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-colours-of-what-is-new",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-preview-frame",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "adc9413f7"
+        },
+        {
+          "id": "02-mark-rule",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "855668b72"
+        }
+      ]
+    },
+    {
+      "id": "02-the-movement",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-add-travel",
+          "size": "M",
+          "depends_on": [
+            "01-colours-of-what-is-new/01-preview-frame"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "27539470c"
+        },
+        {
+          "id": "02-eye-travel",
+          "size": "L",
+          "depends_on": [
+            "02-the-movement/01-add-travel"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "4969fe105"
+        },
+        {
+          "id": "03-border-folds",
+          "size": "L",
+          "depends_on": [
+            "01-colours-of-what-is-new/02-mark-rule",
+            "02-the-movement/02-eye-travel"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "0b3c9b0df"
+        }
+      ]
+    },
+    {
+      "id": "03-adding-the-chosen",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-sign-of-work",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "afc286704"
+        },
+        {
+          "id": "02-page-goes-to-them",
+          "size": "M",
+          "depends_on": [
+            "03-adding-the-chosen/01-sign-of-work"
+          ],
+          "status": "done",
+          "attempts": 2,
+          "last_failure": null,
+          "commit": "4e4678ba3"
+        },
+        {
+          "id": "03-options-travel",
+          "size": "L",
+          "depends_on": [
+            "02-the-movement/03-border-folds",
+            "03-adding-the-chosen/02-page-goes-to-them"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "01af4e102"
+        }
+      ]
+    }
+  ]
+}

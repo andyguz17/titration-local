@@ -1,0 +1,60 @@
+<!-- @dsCard group="Workbook" height=981 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Block</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+</style>
+</head>
+<body>
+<div class="pv-col" style="max-width: 760px; gap: 32px">
+  <div><p class="pv-lab">Python block, three outputs</p>
+  <article class="tn-block">
+    <p class="tn-block__lead">Oncology and Hospital Medicine sit above the organization average of 18.6%.</p>
+    <div class="tn-block__outputs"><div class="tn-segmented" role="group" aria-label="Outputs"><button class="tn-segmented__opt" aria-pressed="true">By service line</button><button class="tn-segmented__opt" aria-pressed="false">By provider</button><button class="tn-segmented__opt" aria-pressed="false">By patient type</button></div></div>
+    <div class="tn-block__output">
+      <div class="table-wrap"><table class="data-table tn-block__table">
+        <thead><tr><th>Service line</th><th class="n">Discharges</th><th class="n">Pending rate</th><th></th><th class="n">Organization</th><th class="n">Difference</th></tr></thead>
+        <tbody>
+        <tr><td>Hospital Medicine</td><td class="n">3,310</td><td class="n">21.3%</td><td><span class="tn-bar"><i style="width: 71%"></i></span></td><td class="n">18.6%</td><td class="n tn-worse">+2.7 pts</td></tr>
+        <tr><td>Oncology</td><td class="n">1,150</td><td class="n">24.8%</td><td><span class="tn-bar"><i style="width: 83%"></i></span></td><td class="n">18.6%</td><td class="n tn-worse">+6.2 pts</td></tr>
+        <tr><td>Surgery</td><td class="n">2,470</td><td class="n">14.1%</td><td><span class="tn-bar"><i style="width: 47%"></i></span></td><td class="n">18.6%</td><td class="n tn-better">−4.5 pts</td></tr>
+        <tr><td>Cardiology</td><td class="n">1,580</td><td class="n">17.9%</td><td><span class="tn-bar"><i style="width: 60%"></i></span></td><td class="n">18.6%</td><td class="n tn-better">−0.7 pts</td></tr>
+        <tr><td>Emergency</td><td class="n">1,290</td><td class="n">9.2%</td><td><span class="tn-bar"><i style="width: 31%"></i></span></td><td class="n">18.6%</td><td class="n tn-better">−9.4 pts</td></tr>
+        </tbody>
+      </table></div>
+      <div class="tn-source"><span>Output <code>by_service_line</code></span><span>Run <code>run_01JA7Q…</code> &middot; v1.3.0 &middot; data as of 2026-10-06 04:12</span></div>
+    </div>
+  </article></div>
+  <div><p class="pv-lab">Commentary</p>
+  <article class="tn-block"><div class="tn-block__body tn-prose">
+    <p>The pending rate rose from 17.2% to 19.9% over the quarter, with a dip in week 9 (holiday week). Oncology (24.8%) and Hospital Medicine (21.3%) sit above the organization average of 18.6%.</p>
+    <ul><li>Add a pending-results line to the discharge checklist in Oncology and Hospital Medicine.</li><li>Pilot the discharge hook card in shadow mode for four weeks.</li></ul>
+  </div></article></div>
+  <div><p class="pv-lab">Stale: edited, not run yet</p>
+  <article class="tn-block">
+    <p class="tn-stale-line"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 14 13H2z"/><path d="M8 6.5v3M8 11.2v.3"/></svg> The chart below is from the last run. Run block to see your change.</p>
+    <div class="tn-block__output tn-dim" style="margin-top: 12px">
+    <svg class="tn-chart__svg" style="margin-top: 0" viewBox="0 0 640 120" role="img" aria-label="Weekly pending rate rising from 17.2% to 19.9%">
+      <line class="tn-chart__grid" x1="44" y1="20" x2="620" y2="20"/><line class="tn-chart__grid" x1="44" y1="60" x2="620" y2="60"/><line class="tn-chart__grid" x1="44" y1="100" x2="620" y2="100"/>
+      <text class="tn-chart__axis" x="36" y="23" text-anchor="end">20%</text><text class="tn-chart__axis" x="36" y="63" text-anchor="end">18%</text><text class="tn-chart__axis" x="36" y="103" text-anchor="end">16%</text>
+      <polyline class="tn-chart__s1" points="44,89 92,80 140,84 188,73 236,68 284,70 332,60 380,65 428,79 476,56 524,44 572,34 620,24"/>
+    </svg>
+    <div class="tn-source"><span>Output <code>trend</code></span><span>Run <code>run_01JA7Q…</code> &middot; v1.3.0 &middot; data as of 2026-10-06 04:12</span></div>
+    </div>
+  </article></div>
+  <div><p class="pv-lab">Error</p>
+  <article class="tn-block"><p class="tn-block__error">This block could not run: column collected_ts is missing in the Riverside feed.</p>
+    <div class="pv-row"><button class="btn">Fix with the assistant</button><button class="btn">Show details</button></div></article></div>
+</div>
+</body>
+</html>

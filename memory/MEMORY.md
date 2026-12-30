@@ -1,96 +1,108 @@
 - [User working style](user-working-style.md) — Spanish chat, English deliverables, Claude as head with mechanical subagents
 - [Titration design phase](titration-design-phase.md) — earlier design decisions (2026-10-19), superseded in part by product-flip-chat-first
 - [Titration product principles](titration-product-principles.md) — simple and staged, agent native not bolted-on chatbot, capabilities = tool list
-- [Gradual walkthrough](gradual-walkthrough.md) — deliver design one block at a time with a plain-language per-screen walkthrough; pause for refinement
-- [UX rules](ux-rules.md) — no modals/cards, list-and-detail, never "chat"/"mapping"/import/sync, square segmented tabs, one thing per place, same page in every state, every left list has a search; full list in the file
-- [Handoff chain](handoff-chain.md) — one module per session; decisions in the brief's Decision log and 05-pending; HANDOFF files and docs/process retired 2026-10-19, my state stays in memory
-- [Canvas proposal quality](canvas-proposal-quality.md) — runpy copies globals: grep the generated artboard for the new CSS before publishing; status lines must not read as answers; notes outside the artboard
+- [Gradual walkthrough](gradual-walkthrough.md) — deliver design one block at a time with a plain-language per-screen walkthrough
+- [UX rules](ux-rules.md) — no modals/cards, list-and-detail, never "chat"/"mapping"/import/sync
+- [Handoff chain](handoff-chain.md) — one module per session; decisions in the brief's Decision log and 05-pending
+- [Canvas proposal quality](canvas-proposal-quality.md) — runpy copies globals: grep the generated artboard for the new CSS before publishing
 - [Publish to canvas](publish-to-canvas.md) — revise mockups straight in the canvas artifact; no Playwright or local screenshots
 - [Prototype feasibility](prototype-feasibility.md) — mocked demo in apps/mvp (last code commit 2a59bf9), twelve real-life cases
-- [Repo scaffolding](repo-scaffolding.md) — pnpm + Turborepo, Node 26, AGENTS.md canonical, Aspire apphost; no root files, no -v2 copies, no screenshots; file-guard hook blocks .git deletes
-- [Repo non-opinionated](repo-non-opinionated.md) — repo holds facts and rules only; personal workflows, memory, session notes stay local and git-ignored; skills are team procedures
-- [Local delivery workflow](local-delivery-workflow.md) — analyze/execute/manual-validation/council under .claude/; worktree per feature; history and pitfalls in the file; CI is the gate
-- [Commits git user only](commits-git-user-only.md) — no Co-Authored-By/Claude-Session trailers, no "Generated with Claude Code" footer or session link anywhere; GitHub shows only andyguz17; never commit to main, always branch + PR
-- [Feature extraction](feature-extraction.md) — docs/modules/<module>/<feature>/brief.md, feature = complete testable unit (3-5 per module, merge when in doubt), /extract-features before /analyze; committer marks `built (#PR)`; per-module history in the file
-- [Manual validation split](manual-validation-split.md) — I run the whole manual validation myself (backend, gh, docker, simple UI looks); ask Andy only on a real blocker (2026-10-29); never ask to stop OviGen
-- [OviGen ports off limits](ovigen-ports-off-limits.md) — Titration on default ports (5174/3000); if OviGen reappears never touch it, fall back to 5184/3010 uncommitted
-- [Undrawn UI options in canvas](undrawn-ui-options-in-canvas.md) — briefing options for UI no artboard draws go to a temporary Claude Design canvas, not text (2026-10-21)
-- [Execute parallel tracks](execute-parallel-tracks.md) — /execute may parallelize disjoint tickets on the same branch; snapshot backend + own ports for web validators
-- [Validation file pitfalls](validation-file-pitfalls.md) — no watch mode, one browser_evaluate per timed step, no padded prompts, local-zone times, check ports, inherit the API key, steps must not run ahead of the ticket (2026-10-21)
-- [Manual validation condensed](manual-validation-condensed.md) — one short 3-4 line check per epic max; never long step scripts; run everything deterministic myself first
-- [HFS repo](hfs-repo.md) — Rust FHIR server with SQL-on-FHIR $sql-run; web → titration → HFS, never the web to HFS; details in the file
-- [Assistant direction](assistant-direction.md) — 2026-10-24/25 decisions: one plan one confirm, files as storage, client tools, MCP over OpenAPI, Plans rules; full list in the file
-- [Execute: implement then validate](execute-implement-then-validate.md) — all implementers straight through with a commit each; validators at the end: offline ones in parallel, stack ones one at a time grouped by configuration; stale validation files are fixed, not failures (2026-10-25, confirmed 2026-10-27)
-- [Worktree assistant key](worktree-assistant-key.md) — worktree apphost has no Anthropic key (uncommitted in main apphost.cs); start the stack with --Parameters:anthropic-api-key read from that file, never printed; ask before stopping a main-checkout stack (2026-10-27)
-- [Artboard copy is guidance](artboard-copy-is-guidance.md) — mockup texts are not stone; never ship stale copy, pick the honest existing wording and raise a pending row (2026-10-26)
-- [Mockup is a guide, use logic](mockup-is-guide-use-logic.md) — undrawn existing functionality stays (flows not closed yet); state it as a given with a pending row, ask only what logic cannot settle (2026-11-23)
-- [Assistant opt-in flag](assistant-optin-flag.md) — full stack is `aspire start -- --Assistant:Enabled=true`; when Andy asks what happens or which flags, explain only, change nothing (2026-10-27)
-- [CI cleanup pending](ci-cleanup-pending.md) — DONE 2026-10-29 (PR #64); superseded by ci-minutes
-- [Tests deterministic, Linux target](tests-deterministic-platform.md) — no wall-clock bounds, red gets fixed, Windows is only the dev box, platform tests skip with a reason (issue #65); destructive git is for Andy to run with `!`
-- [Plan before acting](plan-before-acting.md) — present the plan and wait for approval before executing anything, destructive steps marked (2026-10-30)
-- [release-data-seed executed](release-data-seed-executed.md) — v0.1.4 released 2026-10-31; HFS needs HFS_BULK_SUBMIT_OUTPUT_DIR
-- [No release until pipelines verified](no-release-until-pipelines-verified.md) — never push a v* tag before every tag-only release job is proven green; v0.1.3 failed on the runtimes env (2026-10-30)
-- [HFS Postgres runner FHIRPath](hfs-postgres-runner-fhirpath.md) — HFS 0.2.5 on Postgres 500s on iif(<extension>.valueBoolean, …) and extension(); Aspire uses SQLite so local dev hides it; probe views via $sql-run on the Compose stack before a release (2026-10-31)
-- [Plan feedback proposal](plan-feedback-proposal.md) — merged (PR #96, #103), validated 2026-11-04; leftovers in the file
+- [Repo scaffolding](repo-scaffolding.md) — pnpm + Turborepo, Node 26, AGENTS.md canonical, Aspire apphost; no root files
+- [Repo non-opinionated](repo-non-opinionated.md) — repo holds facts and rules only; personal workflows, memory
+- [Local delivery workflow](local-delivery-workflow.md) — analyze/execute/manual-validation/council under .claude/; worktree per feature
+- [Commits git user only](commits-git-user-only.md) — no trailers, generated footer or session link anywhere; only andyguz17
+- [Feature extraction](feature-extraction.md) — feature = complete testable unit (3-5 per module, merge when in doubt)
+- [Manual validation split](manual-validation-split.md) — I run all of /manual-validation myself with Playwright, UI included, despite the skill text; Andy only on a real blocker
+- [OviGen ports off limits](ovigen-ports-off-limits.md) — Titration on default ports (5174/3000); if OviGen reappears never touch it
+- [Undrawn UI options in canvas](undrawn-ui-options-in-canvas.md) — options for undrawn UI go to a temporary design canvas
+- [Execute parallel tracks](execute-parallel-tracks.md) — /execute may parallelize disjoint tickets on the same branch
+- [Validation file pitfalls](validation-file-pitfalls.md) — no watch mode, no padded prompts, local-zone times, check ports
+- [Manual validation condensed](manual-validation-condensed.md) — one short 3-4 line check per epic max; never long step scripts
+- [HFS repo](hfs-repo.md) — Rust FHIR server with SQL-on-FHIR $sql-run; web → titration → HFS
+- [Assistant direction](assistant-direction.md) — 2026-10-24/25 decisions: one plan one confirm, files as storage, client tools
+- [Execute: implement then validate](execute-implement-then-validate.md) — implementers straight through with a commit each; validators at the end
+- [Worktree assistant key](worktree-assistant-key.md) — worktree apphost has no Anthropic key
+- [Artboard copy is guidance](artboard-copy-is-guidance.md) — mockup texts are not stone; never ship stale copy
+- [Mockup is a guide, use logic](mockup-is-guide-use-logic.md) — undrawn existing functionality stays; ask only what logic cannot settle
+- [Assistant opt-in flag](assistant-optin-flag.md) — full stack is `aspire start -- --Assistant:Enabled=true`
+- [Tests deterministic, Linux target](tests-deterministic-platform.md) — no wall-clock bounds, red gets fixed, platform tests skip with a reason
+- [Plan before acting](plan-before-acting.md) — present the plan and wait for approval before executing anything
+- [No release until pipelines verified](no-release-until-pipelines-verified.md) — never push a v* tag before every tag-only release job is proven green
+- [HFS Postgres runner FHIRPath](hfs-postgres-runner-fhirpath.md) — HFS 0.2.5 on Postgres 500s on some FHIRPath; local SQLite hides it
 - [CI minutes](ci-minutes.md) — 2026-11-03 quota crisis and owner decisions; PR #94; details in the file
-- [Aspire blocked on Windows](aspire-windows-blocked.md) — aspire run never comes up on Windows (Linux-only steps); offline validations only there; pitfalls in the file
-- [assistant-reliability executed](assistant-reliability-executed.md) — PR #93 MERGED 2026-11-04; issues #97, #98 opened; fixes and pitfalls in the file
-- [Aspire stack Linux only](aspire-stack-linux-only.md) — since 0c00053 (2026-10-28) the stack cannot start on Windows (fcntl, python3 alias); run stack validations from WSL
-- [WSL toolchain](wsl-toolchain.md) — python3 = uv CPython 3.14, dotnet/aspire in ~/.dotnet, source .claude/toolchain/env.sh before pnpm or aspire run; Playwright MCP needs a session started with Node 26
-- [Worktree session env prefix](worktree-session-env-prefix.md) — inside EnterWorktree sessions `source`, `$VAR` and compound git commands are refused; validation files carry a literal env prefix and the stack starts through start_stack.py in the feature folder (2026-11-04)
-- [Parallel stacks on temp ports](parallel-stacks-temp-ports.md) — never block on another session's stack: shift every fixed port +10 and use an own postgres volume, uncommitted; stop with aspire stop --apphost (recipe, 2026-11-04)
-- [Playwright driver script](playwright-driver-script.md) — when the Playwright MCP is down, drive the web with a JSON-steps Playwright script from packages/ui; waits and selectors that work (2026-11-04)
+- [Aspire blocked on Windows](aspire-windows-blocked.md) — aspire run never comes up on Windows (Linux-only steps)
+- [Aspire stack Linux only](aspire-stack-linux-only.md) — since 0c00053 (2026-10-28) the stack cannot start on Windows (fcntl, python3 alias)
+- [WSL toolchain](wsl-toolchain.md) — python3 = uv CPython 3.14, dotnet/aspire in ~/.dotnet
+- [Worktree session env prefix](worktree-session-env-prefix.md) — in EnterWorktree sessions `source`, `$VAR` and compound git are refused
+- [Parallel stacks on temp ports](parallel-stacks-temp-ports.md) — never block on another session's stack: shift ports +10, own postgres volume
+- [Playwright driver script](playwright-driver-script.md) — when the Playwright MCP is down
 - [WSL stack clean reset](wsl-stack-clean-reset.md) — 2026-11-04 full docker reset; aspire stop does not stop the python-runtime compose project; file-guard blocks deletes outside the repo
-- [v0.1.7 deployed](release-v017-deployed.md) — 2026-11-05: PR #108 made python-runtime optional; details in the file
-- [No magic-number caps](no-magic-number-caps.md) — Andy rejects visible caps like "first 500 rows"; virtualize first, paginate second, track the leftover in an issue (2026-11-05)
-- [Orphan server cleanup](orphan-server-cleanup.md) — orphan = Relay-parented dotnet or unlabeled test container; keep live aspire/dcp trees, python-runtime and Playwright MCPs with a live claude parent; message peers first (2026-11-06)
-- [Reversible git: just do it](reversible-git-just-do-it.md) — save a patch, then revert/merge/resolve/push myself; ask only for unrecoverable actions (2026-11-06)
-- [PR merge is Andy's](pr-merge-is-andys.md) — file-guard blocks gh pr merge; get it green and ask him (2026-11-06)
-- [v0.1.8 deployed](release-v018-deployed.md) — 2026-11-06, after PR #140 fixed four CI flakes
-- [Product roadmap](product-roadmap.md) — ROADMAP.md rewritten 2026-11-23 (PR #392): 20 MVP features, take = issue assignee + one-row PR; board holds features only; roadmap + board move when a feature starts (AGENTS rule 21)
-- [Workflow slots and cleanup](workflow-slots-and-cleanup.md) — slot per feature (ports base+slot*100, own volumes), stack.py up/down is the only way to run a stack, sessions end with down, /close-issue after merge
-- [health-version-and-fixes closed](health-version-and-fixes-analyzed.md) — CLOSED 2026-11-10 (PR #157); pitfalls kept
-- [assistant-context-and-tools closed](assistant-context-and-tools-analyzed.md) — CLOSED 2026-11-09: PR #158 merged; fresh-slot fixes and close-issue pitfalls in the file
-- [web-responsiveness validated](web-responsiveness-analyzed.md) — 2026-11-10: PR #155 ready, manual 3/3 pass; next merge then /close-issue; pitfalls in the file
-- [analysis-chart-kinds closed](analysis-chart-kinds-analyzed.md) — CLOSED 2026-11-11: PR #178 merged, ECharts behind an adapter + 15-kind catalog; decisions and pitfalls in the file
-- [analysis-delete closed](analysis-delete-analyzed.md) — CLOSED 2026-11-10: PR #171 merged; Andy's deletion rules and pitfalls in the file
+- [No magic-number caps](no-magic-number-caps.md) — Andy rejects visible caps like "first 500 rows"; virtualize first, paginate second
+- [Orphan server cleanup](orphan-server-cleanup.md) — how to tell an orphan from a live tree; message peers first
+- [Reversible git: just do it](reversible-git-just-do-it.md) — save a patch, then revert/merge/resolve/push myself
+- [PR merge is Andy's](pr-merge-is-andys.md) — file-guard blocks gh pr merge; get it green and ask him
+- [Product roadmap](product-roadmap.md) — take = board card only; roadmap moves once in the feature PR (AGENTS rule 21)
+- [Workflow slots and cleanup](workflow-slots-and-cleanup.md) — slot per feature; stack.py up/down is the only way to run a stack
 - [No legacy data](no-legacy-data-wiped-on-deploy.md) — everything stored is wiped on deploy (2026-11-10): no migrations or backfills for old saved content, fix the seeds instead
-- [code-editor-assist closed](code-editor-assist-analyzed.md) — CLOSED 2026-11-11: PR #188 merged, slot 4 free; ADR 0031; leftovers and decisions in the file
-- [Web serves ui dist](web-serves-ui-dist.md) — web imports @helios/ui from packages/ui/dist and stack.py up does not rebuild it: build ui before a browser validation; feature folder not writable from a worktree session (2026-11-10)
-- [Board vs app review rule](board-vs-app-review-rule.md) — aesthetic/copy differences: canvas wins, list as fix without asking; only logic differences go to Andy, as board/app pairs in a canvas (2026-11-10)
-- [v0.1.10 deployed](release-v019-deploy-blocked.md) — 2026-11-10; before a release that adds an external image check package visibility and `up --wait` that service
+- [Web serves ui dist](web-serves-ui-dist.md) — stack.py up does not rebuild packages/ui/dist: build ui before a browser validation
+- [Board vs app review rule](board-vs-app-review-rule.md) — aesthetic/copy differences: canvas wins, list as fix without asking
 - [No local gate: push and watch CI](gate-red-environment-push-and-watch-ci.md) — /execute never runs the local pre-push gate: validated → push, PR, monitor CI
-- [Feature never forces a release](feature-never-forces-release.md) — a feature ends at its PR; never ask about or plan a release inside /analyze (2026-11-11)
-- [hfs-upgrade-and-view-failures closed](hfs-upgrade-and-view-failures-analyzed.md) — CLOSED 2026-11-12: PR #205 merged; leftovers and run pitfalls in the file
-- [No Titration seed data](no-titration-seed-data.md) — features never seed analyses, runs or reports; only the HFS deploy load is seeded; empty state when nothing exists, validations create data through the product (2026-11-11)
-- [report-workbook closed](report-workbook-analyzed.md) — CLOSED 2026-11-12: PR #199 merged, slot 4 free; leftovers and two-phase /execute pitfalls in the file
-- [Briefing questions concrete](briefing-questions-concrete.md) — open each briefing question with a product example of what he sees, mechanism only as an option's cost (2026-11-12)
-- [Assistant judgement, not scripted](assistant-judgement-not-scripted.md) — never ask or fix how the Assistant behaves per scenario; decide tools, data and context only (2026-11-12)
-- [home-assistant-actions analyzed](home-assistant-actions-analyzed.md) — 2026-11-12: slot 4, 3 epics / 9 tickets; next /execute
-- [Generic views, no analysis bias](generic-views-no-analysis-bias.md) — seeded views are one per FHIR resource type, neutral, unfiltered; nothing in the deploy or product shaped for TPAD; specific views come from Explore later (2026-11-12)
-- [tasks-page: old closed, new analyzed](tasks-page-analyzed.md) — old design CLOSED (PR #204); slug reused 2026-11-23 for the conversation-first rebuild: slot 2, 4 epics / 9 tickets, next /execute tasks-page
-- [report-assistant analyzed](report-assistant-analyzed.md) — 2026-11-12: slot 1, 4 epics 10 tickets, issues #209 #210; next /execute report-assistant
-- [HFS view reads planning](hfs-view-reads-planning.md) — 2026-11-26: Steve's hfs#2958 (native $sql-run, PostgreSQL dialect on Compose), council verdict, Andy's reframing: only the Assistant's exploration must be fast; nothing built
-- [hfs-native-sql-run merged](hfs-native-sql-run-analyzed.md) — 2026-12-01: PR #498 merged (HFS 0.2.11, one dialect), #491 closed; #460 open (20M owed); next the pin bump when hfs#3272 ships; run pitfalls in the file
-- [HFS Postgres statement timeout](hfs-pg-statement-timeout.md) — fourth 30 s limit HFS_PG_STATEMENT_TIMEOUT_MS (500, SQLSTATE 57014); TPAD v5 timings on dev-worker3; validating on a second machine without the feature folder (2026-11-13)
-- [v0.1.11 and v0.1.12 deployed](release-v0111-deployed.md) — 2026-11-13 (PR #242, #246); open follow-ups in the file
-- [Product flip: chat first](product-flip-chat-first.md) — conversation-first design closed 2026-11-20; PRD + 7 module briefs merged (#336), 20 features extracted (#337-#343), pending rows 205-237; next /analyze shell-frame; analysis-artifact and playbook-install-and-use need a council first
+- [Feature never forces a release](feature-never-forces-release.md) — a feature ends at its PR; never ask about or plan a release inside /analyze
+- [No Titration seed data](no-titration-seed-data.md) — never seed analyses, runs or reports, only the HFS deploy load
+- [Briefing questions concrete](briefing-questions-concrete.md) — /analyze opens with a for-dummies explanation
+- [Assistant judgement, not scripted](assistant-judgement-not-scripted.md) — never ask or fix how the Assistant behaves per scenario; decide tools
+- [Generic views, no analysis bias](generic-views-no-analysis-bias.md) — seeded views are one per FHIR resource type, neutral, unfiltered
+- [HFS view reads planning](hfs-view-reads-planning.md) — 2026-11-26: only the Assistant's exploration must be fast
+- [HFS Postgres statement timeout](hfs-pg-statement-timeout.md) — fourth 30 s limit HFS_PG_STATEMENT_TIMEOUT_MS (500, SQLSTATE 57014); TPAD v5 timings
+- [Product flip: chat first](product-flip-chat-first.md) — conversation-first design closed 2026-11-20; PRD + 7 module briefs merged (#336)
 - [Git identity on dev-worker3](git-identity-dev-worker3.md) — no git user configured there; commit with -c user.name/user.email
-- [Paint disabled until live](paint-disabled-until-live.md) — a drawn control without its functionality is shown disabled, never wired to a stand-in; the feature that makes it real enables it (2026-11-20)
-- [shell-frame executed](shell-frame-analyzed.md) — 2026-11-22: PR #369 open, 9/9 validated; next /manual-validation shell-frame; canvas republish still owed
-- [No overflow menu for few actions](no-overflow-menu-for-few-actions.md) — no three-dots menu for two actions: rename inline by double click, delete via selection; clean selection bar and padded checkbox (2026-11-23)
-- [Analyze from an old worktree session](analyze-from-old-worktree-session.md) — ExitWorktree keep, then create the new worktree from main, without asking (2026-11-23)
-- [conversation-page closed](conversation-page-analyzed.md) — CLOSED 2026-11-23: PR #403 merged, slot 3 free, card Done; its owed canvas publish went out with v47 on 2026-11-23; decisions and pitfalls in the file
-- [Feature board](feature-board.md) — GitHub Projects "Titration MVP" (projects/1): one issue card per feature, slug in the title; /close-issue closes the issue and moves the card to Done (2026-11-23)
-- [Rule missed: fix the workflow](rule-missed-fix-the-workflow.md) — a rule not applied (ROADMAP on ship, 2026-11-23) means find the hole and enforce it in the local workflow (agents/skills), not only a corrective PR; no new CI checks for docs rules
-- [Execute: merge main before validating](execute-merge-main-before-validating.md) — fetch/merge origin/main when phase A ends, purge volumes after migration renames, validator script pitfalls (2026-11-23)
-- [Canvas motion proposals](canvas-motion-proposals.md) — motion in a design canvas is CSS-only with a drawn pointer on a loop; JS animation does not show; reload after each publish (2026-11-23)
-- [Plans reserved like plan mode](plans-reserved-like-plan-mode.md) — no Plan/Approve by default; work flows, the Assistant asks when in doubt, Plan only for large multi-part requests (2026-11-23)
-- [conversation-documents closed](conversation-documents-analyzed.md) — CLOSED 2026-11-24: PR #417 merged, slot 2 free, card Done; issues #411 #412 open; decisions and pitfalls in the file
-- [v0.2.0 deployed](release-v020-deployed.md) — 2026-11-24; deploy needs secret TITRATION_HIE_SECRET_KEY; a Release has ten assets, RELEASING.md says twelve
-- [analysis-artifact closed](analysis-artifact-analyzed.md) — CLOSED 2026-11-24: PR #419 merged; issue #421 open; ADR 0035; pitfalls in the file
-- [views-made-by-the-assistant closed](views-made-by-the-assistant-analyzed.md) — CLOSED 2026-11-25: PR #437 merged, no card, no ROADMAP row by Andy's choice; issue #438 open; ADR 0037
-- [loads-through-hie closed](loads-through-hie-analyzed.md) — CLOSED 2026-11-26: PR #440 merged, slot 2 free, no card; every load through HIE, no views loaded anywhere; timings and worktree-remove pitfall in the file
-- [hfs-upgrade closed](hfs-upgrade-analyzed.md) — CLOSED 2026-11-26: PR #453 merged (HFS 0.2.10), slot 3 free, no card; Compose validation and close-issue pitfalls in the file; #450 follows
-- [playbook-install-and-use closed](playbook-install-and-use-analyzed.md) — CLOSED 2026-11-27: PR #466 merged, slot 3 free, card Done; native playbooks in the repo by PR, none shipped, DataRequirement, strict install gate; leftovers in the file
-- [sql-run timeout root cause](sql-run-timeout-root-cause.md) — 2026-11-30 repro TPAD v7 + HFS 0.2.11: nested-loop plan from misestimates over JSON view CTEs (>600 s vs 9 s vs 1.5 s on column tables); repro stack recipe
+- [Paint disabled until live](paint-disabled-until-live.md) — a drawn control without its functionality is shown disabled
+- [No overflow menu for few actions](no-overflow-menu-for-few-actions.md) — no three-dots menu for two actions: rename by double click, delete via selection
+- [Analyze from an old worktree session](analyze-from-old-worktree-session.md) — ExitWorktree keep, then create the new worktree from main, without asking
+- [Feature board](feature-board.md) — GitHub Projects "Titration MVP" (projects/1): one issue card per feature
+- [Rule missed: fix the workflow](rule-missed-fix-the-workflow.md) — find the hole and enforce it in the local workflow, not only a corrective PR
+- [Execute: merge main before validating](execute-merge-main-before-validating.md) — fetch/merge origin/main when phase A ends, purge volumes after migration renames
+- [Canvas motion proposals](canvas-motion-proposals.md) — motion in a design canvas is CSS-only with a drawn pointer on a loop
+- [Plans reserved like plan mode](plans-reserved-like-plan-mode.md) — no Plan/Approve by default; work flows, the Assistant asks when in doubt
+- [sql-run timeout root cause](sql-run-timeout-root-cause.md) — TPAD v7 + HFS 0.2.11: nested-loop plan from misestimates over JSON view CTEs
+- [Loading states need motion](loading-states-need-motion.md) — must animate in a way that reads as work, not the Start orb as is
+- [Canvas publish without asking](canvas-publish-without-asking.md) — publish new boards and delete temporary proposal canvases as part of the work
+- [Probe the Assistant key before live validators](probe-assistant-key-before-live-validators.md) — /health says configured even when the key is rejected; do one real turn first
+- Releases (history and pitfalls in each file): [release-data-seed](release-data-seed-executed.md) · [v0.1.7](release-v017-deployed.md) · [v0.1.8](release-v018-deployed.md) · [v0.1.10](release-v019-deploy-blocked.md) · [v0.1.11 and v0.1.12](release-v0111-deployed.md) · [v0.2.0](release-v020-deployed.md) · [v0.2.4](release-v024-deployed.md) · [v0.2.5](release-v025-deployed.md) · [v0.2.6](release-v026-deployed.md) · [v0.2.8](release-v028-deployed.md) · [v0.2.9](release-v029-deployed.md) · [v0.2.10](release-v0210-deployed.md)
+- Feature files, open or closed (status, decisions and pitfalls in each): [Plan feedback](plan-feedback-proposal.md) · [assistant-reliability](assistant-reliability-executed.md) · [web-responsiveness](web-responsiveness-analyzed.md) · [home-assistant-actions](home-assistant-actions-analyzed.md) · [analysis-new-mark](analysis-new-mark-analyzed.md) · [saved-analysis-origin-and-name](saved-analysis-origin-and-name-analyzed.md) · [ui-standard-buttons](ui-standard-buttons-analyzed.md) · [report-studio-page](report-studio-page-analyzed.md) · [report-assistant](report-assistant-analyzed.md) · [hfs-native-sql-run](hfs-native-sql-run-analyzed.md) · [shell-frame](shell-frame-analyzed.md) · [library-page](library-page-analyzed.md) · [report-from-one-analysis](report-from-one-analysis-review.md) · [playbook-studio-tabs](playbook-studio-tabs-analyzed.md) · [library-analyses-by-playbook](library-analyses-by-playbook-analyzed.md) · [playbook-edit-installed](playbook-edit-installed-analyzed.md) · [analysis-preview-in-conversation](analysis-preview-in-conversation-analyzed.md) · [CI cleanup pending](ci-cleanup-pending.md) · [health-version-and-fixes](health-version-and-fixes-analyzed.md) · [assistant-context-and-tools](assistant-context-and-tools-analyzed.md) · [analysis-chart-kinds](analysis-chart-kinds-analyzed.md) · [analysis-delete](analysis-delete-analyzed.md) · [code-editor-assist](code-editor-assist-analyzed.md) · [hfs-upgrade-and-view-failures](hfs-upgrade-and-view-failures-analyzed.md) · [report-workbook](report-workbook-analyzed.md) · [tasks-page: old closed, new analyzed](tasks-page-analyzed.md) · [conversation-page](conversation-page-analyzed.md) · [conversation-documents](conversation-documents-analyzed.md) · [analysis-artifact](analysis-artifact-analyzed.md) · [views-made-by-the-assistant](views-made-by-the-assistant-analyzed.md) · [loads-through-hie](loads-through-hie-analyzed.md) · [hfs-upgrade](hfs-upgrade-analyzed.md) · [playbook-install-and-use](playbook-install-and-use-analyzed.md) · [analysis-page-craft](analysis-page-craft-analyzed.md) · [report-artifact](report-artifact-analyzed.md) · [playbook-studio](playbook-studio-analyzed.md) · [playbook-versions-and-fixes](playbook-versions-and-fixes-analyzed.md) · [assistant-options](assistant-options-analyzed.md) · [assistant-more-options](assistant-more-options-analyzed.md) · [assistant-options-non-chart](assistant-options-non-chart-analyzed.md) · [library-split-and-assistant-focus](library-split-and-assistant-focus-analyzed.md) · [assistant-options-carousel](assistant-options-carousel-analyzed.md) · [study-resources](study-resources-analyzed.md) · [preview-eye-travel closed](preview-eye-travel-closed.md)
+- [Canvas publish is ours](canvas-publish-is-ours.md) — never ask a PR author to publish boards; owed publications go to issue #612
+- [No mocks, no magic strings](no-mocks-no-magic-strings.md) — no mocked data, examples or magic strings in product code; reuse what exists
+- [No generated footer on GitHub posts](no-generated-footer-on-github-posts.md) — never "Generated by Claude" on comments or reviews; if the session forces it
+- [Data healthy before validators](data-healthy-before-validators.md) — after stack.py up load the sample through HIE myself and check HFS has patients
+- [Review: first pass thorough, then validate](review-first-pass-thorough-then-validate.md) — later /review-pr passes check the fixes and new code only; not hyper-strict
+- [No bridges for other features](no-bridges-for-other-features.md) — what an unbuilt feature owns is never built as a temporary stand-in; not shown
+- [Assistant: no negative history](assistant-no-negative-history.md) — never tell the Assistant what it cannot do or what used to exist
+- [Less verbose](less-verbose.md) — shorter messages in general: the fact and the question, nothing restated
+- [Report starts complete](report-starts-complete.md) — issue #612 / PR #613: every part in from the start, chosen in the studio
+- [Analysis content is the Assistant's](analysis-content-is-the-assistants.md) — never style, force or test the look inside an analysis
+- [Show marked screenshots](show-marked-screenshots.md) — he has no canvas access: board and app side by side in one image
+- [No tests of looks](no-tests-of-looks.md) — never test colours, borders, shadows or CSS classes; ask for their removal in reviews
+- [First person on GitHub](first-person-on-github.md) — never "the product owner" about Andy in reviews, comments or issues
+- [Review: check boards before asking](review-check-boards-before-asking.md) — measure the app against every board first; ask only what no board
+- [No loader timers](no-loader-timers.md) — never a delay or threshold to avoid a loader flash; milliseconds of loader are fine
+- [Assistant: transparent sources](assistant-transparent-sources.md) — it may always name the true playbook, calculation, table or column
+- [PR needs a hand test](pr-needs-hand-test.md) — never merged without it; the review asks the author to test or update the description (2026-12-16)
+- [Failures always told](failures-always-told.md) — an action that fails always notifies, and opening the item says why
+- [Follow working assistants](follow-working-assistants.md) — open conversation behaviour follows ChatGPT, Claude and open assistants
+- [Review: the author fixes](review-author-fixes.md) — in /review-pr "arregla" means ask the author in a comment
+- [Demo polish: issue 671](demo-polish-issue-671.md) — PR #674 draft, 2026-12-17: validated and measured
+- [Example data coherent](example-data-coherent.md) — preview examples are invented but figures must agree; every playbook has a Preview
+- [Review: settle by logic](review-settle-by-logic.md) — /review-pr brings Andy only what is hard to decide without him
+- [Main checkout live stack](main-checkout-live-stack.md) — never fast-forward main while his stack (5174) runs from it
+- [assistant-question-box closed](assistant-question-box-analyzed.md) — PR #715 merged and closed 2026-12-18; canvas v92 publish still owed
+- [Export matches the screen](export-matches-screen.md) — a PDF carries exactly the results on screen, earlier versions included, even with newer data
+- [Proposals: new design, charts first](proposals-new-design-charts-first.md) — never draw on earlier-design boards or inside Admin; study screens open on charts with drill-down
+- [Study (issue 753, PR 758)](assistant-study-analyzed.md) — record of Assistant turns, insights by urgency, three screens, MCP; analyzed 2026-12-21, one feature one PR, next /execute assistant-study
+- [Overlapping merged PR: planned feature wins](overlapping-merged-pr-planned-feature-wins.md) — compare quality first; the planned feature stays the base, port real improvements
+- [Failed release reuses its number](failed-release-reuse-version.md) — undeployed tag: delete and re-tag on main, no rerun, no bump
+- [External agents connector](external-agents-connector.md) — one isolated MCP door that teaches; built and merged (#786, 2026-12-23), off until turned on; Claude Desktop test owed
+- [Studies: external sources only](studies-external-sources-only.md) — never cite HeliosSoftware repos or docs as evidence in a state-of-the-art study; only as current state
+- [Mockup charts at product scale](mockup-charts-at-product-scale.md) — page charts at the page scale, never the box drawing blown up; adds follow the preview pull motion
+- [Study screens read as a story](study-screens-read-as-a-story.md) — traces as plain-word rows in order, "made here" vs "already there" groups; no marks with a legend
+- [Analysis/playbook model brainstorm](analysis-playbook-model-brainstorm.md) — 2026-12-28: one noun (analysis), playbook = set; proposal canvas drawn, direction not chosen
+- [Proposals reuse existing details](proposals-reuse-existing-details.md) — New tag, buttons, radii, links and pointer drawn exactly as the design has them; only the idea is new

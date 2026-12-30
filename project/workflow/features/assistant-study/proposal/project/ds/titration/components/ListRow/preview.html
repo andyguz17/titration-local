@@ -1,0 +1,38 @@
+<!-- @dsCard group="Layout" height=530 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ListRow</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+</style>
+</head>
+<body>
+<div class="pv-col" style="max-width: 640px">
+  <div><p class="pv-lab">Plain row</p>
+    <div class="tn-row"><p class="tn-row__title">Physician Benchmarking</p><span class="tn-lifecycle tn-lifecycle--draft">Draft</span><p class="tn-row__meta">Daniel Reyes · yesterday</p></div>
+  </div>
+  <div><p class="pv-lab">Icon row</p>
+    <div class="tn-row tn-row--icon"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z"/></svg><p class="tn-row__title">run_01JA7Q…</p><span class="tn-row__when tn-row__when--mono">2026-10-06</span><p class="tn-row__meta">Tests Pending at Discharge v1.3.0 · schedule, Monday 06:00</p></div>
+  </div>
+  <div><p class="pv-lab">Link row, search result</p>
+    <a class="tn-row tn-row--icon tn-row--link" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h5.5L12 5v8.5H4z"/><path d="M9 2.5V5.5h3M6 8.5h4M6 11h4"/></svg><span class="tn-row__title">Laboratory Stewardship: Q3 2026 Executive Briefing</span><span class="tn-row__when"><span class="tn-lifecycle tn-lifecycle--in-review">In review</span></span><span class="tn-row__meta">v1.1.0 · approver Dr. A. Fletcher · cites Tests Pending at Discharge v1.3.0</span></a>
+  </div>
+  <div><p class="pv-lab">Link row, chat list</p>
+    <a class="tn-row tn-row--link" href="#"><span class="tn-row__title">September rise</span><span class="tn-row__when"><span class="tn-row__open">open</span> · 09:42</span><span class="tn-row__meta">Weekly pending rate · 2 messages · 1 change proposed</span></a>
+    <a class="tn-row tn-row--link" href="#"><span class="tn-row__title">Draft the summary section</span><span class="tn-row__when">3 d</span><span class="tn-row__meta">Q3 2026 Executive Briefing · opens the report</span></a>
+  </div>
+  <div><p class="pv-lab">Changed by the assistant</p>
+    <div class="tn-row"><p class="tn-row__title">Q3 2026 Executive Briefing</p><span class="tn-lifecycle tn-lifecycle--in-review">In review</span><p class="tn-row__meta"><span class="tn-agent"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg> 2 changes proposed by the assistant</span></p></div>
+  </div>
+</div>
+</body>
+</html>

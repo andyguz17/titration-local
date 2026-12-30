@@ -1,0 +1,141 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-07T22:45:00Z"
+ },
+ "title": "Report · proposal 2026-12-07",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "attachments": {},
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1240,
+   "title": "A · Its own list beside the versions, closed",
+   "expand": "fill"
+  },
+  "Used-A-Open.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1240,
+   "title": "A · The list open: each report is a link, with the version it uses",
+   "expand": "fill"
+  },
+  "Report.dc.html": {
+   "x": 0,
+   "y": 1740,
+   "w": 1440,
+   "h": 1260,
+   "title": "R1 · The report as drafted: its version on the line under the header, every number a link, sources at the end",
+   "expand": "fill"
+  },
+  "Report-Making.dc.html": {
+   "x": 1520,
+   "y": 1740,
+   "w": 1440,
+   "h": 1000,
+   "title": "The report while it is being drafted",
+   "expand": "fill"
+  },
+  "Report-Updating.dc.html": {
+   "x": 3040,
+   "y": 1740,
+   "w": 1440,
+   "h": 1260,
+   "title": "A change asked for: the conversation says what is being done, the page stays",
+   "expand": "fill"
+  },
+  "Report-Version-Menu.dc.html": {
+   "x": 4560,
+   "y": 1740,
+   "w": 1440,
+   "h": 1260,
+   "title": "Saved and changed: the change is version 1.1.0 by itself; the list of versions open",
+   "expand": "fill"
+  },
+  "Report-Version-Earlier.dc.html": {
+   "x": 0,
+   "y": 3120,
+   "w": 1440,
+   "h": 1260,
+   "title": "An earlier version open, with the way back",
+   "expand": "fill"
+  },
+  "Report-Save-Failed.dc.html": {
+   "x": 1520,
+   "y": 3120,
+   "w": 1440,
+   "h": 1260,
+   "title": "Saving to the Library did not work",
+   "expand": "fill"
+  },
+  "Report-Source.dc.html": {
+   "x": 3040,
+   "y": 3120,
+   "w": 1440,
+   "h": 1000,
+   "title": "Source: the text of the report with its references in view, read only",
+   "expand": "fill"
+  },
+  "Report-Source-Deleted.dc.html": {
+   "x": 4560,
+   "y": 3120,
+   "w": 1440,
+   "h": 1260,
+   "title": "The analysis was deleted: the report says so in place and shows no number",
+   "expand": "fill"
+  },
+  "Library-Report.dc.html": {
+   "x": 0,
+   "y": 4500,
+   "w": 1440,
+   "h": 900,
+   "title": "Library: a report is a row, the Reports filter works",
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Used-A-Open.dc.html",
+  "Report.dc.html",
+  "Report-Making.dc.html",
+  "Report-Updating.dc.html",
+  "Report-Version-Menu.dc.html",
+  "Report-Version-Earlier.dc.html",
+  "Report-Save-Failed.dc.html",
+  "Report-Source.dc.html",
+  "Report-Source-Deleted.dc.html",
+  "Library-Report.dc.html"
+ ],
+ "notes": {
+  "q1": {
+   "x": 0,
+   "y": -300,
+   "text": "Used in · the analysis lists the reports that use it, beside its version",
+   "kind": "title1",
+   "maxW": 2960
+  },
+  "q2": {
+   "x": 0,
+   "y": 1440,
+   "text": "The report · what changes against R1 and what was not drawn",
+   "kind": "title1",
+   "maxW": 6000
+  }
+ },
+ "designSystems": [
+  {
+   "artifact": "https://claude.ai/artifact/19o4VfMviVLUmAhnMyovqj",
+   "copiedAt": "2026-12-07T22:45:00Z",
+   "namespace": "titration",
+   "title": "Titration Design System",
+   "version": "1791485698-1fc9"
+  }
+ ]
+}

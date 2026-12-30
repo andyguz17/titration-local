@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C · text has no bar</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/titration/tokens.css">
+<link rel="stylesheet" href="ds/titration/components/bundle.css">
+<link rel="stylesheet" href="conversation-first.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap');
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:15px}
+a{color:var(--accent-text)}a:hover{color:var(--text)}
+
+.pp-cur{position:absolute;right:120px;top:22px;width:20px;height:20px;fill:var(--text-strong);stroke:var(--cv-sheet);stroke-width:1;z-index:5}
+.px-typed .px-blk__tools{right:-1px;top:-44px}
+.px-typed.is-on{cursor:text}
+.pp-wrap{padding:56px 48px 40px;background:var(--bg-content)}
+.pp-wrap .cv-doc{margin:0 auto}
+.px-blk.pp-text{margin-top:46px}
+.px-blk__tools.pp-nolabel{padding-left:2px}
+</style>
+</helmet>
+<div class="pp-wrap"><article class="cv-doc px-doc1">
+          <h3 class="cv-doc__title">Tests pending at discharge, Q3 2026</h3><p class="cv-doc__by">Prepared by Maya Okafor · Northgate Health · Jul 1 to Sep 30, 2026</p><div class="px-typed"><span class="px-typed__by">Typed by you</span><p>The committee asked in September why Oncology discharges so often with results outstanding. This report gives the numbers for the quarter and what we propose.</p></div><p>In Q3, <a class="cv-val" href="#">18.6%</a> of discharges left with at least one test still pending. The share rose through the quarter, from <a class="cv-val" href="#">17.2%</a> to <a class="cv-val" href="#">19.9%</a>. Oncology is the highest service, at <a class="cv-val" href="#">24.8%</a>.</p><figure class="cv-fig">
+          <figcaption class="cv-fig__label">Tests most often pending at discharge</figcaption>
+          <table class="cv-table">
+            <thead><tr><th>Test</th><th class="n">Pending</th></tr></thead>
+            <tbody>
+              <tr><td>Blood culture</td><td class="n">612</td></tr>
+              <tr><td>Vitamin D 25-OH<span class="tag tag--muted">Send-out</span></td><td class="n">388</td></tr>
+              <tr><td>HbA1c</td><td class="n">301</td></tr>
+            </tbody>
+          </table>
+        </figure><h4>For decision</h4><p>We propose that Oncology reviews pending blood cultures before discharge, starting in January, and that the lab reports this share monthly.</p><div class="cv-doc__srcs"><p>Source</p><p>Every number, chart and table comes from the analysis <a href="#">Pending tests · trend and services</a>, version 6 · data as of 2026-12-11 04:12</p></div>
+        </article></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":900,"height":780}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

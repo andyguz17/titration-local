@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Source with Download</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/titration/tokens.css">
+<link rel="stylesheet" href="ds/titration/components/bundle.css">
+<link rel="stylesheet" href="conversation-first.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap');
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:15px}
+a{color:var(--accent-text)}a:hover{color:var(--text)}
+</style>
+</helmet>
+<div class="cv-app" style="min-height:1000px">
+  <nav class="cv-rail" aria-label="Menu">
+    <img class="cv-rail__logo" src="/_blob/a329fba1ba72ff60fe5a24f6fff053cf" alt="Titration">
+    <button class="cv-rail__btn cv-rail__btn--new" aria-label="New conversation" title="New conversation"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
+    <button class="cv-rail__btn" aria-label="Search" title="Search"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg></button>
+    <button class="cv-rail__btn" aria-label="Library" title="Library"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h4v9h-4zM6.5 3.5h3.5v9H6.5zM10.6 4.4l2.9-.8 2 8.3-2.9.8z"/></svg></button>
+    <button class="cv-rail__btn" aria-label="Playbooks" title="Playbooks"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM11.25 9v4.5M9 11.25h4.5"/></svg></button>
+    <button class="cv-rail__btn" aria-label="Tasks" title="Tasks"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h11v11h-11z"/><path d="M5 8.2l2.2 2.2L11 6"/></svg></button>
+    <span class="cv-rail__sp"></span>
+    <button class="cv-rail__btn" aria-label="Expand menu" title="Expand menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v9h-11zM6 3.5v9"/></svg></button>
+  </nav>
+  <div class="cv-split">
+    <div class="topbar topbar--ask cv-top">
+      <h1 class="cv-bar__title">Most Common Pending Tests<span class="cv-studio">Playbook studio</span></h1>
+      <div class="topbar__tools">
+        <a class="cv-bell" href="#" aria-label="2 new for you, opens Tasks" title="2 new for you"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 11V7.5a4 4 0 0 1 8 0V11l1.2 1.5H2.8zM6.7 14h2.6"/></svg><i>2</i></a>
+        <div class="theme-toggle" role="group" aria-label="Theme">
+          <button aria-pressed="true" aria-label="Light theme"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5V3M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg></button>
+          <button aria-pressed="false" aria-label="Dark theme"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 9.5A5 5 0 0 1 6.5 3.5a5 5 0 1 0 6 6z"/></svg></button>
+        </div>
+        <span class="topbar__avatar" role="img" aria-label="Maya Okafor">MO</span>
+      </div>
+    </div>
+    <main class="cv-main">
+      <div class="cv-col cv-thread">
+        <div class="cv-said"><p>Where do you keep how the page works? Which tables it reads and so on</p></div>
+        <p class="cv-text">In my working notes. I write them myself while I build: which piece answers what, which calculations each piece runs, which views they read and what I learned on the way.</p>
+        <p class="cv-text">You never have to write or read them, and they stay off the guide. They are under <strong>Source</strong> if you want to look. The guide only holds what needs your judgement.</p>
+        <div class="cv-next" role="group" aria-label="You could ask next"><button class="cv-q"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg> Go back to the guide</button><button class="cv-q"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg> Try it with a few questions</button></div>
+      </div>
+      <div class="cv-col cv-dock">
+        <div class="cv-composer cv-composer--small cv-composer--focus">
+          <label class="cv-sr" for="msg">Message to the Assistant</label>
+          <textarea class="cv-composer__input" id="msg" rows="1" placeholder="Ask about how it works, or say what to change"></textarea>
+          <div class="cv-composer__tools"><button class="cv-tool"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 7.5 8 12a3 3 0 0 1-4.2-4.2l5-5a2 2 0 0 1 2.8 2.8l-5 5a1 1 0 0 1-1.4-1.4L9.5 5"/></svg> Attach</button><span class="cv-composer__data"></span><button class="cv-send" aria-label="Send"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button></div>
+        </div>
+        <p class="cv-fine">You are making a playbook. Nothing is published until you choose Publish.</p>
+      </div>
+    </main>
+    <section class="cv-artf" aria-label="Artifact">
+      <header class="cv-artf__head">
+        <span class="cv-piece__ic cv-kind--t"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM11.25 9v4.5M9 11.25h4.5"/></svg></span>
+        <h2 class="cv-artf__t">Most Common Pending Tests<span>Playbook · draft, not published</span></h2>
+        
+        <div class="tn-segmented" role="group" aria-label="Show as"><button class="tn-segmented__opt" aria-pressed="false">Page</button><button disabled title="Comes with Try it" class="tn-segmented__opt" aria-pressed="false">Try it</button><button class="tn-segmented__opt" aria-pressed="false">About</button><button class="tn-segmented__opt" aria-pressed="true">Source</button></div><button class="cv-pill-btn cv-pill-btn--primary">Publish</button><button class="cv-round" aria-label="Discard this playbook" title="Discard this playbook"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5v-2h3v2M4.5 4.5l.6 9h5.8l.6-9M6.8 7v4M9.2 7v4"/></svg></button><button class="cv-round" aria-label="Close" title="Close"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+      </header>
+      
+      <div class="cv-artf__body cv-page cv-page--code"><div class="cv-files" role="group" aria-label="Files"><button class="cv-file">Guide</button><button class="cv-file is-on">Working notes</button><button class="cv-file">Page · analysis</button><button class="cv-file">pending_by_test · SQL</button><button class="cv-file">pending_sendout_share · SQL</button><button class="cv-file">Report layout</button><button class="cv-quietbtn" style="margin-left:auto"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/></svg> Download</button></div>
+        <pre class="cv-code" aria-label="Working notes"><span class="ln">1</span><span class="k"># Working notes · Most Common Pending Tests</span>
+<span class="ln">2</span><span class="k"># Written by the Assistant while it builds. Rewritten whenever a piece changes.</span>
+<span class="ln">3</span><span class="k"># Nobody has to write or read this. It is what lets the Assistant go straight</span>
+<span class="ln">4</span><span class="k"># to the right piece instead of working the playbook out again.</span>
+<span class="ln">5</span>
+<span class="ln">6</span><span class="k">## What answers what                                        [from the pieces]</span>
+<span class="ln">7</span>most common pending tests      -&gt; analysis "Most common pending tests"
+<span class="ln">8</span>one service or one hospital    -&gt; same analysis, choice set from the question
+<span class="ln">9</span>a document to share            -&gt; report "Pending tests briefing"
+<span class="ln">10</span>
+<span class="ln">11</span><span class="k">## Calculations                                             [from the code]</span>
+<span class="ln">12</span>pending_by_test        SQL   reads: encounter, service_request, observation
+<span class="ln">13</span>                             choices: period, hospital, service
+<span class="ln">14</span>                             gives: test, pending, sent_out
+<span class="ln">15</span>pending_sendout_share  SQL   reads: service_request, observation
+<span class="ln">16</span>                             choices: period, hospital, service
+<span class="ln">17</span>                             gives: share
+<span class="ln">18</span>
+<span class="ln">19</span><span class="k">## Learned while building                                   [kept by the Assistant]</span>
+<span class="ln">20</span>- Discharge time is the end of the encounter. Stays still open are skipped.
+<span class="ln">21</span>- A panel is one test: count the order, not each result component.   <span class="s">(expert, guide)</span>
+<span class="ln">22</span>- Cancelled orders are left out.                                      <span class="s">(expert, guide)</span>
+<span class="ln">23</span>- Tests ordered after discharge are left out.
+<span class="ln">24</span>
+<span class="ln">25</span><span class="k">## If something is missing                                  [from the requirements]</span>
+<span class="ln">26</span>- No send-out flag: the analysis still runs and the send-out share is hidden.
+</pre>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

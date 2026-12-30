@@ -1,0 +1,85 @@
+{
+  "feature": "analysis-new-mark",
+  "title": "The mark of what a version added",
+  "branch": "feat/analysis-new-mark",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/analysis-new-mark",
+  "slot": 6,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/617",
+  "closed": "2026-12-15",
+  "created": "2026-12-15",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-mark-and-count",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-marked-part",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "8f424b75"
+        },
+        {
+          "id": "02-count-goes-to-part",
+          "size": "M",
+          "depends_on": [
+            "01-mark-and-count/01-marked-part"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "6a711118"
+        },
+        {
+          "id": "03-latest-version-only",
+          "size": "S",
+          "depends_on": [
+            "01-mark-and-count/02-count-goes-to-part"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "df20f9cf"
+        }
+      ]
+    },
+    {
+      "id": "02-seen-leaves-the-server",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-retire-seen",
+          "size": "M",
+          "depends_on": [
+            "01-mark-and-count/03-latest-version-only"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "2949d3be"
+        }
+      ]
+    },
+    {
+      "id": "03-boards-and-docs",
+      "status": "done",
+      "manual": null,
+      "tickets": [
+        {
+          "id": "01-boards-and-briefs",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "612538e6"
+        }
+      ]
+    }
+  ]
+}

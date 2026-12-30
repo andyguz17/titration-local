@@ -1,0 +1,251 @@
+{
+  "feature": "study-resources",
+  "title": "Study: what the Assistant made and used, and open flags",
+  "branch": "feat/study-resources",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/study-resources",
+  "slot": 2,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/788",
+  "closed": "2026-12-23",
+  "created": "2026-12-22",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-design-and-decisions",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-study-boards",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "8a3f8ed86"
+        },
+        {
+          "id": "02-briefs-roadmap-adr",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "804bc59aa"
+        }
+      ]
+    },
+    {
+      "id": "02-record-resources",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-tools-say-what-they-did",
+          "size": "L",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "7d0b677de"
+        },
+        {
+          "id": "02-record-resource-moments",
+          "size": "L",
+          "depends_on": [
+            "02-record-resources/01-tools-say-what-they-did"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "80c8f6540"
+        }
+      ]
+    },
+    {
+      "id": "03-reads",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-conversation-resources",
+          "size": "M",
+          "depends_on": [
+            "02-record-resources/02-record-resource-moments"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "e8cfc1d92"
+        },
+        {
+          "id": "02-question-steps-touch",
+          "size": "S",
+          "depends_on": [
+            "02-record-resources/02-record-resource-moments"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "6e0aae885"
+        },
+        {
+          "id": "03-period-resources",
+          "size": "M",
+          "depends_on": [
+            "03-reads/01-conversation-resources"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "09a514c72"
+        },
+        {
+          "id": "04-one-resource",
+          "size": "M",
+          "depends_on": [
+            "03-reads/03-period-resources"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "de85442c7"
+        },
+        {
+          "id": "05-export-resources",
+          "size": "S",
+          "depends_on": [
+            "03-reads/01-conversation-resources"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "0e2c8e2c1"
+        }
+      ]
+    },
+    {
+      "id": "04-resource-rules",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-three-rules",
+          "size": "M",
+          "depends_on": [
+            "03-reads/03-period-resources"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "15b6915f3"
+        }
+      ]
+    },
+    {
+      "id": "05-open-flags",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-flag-store-and-actions",
+          "size": "M",
+          "depends_on": [
+            "03-reads/01-conversation-resources"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d852ce354"
+        },
+        {
+          "id": "02-reads-carry-flags",
+          "size": "M",
+          "depends_on": [
+            "05-open-flags/01-flag-store-and-actions",
+            "04-resource-rules/01-three-rules"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "a3cd710ec"
+        },
+        {
+          "id": "03-connector-flag-tools",
+          "size": "M",
+          "depends_on": [
+            "05-open-flags/02-reads-carry-flags"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "1abcf126c"
+        }
+      ]
+    },
+    {
+      "id": "06-screens",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-conversation-section",
+          "size": "M",
+          "depends_on": [
+            "03-reads/01-conversation-resources"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "a00b04634"
+        },
+        {
+          "id": "02-question-steps",
+          "size": "S",
+          "depends_on": [
+            "03-reads/02-question-steps-touch"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c4cdfe752"
+        },
+        {
+          "id": "03-week-lists",
+          "size": "M",
+          "depends_on": [
+            "05-open-flags/02-reads-carry-flags"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "9e42d0120"
+        },
+        {
+          "id": "04-resource-page",
+          "size": "M",
+          "depends_on": [
+            "03-reads/04-one-resource",
+            "06-screens/03-week-lists"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d6eea5121"
+        },
+        {
+          "id": "05-flags-on-screen",
+          "size": "M",
+          "depends_on": [
+            "06-screens/01-conversation-section",
+            "06-screens/02-question-steps",
+            "06-screens/03-week-lists"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "91bbf0203"
+        }
+      ]
+    }
+  ]
+}

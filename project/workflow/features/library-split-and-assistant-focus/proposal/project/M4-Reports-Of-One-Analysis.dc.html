@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reports</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/titration/tokens.css">
+<link rel="stylesheet" href="ds/titration/components/bundle.css">
+<link rel="stylesheet" href="conversation-first.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap');
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:15px}
+a{color:var(--accent-text)}a:hover{color:var(--text)}
+
+.pz-ctx{display:flex;align-items:center;gap:6px;margin:10px 12px 0 14px;font-size:12px;line-height:16px;color:var(--muted)}
+.pz-ctx b{display:inline-flex;align-items:center;gap:6px;max-width:440px;padding:4px 10px 4px 9px;border-radius:var(--radius-pill);background:var(--accent-soft);color:var(--accent-text);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pz-ctx--line b{background:var(--surface,#fff);border:1px solid var(--accent);color:var(--text-strong)}
+.pz-ctx--line b .icon{color:var(--accent)}
+.pz-ctx b .icon{width:13px;height:13px;flex:none}
+.pz-ctx button{display:inline-flex;border:0;background:none;padding:0 0 0 2px;color:var(--muted);cursor:pointer}
+.pz-ctx button .icon{width:12px;height:12px}
+.pz-sent{display:flex;justify-content:flex-end;margin:-22px 0 24px;font-size:12px;line-height:16px;color:var(--muted);gap:5px;align-items:center}
+.pz-sent .icon{width:12px;height:12px}
+.pz-disabled{opacity:.45;pointer-events:none}
+</style>
+</helmet>
+<div class="cv-app" style="min-height:900px">
+  <aside class="sidebar sidebar--static cv-side" aria-label="Menu">
+    <a class="brand" href="#"><img class="brand__logo" src="/_blob/40a787114512d738234260d1987d682e" alt=""><span class="brand__text"><span class="brand__name">Titration</span><span class="brand__org">Northgate Health</span></span></a>
+    <button class="cv-new"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg> New conversation <span class="cv-kbd">Ctrl N</span></button>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-item pz-disabled" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><span class="nav-item__label">Search</span></a>
+      <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM11.25 9v4.5M9 11.25h4.5"/></svg><span class="nav-item__label">Playbooks</span></a>
+      <a class="nav-item nav-item--on" aria-current="page" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h6l2.5 2.5v8.5H4zM10 2.5V5h2.5M6 8h4.5M6 10.5h4.5"/></svg><span class="nav-item__label">Reports</span></a>
+      <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h11M4.5 11V7.5M8 11V4M11.5 11V8.5"/></svg><span class="nav-item__label">Analyses</span></a>
+      <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h11v11h-11z"/><path d="M5 8.2l2.2 2.2L11 6"/></svg><span class="nav-item__label">Tasks</span></a>
+      <p class="nav__section cv-navsec">Recent <a href="#">See all</a></p>
+      <a class="cv-recent" href="#">Oncology send-out tests</a>
+      <a class="cv-recent" href="#">Draft of the Q3 executive briefing</a>
+      <a class="cv-recent" href="#">Blood cultures still pending at discharge</a>
+      <a class="cv-recent" href="#">Repeat HbA1c inside 90 days</a>
+      <a class="cv-recent" href="#">Is the Riverside feed complete?</a>
+    </nav>
+    <div class="sidebar__foot">
+      <nav class="nav" aria-label="Setup">
+        <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg><span class="nav-item__label">Data</span></a>
+        <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2"/><path d="M8 2v1.5M8 12.5V14M2 8h1.5M12.5 8H14M3.8 3.8l1 1M11.2 11.2l1 1M12.2 3.8l-1 1M4.8 11.2l-1 1"/></svg><span class="nav-item__label">Admin</span></a>
+      </nav>
+      <hr class="divider cv-collapse__rule">
+      <button class="nav-item cv-collapse" aria-expanded="true" title="Collapse menu · Ctrl B"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v9h-11zM6 3.5v9"/></svg><span class="nav-item__label">Collapse menu</span></button>
+    </div>
+  </aside>
+  <main class="cv-main">
+    <div class="topbar cv-top">
+      <div class="topbar__tools">
+        <a class="cv-bell" href="#" aria-label="2 new for you, opens Tasks" title="2 new for you"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 11V7.5a4 4 0 0 1 8 0V11l1.2 1.5H2.8zM6.7 14h2.6"/></svg><i>2</i></a>
+        <div class="theme-toggle" role="group" aria-label="Theme">
+          <button aria-pressed="true" aria-label="Light theme"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5V3M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg></button>
+          <button aria-pressed="false" aria-label="Dark theme"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 9.5A5 5 0 0 1 6.5 3.5a5 5 0 1 0 6 6z"/></svg></button>
+        </div>
+        <span class="topbar__avatar" role="img" aria-label="Maya Okafor">MO</span>
+      </div>
+    </div>
+    <div class="cv-content">
+      <div class="cv-pagehead"><div><h1 class="page-head__title">Reports</h1><p class="page-head__lede">Every report you and your team made, each with the analysis it was made from.</p></div><button class="cv-pill-btn cv-pill-btn--primary"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg> New conversation</button></div>
+      <div class="px-swpage px-swpage--lib"><div class="cv-filters">
+        
+        <label class="cv-search"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><span class="cv-sr">Search the reports</span><input type="search" value="Pending tests · trend and services"></label>
+      </div>
+      <div class="table-wrap">
+      <table class="cv-lib px-libt">
+        <thead><tr><th>Report</th><th>Version</th><th>Made from the analysis</th><th>Data as of</th><th>Owner</th><th>Updated</th></tr></thead>
+        <tbody><tr><td><span class="cv-lib__name"><span class="cv-piece__ic cv-kind--r"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h6l2.5 2.5v8.5H4zM10 2.5V5h2.5M6 8h4.5M6 10.5h4.5"/></svg></span><span><a href="#">Laboratory Stewardship: Q3 2026 Executive Briefing</a></span></span></td><td>Version 1.2.0</td><td><span class="px-from"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h11M4.5 11V7.5M8 11V4M11.5 11V8.5"/></svg><a href="#">Pending tests · trend and services</a><small>version 6</small></span></td><td>2026-12-11 04:12</td><td>Maya Okafor</td><td class="cv-lib__when">Dec 9</td></tr><tr><td><span class="cv-lib__name"><span class="cv-piece__ic cv-kind--r"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h6l2.5 2.5v8.5H4zM10 2.5V5h2.5M6 8h4.5M6 10.5h4.5"/></svg></span><span><a href="#">Minimum retest interval: Q3 summary for the lab committee</a></span></span></td><td>Version 1.0.0</td><td><span class="px-from"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h11M4.5 11V7.5M8 11V4M11.5 11V8.5"/></svg><a href="#">Minimum retest interval, Q3 2026</a><small>version 3</small></span></td><td>2026-12-11 04:12</td><td>Maya Okafor</td><td class="cv-lib__when">Dec 5</td></tr></tbody>
+      </table>
+      </div></div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

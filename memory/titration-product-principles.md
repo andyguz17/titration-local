@@ -20,3 +20,5 @@ Stated by Andy 2026-11-12 (`/analyze report-assistant`), as general rules:
 - Never build temporary functionality to cover something a later feature brings; it is fine for a version to lack it (e.g. Report with no Save until the save feature lands hours later).
 - The product does not enforce business judgement: it makes things known (e.g. a number without a source gets a distinct underline) and never blocks; the team decides in review. A link can count as a source.
 **How to apply:** in briefings, state these as givens instead of offering options that break them; my own reading is that a recommendation that adds a module-specific mechanism or a block will be rejected.
+
+2026-12-15 (review of PR 582), restated by Andy as a rule: the Assistant can do exactly what the person can do. If the person has no way to do something on a screen (no Save to Library or Create report inside the playbook studio), the Assistant must not be able to do it either; the block lives in the tool or the service, never in a sentence of a skill. See [[assistant-no-negative-history]].

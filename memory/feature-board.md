@@ -13,3 +13,5 @@ Features live on the project board "Titration MVP": https://github.com/orgs/Heli
 Andy asked on 2026-11-23 that `/close-issue` handle the board: after the merge, close the feature's issue and move its card to Done when the feature has a card. Step 5 of `.claude/skills/close-issue/SKILL.md` does it (lookup by slug in the title). The gh token has the `project` scope.
 
 Skills under `.claude/skills/` cannot be edited from inside an EnterWorktree session: exit with keep first. See [[local-delivery-workflow]].
+
+**In progress without a pull request is fine (Andy, 2026-12-18):** a card In progress with no PR or branch, or several cards on one person, is the plan of who will work on it; do not flag it. **Why:** what bothers him is finished work still shown In progress. **How to apply:** when bringing the board up to date, look for cards whose PR is merged (move to Done) and for the cards they opened (Available, "Blocked by" emptied).

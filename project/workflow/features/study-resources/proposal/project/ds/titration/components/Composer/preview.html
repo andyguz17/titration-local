@@ -1,0 +1,58 @@
+<!-- @dsCard group="Assistant" height=546 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Composer</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+  .pv-w { width: 460px; }
+  .tn-composer { padding-left: 0; padding-right: 0; }
+  .pv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+</style>
+</head>
+<body>
+<div class="pv-col pv-w">
+  <div>
+    <p class="pv-lab">Rest</p>
+    <div class="tn-composer">
+    <div class="tn-composer__box">
+      <div class="tn-composer__ctx"><span>On</span><span class="tn-context-chip">Weekly pending rate<button class="tn-context-chip__x" aria-label="Remove Weekly pending rate from context"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></span><span>in Tests Pending at Discharge</span></div>
+      <label for="pv-c1" class="pv-sr">Message to the assistant</label>
+      <textarea class="tn-composer__input" id="pv-c1" rows="2" placeholder="Ask, / for commands, @ to add context"></textarea>
+      <div class="tn-composer__tools"><button class="tn-composer__tool" aria-label="Commands" title="Commands">/</button><button class="tn-composer__tool" aria-label="Add context" title="Add context">@</button><span class="tn-composer__hint">Answers and changes stay here</span><button class="tn-composer__send" aria-label="Send"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button></div>
+    </div>
+  </div>
+  </div>
+  <div>
+    <p class="pv-lab">Focused, with a selection token</p>
+    <div class="tn-composer">
+    <div class="tn-composer__box tn-composer__box--focus">
+      <div class="tn-composer__ctx"><span>On</span><span class="tn-context-chip">Selected text<button class="tn-context-chip__x" aria-label="Remove Selected text from context"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></span></div>
+      <label for="pv-c2" class="pv-sr">Message to the assistant</label>
+      <textarea class="tn-composer__input" id="pv-c2" rows="2" placeholder="Ask, / for commands, @ to add context"></textarea>
+      <div class="tn-composer__tools"><button class="tn-composer__tool" aria-label="Commands" title="Commands">/</button><button class="tn-composer__tool" aria-label="Add context" title="Add context">@</button><span class="tn-composer__hint">Answers and changes stay here</span><button class="tn-composer__send" aria-label="Send"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button></div>
+    </div>
+  </div>
+  </div>
+  <div>
+    <p class="pv-lab">Task running: tell the assistant something</p>
+    <div class="tn-composer">
+    <div class="tn-composer__box">
+      <div class="tn-composer__ctx"><span>On</span><span class="tn-context-chip">Tests Pending at Discharge<button class="tn-context-chip__x" aria-label="Remove Tests Pending at Discharge from context"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></span></div>
+      <label for="pv-c3" class="pv-sr">Message to the assistant</label>
+      <textarea class="tn-composer__input" id="pv-c3" rows="2" placeholder="Tell the assistant something; it applies at the next step"></textarea>
+      <div class="tn-composer__tools"><button class="tn-composer__tool" aria-label="Commands" title="Commands">/</button><button class="tn-composer__tool" aria-label="Add context" title="Add context">@</button><span class="tn-composer__hint">Changes are proposed here; you accept them</span><button class="tn-composer__send" aria-label="Send"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button></div>
+    </div>
+  </div>
+  </div>
+</div>
+</body>
+</html>

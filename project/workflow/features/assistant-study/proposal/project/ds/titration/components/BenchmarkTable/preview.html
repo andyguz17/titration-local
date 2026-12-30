@@ -1,0 +1,35 @@
+<!-- @dsCard group="Data" height=370 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BenchmarkTable</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="card-head"><h2 class="card-head__title">Pending rate by service line</h2><span class="tn-freshness"><span>Data as of 2026-10-06 04:12</span></span></div>
+  <table class="tn-bench-table">
+    <thead><tr><th>Service line</th><th class="tn-bench-table__num">Pending rate</th><th class="tn-bench-table__num">Tenant average</th><th class="tn-bench-table__num">Difference</th><th style="width: 30%">Scale 0 to 30%</th></tr></thead>
+    <tbody>
+      <tr><td>Oncology</td><td class="tn-bench-table__num">24.8%</td><td class="tn-bench-table__num tn-bench-table__cmp">18.6%</td><td class="tn-bench-table__num tn-bench-table__delta--worse">+6.2 pp</td><td><span class="tn-bench-table__bar" style="--w: 83%"><i></i></span></td></tr>
+      <tr><td>Hospital Medicine</td><td class="tn-bench-table__num">21.3%</td><td class="tn-bench-table__num tn-bench-table__cmp">18.6%</td><td class="tn-bench-table__num tn-bench-table__delta--worse">+2.7 pp</td><td><span class="tn-bench-table__bar" style="--w: 71%"><i></i></span></td></tr>
+      <tr><td>Cardiology</td><td class="tn-bench-table__num">17.9%</td><td class="tn-bench-table__num tn-bench-table__cmp">18.6%</td><td class="tn-bench-table__num tn-bench-table__delta--better">-0.7 pp</td><td><span class="tn-bench-table__bar" style="--w: 60%"><i></i></span></td></tr>
+      <tr><td>Surgery</td><td class="tn-bench-table__num">14.1%</td><td class="tn-bench-table__num tn-bench-table__cmp">18.6%</td><td class="tn-bench-table__num tn-bench-table__delta--better">-4.5 pp</td><td><span class="tn-bench-table__bar" style="--w: 47%"><i></i></span></td></tr>
+      <tr><td>Pediatrics</td><td class="tn-bench-table__num">12.6%</td><td class="tn-bench-table__num tn-bench-table__cmp">18.6%</td><td class="tn-bench-table__num tn-bench-table__delta--better">-6.0 pp</td><td><span class="tn-bench-table__bar" style="--w: 42%"><i></i></span></td></tr>
+      <tr><td>Emergency <span class="tag tag--outline">Observation discharges</span></td><td class="tn-bench-table__num">9.2%</td><td class="tn-bench-table__num tn-bench-table__cmp">18.6%</td><td class="tn-bench-table__num tn-bench-table__delta--better">-9.4 pp</td><td><span class="tn-bench-table__bar" style="--w: 31%"><i></i></span></td></tr>
+      <tr><td>Obstetrics</td><td class="tn-bench-table__num">6.4%</td><td class="tn-bench-table__num tn-bench-table__cmp">18.6%</td><td class="tn-bench-table__num tn-bench-table__delta--better">-12.2 pp</td><td><span class="tn-bench-table__bar" style="--w: 21%"><i></i></span></td></tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

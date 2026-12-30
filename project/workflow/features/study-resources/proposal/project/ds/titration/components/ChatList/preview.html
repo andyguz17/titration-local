@@ -1,0 +1,58 @@
+<!-- @dsCard group="Assistant" height=780 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ChatList</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+  .pv-dock { display: flex; height: 740px; width: 460px; }
+  .tn-chatlist { display: flex; flex-direction: column; gap: 18px; }
+  .pv-add { margin: 10px 0 0; }
+  .pv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+</style>
+</head>
+<body>
+<div class="pv-dock">
+<aside class="tn-assistant" aria-label="Assistant">
+  <div class="tn-assistant__head">
+    <button class="tn-assistant__all" aria-label="All chats" aria-pressed="true" title="All chats"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></button>
+    <div class="tn-assistant__tabs" role="tablist" aria-label="Open chats"><button class="tn-assistant__tab" role="tab" aria-selected="false"><span>September rise</span><span class="tn-assistant__tab-x" aria-hidden="true"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></button><button class="tn-assistant__tab" role="tab" aria-selected="false"><span>Week 13 jump</span><span class="tn-assistant__tab-x" aria-hidden="true"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></button><button class="tn-assistant__tab" role="tab" aria-selected="false"><span>Q3 vs Q2</span><span class="tn-assistant__tab-x" aria-hidden="true"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></button></div>
+    <button class="icon-button" aria-label="New chat" title="New chat"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button><button class="icon-button" aria-label="Make wider" title="Make wider"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v9h-11zM9 3.5v9"/></svg></button><button class="icon-button" aria-label="Close assistant" title="Close assistant"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="tn-assistant__body">
+    <div class="tn-chatlist">
+      <div class="tn-chatlist__search"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg><label for="pv-cl-q" class="pv-sr">Search chats</label><input id="pv-cl-q" type="text" placeholder="Search chats"></div>
+      <section>
+        <h3 class="tn-label">On this analysis <span class="tn-label__count">4</span></h3>
+        <button class="tn-row tn-row--link"><span class="tn-row__title">September rise</span><span class="tn-row__when"><span class="tn-row__open">open · </span>09:42</span><span class="tn-row__meta">Weekly pending rate · 2 messages · 1 change proposed</span></button>
+        <button class="tn-row tn-row--link"><span class="tn-row__title">Week 13 jump</span><span class="tn-row__when"><span class="tn-row__open">open · </span>09:30</span><span class="tn-row__meta">Weekly pending rate, W13 · 1 message</span></button>
+        <button class="tn-row tn-row--link"><span class="tn-row__title">Q3 vs Q2</span><span class="tn-row__when"><span class="tn-row__open">open · </span>2 d</span><span class="tn-row__meta">Whole analysis · 4 messages</span></button>
+        <button class="tn-row tn-row--link"><span class="tn-row__title">Shorter, for the executive briefing</span><span class="tn-row__when">3 d</span><span class="tn-row__meta">Interpretation · change accepted</span></button>
+      </section>
+      <section>
+        <h3 class="tn-label">Elsewhere <span class="tn-label__count">2</span></h3>
+        <button class="tn-row tn-row--link"><span class="tn-row__title">Draft the summary section</span><span class="tn-row__when">3 d</span><span class="tn-row__meta">Q3 2026 Executive Briefing · opens the report</span></button>
+        <button class="tn-row tn-row--link"><span class="tn-row__title">Why is Riverside late?</span><span class="tn-row__when">1 w</span><span class="tn-row__meta">Data › Sources · opens Sources</span></button>
+      </section>
+      <section>
+        <h3 class="tn-label">Documents it uses <span class="tn-label__count">3</span></h3>
+        <div class="tn-row tn-row--icon"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h5.5L12 5v8.5H4z"/><path d="M9 2.5V5.5h3"/></svg><span class="tn-row__title">Discharge checklist policy.pdf</span><span class="tn-row__when">used in 3 answers</span><span class="tn-row__meta">Added by Maya Okafor · 1.2 MB</span></div>
+        <div class="tn-row tn-row--icon"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h5.5L12 5v8.5H4z"/><path d="M9 2.5V5.5h3"/></svg><span class="tn-row__title">Choosing Wisely lab recommendations.docx</span><span class="tn-row__when">used in 7 answers</span><span class="tn-row__meta"><span class="tn-agent"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg> Found by the assistant</span> in the knowledge base · 340 KB</span></div>
+        <div class="tn-row tn-row--icon"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h5.5L12 5v8.5H4z"/><path d="M9 2.5V5.5h3"/></svg><span class="tn-row__title">TPAD measure definitions</span><span class="tn-row__when">used in 11 answers</span><span class="tn-row__meta">Titration knowledge base · reviewed by Dr. A. Fletcher</span></div>
+        <p class="pv-add"><a class="btn" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg> Add a document</a></p>
+      </section>
+      <p class="tn-turn__src">Chats are kept per user. Admin › Audit keeps the record of what the assistant did.</p>
+    </div>
+  </div>
+</aside>
+</div>
+</body>
+</html>

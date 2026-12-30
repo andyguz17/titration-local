@@ -1,0 +1,147 @@
+{
+  "feature": "library-analyses-by-playbook",
+  "title": "The Library: two tabs, and the analyses by playbook",
+  "branch": "feat/library-analyses-by-playbook",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/library-analyses-by-playbook",
+  "slot": 6,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/622",
+  "closed": "2026-12-15",
+  "created": "2026-12-15",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-boards-and-brief",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-boards",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "42487b6f"
+        },
+        {
+          "id": "02-briefs-and-registry",
+          "size": "S",
+          "depends_on": [
+            "01-boards-and-brief/01-boards"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "0aaae67e"
+        }
+      ]
+    },
+    {
+      "id": "02-two-tabs",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-tab-with-count",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "30d25fc2"
+        },
+        {
+          "id": "02-page-in-two-tabs",
+          "size": "M",
+          "depends_on": [
+            "02-two-tabs/01-tab-with-count"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "1efe17b4"
+        },
+        {
+          "id": "03-states-per-tab",
+          "size": "S",
+          "depends_on": [
+            "02-two-tabs/02-page-in-two-tabs"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "91be5a96"
+        }
+      ]
+    },
+    {
+      "id": "03-a-column-per-fact",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-report-count",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "7c5a993c"
+        },
+        {
+          "id": "02-one-line-table",
+          "size": "M",
+          "depends_on": [
+            "03-a-column-per-fact/01-report-count",
+            "02-two-tabs/02-page-in-two-tabs"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "bbed418d"
+        }
+      ]
+    },
+    {
+      "id": "04-by-playbook",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-groups-in-the-service",
+          "size": "M",
+          "depends_on": [
+            "03-a-column-per-fact/01-report-count"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "b60900ba"
+        },
+        {
+          "id": "02-group-heading-row",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "684f1ab8"
+        },
+        {
+          "id": "03-grouped-view",
+          "size": "M",
+          "depends_on": [
+            "04-by-playbook/01-groups-in-the-service",
+            "04-by-playbook/02-group-heading-row",
+            "03-a-column-per-fact/02-one-line-table",
+            "02-two-tabs/03-states-per-tab"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "86f982e4"
+        }
+      ]
+    }
+  ]
+}

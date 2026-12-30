@@ -1,0 +1,183 @@
+{
+  "feature": "playbook-versions-and-fixes",
+  "title": "Playbook versions, studio clarity and fixes",
+  "branch": "feat/playbook-versions-and-fixes",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/playbook-versions-and-fixes",
+  "slot": 6,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/559",
+  "closed": "2026-12-10",
+  "created": "2026-12-09",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-design",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-fold-boards",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "eede6ecb"
+        }
+      ]
+    },
+    {
+      "id": "02-fixes",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-requirements-kept",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "493de1e1"
+        },
+        {
+          "id": "02-report-figure-block",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "24aa5ff1"
+        }
+      ]
+    },
+    {
+      "id": "03-files-without-attach",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-paste-and-drop",
+          "size": "M",
+          "depends_on": [
+            "01-design/01-fold-boards"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "2698ce36"
+        }
+      ]
+    },
+    {
+      "id": "04-studio-clarity",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-new-playbook-path",
+          "size": "M",
+          "depends_on": [
+            "01-design/01-fold-boards"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "a4d5f4f5"
+        },
+        {
+          "id": "02-add-button",
+          "size": "S",
+          "depends_on": [
+            "01-design/01-fold-boards"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "b574b9a8"
+        },
+        {
+          "id": "03-report-piece-figures",
+          "size": "S",
+          "depends_on": [
+            "02-fixes/02-report-figure-block"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "521719ed"
+        },
+        {
+          "id": "04-draft-versions",
+          "size": "S",
+          "depends_on": [
+            "01-design/01-fold-boards"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d81b57bf"
+        }
+      ]
+    },
+    {
+      "id": "05-playbook-versions",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-versions-stored",
+          "size": "L",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "0ee0a54d"
+        },
+        {
+          "id": "02-publish-again-and-choose",
+          "size": "L",
+          "depends_on": [
+            "05-playbook-versions/01-versions-stored"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "a5f4c1c4"
+        },
+        {
+          "id": "03-assistant-published-playbook",
+          "size": "L",
+          "depends_on": [
+            "05-playbook-versions/02-publish-again-and-choose"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "a9fbe654"
+        },
+        {
+          "id": "04-studio-selector",
+          "size": "L",
+          "depends_on": [
+            "05-playbook-versions/02-publish-again-and-choose"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "bd372594"
+        },
+        {
+          "id": "05-open-in-the-studio",
+          "size": "S",
+          "depends_on": [
+            "05-playbook-versions/02-publish-again-and-choose"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "bf4208b7"
+        }
+      ]
+    }
+  ]
+}

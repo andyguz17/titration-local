@@ -1,0 +1,146 @@
+{
+  "feature": "library-page",
+  "title": "The Library",
+  "branch": "feat/library-page",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/library-page",
+  "slot": 7,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/534",
+  "closed": "2026-12-18",
+  "created": "2026-12-07",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-design-fold",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-library-boards-and-brief",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "de8d4607"
+        }
+      ]
+    },
+    {
+      "id": "02-library-list",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-list-library",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "9ef6a489"
+        },
+        {
+          "id": "02-search-and-paging",
+          "size": "M",
+          "depends_on": [
+            "02-library-list/01-list-library"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "4e84839e"
+        },
+        {
+          "id": "03-assistant-list-tool",
+          "size": "S",
+          "depends_on": [
+            "02-library-list/02-search-and-paging"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "8e31bad2"
+        }
+      ]
+    },
+    {
+      "id": "03-library-page",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-name-cell",
+          "size": "S",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "2cd96af0"
+        },
+        {
+          "id": "02-page-and-table",
+          "size": "M",
+          "depends_on": [
+            "02-library-list/01-list-library",
+            "03-library-page/01-name-cell"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "574df660"
+        },
+        {
+          "id": "03-search-and-states",
+          "size": "M",
+          "depends_on": [
+            "02-library-list/02-search-and-paging",
+            "03-library-page/02-page-and-table"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "f4ad9181"
+        }
+      ]
+    },
+    {
+      "id": "04-open-from-library",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-version-suggestions",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "ed0f7301"
+        },
+        {
+          "id": "02-open-analysis",
+          "size": "M",
+          "depends_on": [
+            "03-library-page/02-page-and-table",
+            "04-open-from-library/01-version-suggestions"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d4c0a676"
+        },
+        {
+          "id": "03-first-message",
+          "size": "M",
+          "depends_on": [
+            "04-open-from-library/02-open-analysis"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "8a83fb1a"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<!-- @dsCard group="Status" height=140 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tag</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+</style>
+</head>
+<body>
+<div class="pv-col">
+  <div class="pv-row"><span class="tag tag--ok">Resulted</span><span class="tag tag--warn">Pending</span><span class="tag tag--danger">Never resulted</span><span class="tag tag--muted">Cancelled</span><span class="tag tag--accent">Send-out</span><span class="tag tag--outline">In house</span></div>
+  <div class="pv-row"><span class="status-dot status-dot--ok" style="margin-right: 0"></span><span>Delivered</span><span class="status-dot status-dot--warn" style="margin: 0 0 0 12px"></span><span>No listeners</span><span class="status-dot status-dot--danger" style="margin: 0 0 0 12px"></span><span>Needs attention</span></div>
+</div>
+</body>
+</html>

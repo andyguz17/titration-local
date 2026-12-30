@@ -1,0 +1,68 @@
+<!-- @dsCard group="Assistant" height=778 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Proposal</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+  .pv-fit { grid-template-columns: 440px 1fr; align-items: start; }
+</style>
+</head>
+<body>
+<div class="pv-grid2 pv-fit">
+  <div>
+    <p class="pv-lab">In the chat</p>
+    <div class="tn-turn">
+      <p class="tn-turn__q">Make the trend weekly, add the organization average, and put the September numbers by service line under it.</p>
+      <div class="tn-turn__a"><p>Two changes. Nothing in the analysis changes until you accept them.</p></div>
+      <div class="tn-proposal">
+        <div class="tn-proposal__head"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg><span><strong>Chart block 6 · Weekly pending rate</strong><br>Weekly points instead of monthly, and the organization average as a dashed line.</span></div>
+        <div class="tn-proposal__preview"><svg class="tn-chart__svg" viewBox="0 0 640 200" role="img" aria-label="Line chart of the weekly pending rate over Q3 2026 with the organization average">
+            <g><line class="tn-chart__grid" x1="40" y1="170" x2="620" y2="170"/><line class="tn-chart__grid" x1="40" y1="110" x2="620" y2="110"/><line class="tn-chart__grid" x1="40" y1="50" x2="620" y2="50"/></g>
+            <g><text class="tn-chart__axis" x="32" y="173" text-anchor="end">16%</text><text class="tn-chart__axis" x="32" y="113" text-anchor="end">18%</text><text class="tn-chart__axis" x="32" y="53" text-anchor="end">20%</text><text class="tn-chart__axis" x="40" y="190" text-anchor="middle">W1</text><text class="tn-chart__axis" x="226.7" y="190" text-anchor="middle">W5</text><text class="tn-chart__axis" x="413.3" y="190" text-anchor="middle">W9</text><text class="tn-chart__axis" x="600" y="190" text-anchor="middle">W13</text></g>
+            <line class="tn-chart__s6" x1="40" y1="92" x2="600" y2="92" stroke-dasharray="5 4"/>
+            <polyline class="tn-chart__s1" points="40,134 86.7,122 133.3,113 180,107 226.7,98 273.3,104 320,92 366.7,83 413.3,125 460,89 506.7,74 553.3,62 600,53"/>
+            <circle class="tn-chart__d1" cx="600" cy="53" r="3.5"/>
+          </svg></div>
+        <details class="tn-proposal__code"><summary><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg> Show the code</summary>
+        <div class="tn-editor">
+          <div class="tn-editor__bar"><span class="tn-editor__lang">JavaScript</span><span class="tn-editor__info">proposed code</span><button class="btn">Copy</button></div>
+          <div class="tn-editor__body"><div class="tn-editor__ln"><span class="tn-editor__n">1</span><span class="tn-editor__g"></span><span class="tn-editor__t">chart({</span></div><div class="tn-editor__ln"><span class="tn-editor__n">2</span><span class="tn-editor__g"></span><span class="tn-editor__t">  data: output(<span class="tn-code__str">"trend"</span>),</span></div><div class="tn-editor__ln"><span class="tn-editor__n">3</span><span class="tn-editor__g"></span><span class="tn-editor__t">  x: <span class="tn-code__str">"week"</span>,</span></div><div class="tn-editor__ln"><span class="tn-editor__n">4</span><span class="tn-editor__g"></span><span class="tn-editor__t">  y: <span class="tn-code__str">"pending_rate"</span>,  format: <span class="tn-code__str">"percent"</span>,</span></div><div class="tn-editor__ln"><span class="tn-editor__n">5</span><span class="tn-editor__g"></span><span class="tn-editor__t">  type: <span class="tn-code__str">"line"</span>,</span></div><div class="tn-editor__ln"><span class="tn-editor__n">6</span><span class="tn-editor__g"></span><span class="tn-editor__t">  reference: {</span></div><div class="tn-editor__ln"><span class="tn-editor__n">7</span><span class="tn-editor__g"></span><span class="tn-editor__t">    y: output(<span class="tn-code__str">"summary"</span>).pending_rate,</span></div><div class="tn-editor__ln"><span class="tn-editor__n">8</span><span class="tn-editor__g"></span><span class="tn-editor__t">    label: <span class="tn-code__str">"Organization average"</span>, style: <span class="tn-code__str">"dashed"</span></span></div><div class="tn-editor__ln"><span class="tn-editor__n">9</span><span class="tn-editor__g"></span><span class="tn-editor__t">  },</span></div><div class="tn-editor__ln"><span class="tn-editor__n">10</span><span class="tn-editor__g"></span><span class="tn-editor__t">})</span></div></div>
+        </div></details>
+        <div class="tn-proposal__foot"><span>Ran on the de-identified sample</span><span class="tn-btns"><button class="btn">Reject</button><button class="btn btn--primary"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg> Accept</button></span></div>
+      </div>
+      <div class="tn-proposal">
+        <div class="tn-proposal__head"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg><span><strong>New block after 6 · Pending rate by service line</strong><br>July, August and September by service line, under the chart.</span></div>
+        <div class="tn-proposal__preview"><table class="tn-turn__table"><thead><tr><th>Service line</th><th class="n">Jul</th><th class="n">Aug</th><th class="n">Sep</th></tr></thead><tbody>
+          <tr><td>Oncology</td><td class="n">23.1%</td><td class="n">24.4%</td><td class="n">26.9%</td></tr>
+          <tr><td>Hospital Medicine</td><td class="n">20.2%</td><td class="n">21.0%</td><td class="n">22.6%</td></tr>
+          <tr><td>Cardiology</td><td class="n">17.5%</td><td class="n">17.8%</td><td class="n">18.4%</td></tr></tbody></table></div>
+        <details class="tn-proposal__code"><summary><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg> Show the code</summary>
+        <div class="tn-editor">
+          <div class="tn-editor__bar"><span class="tn-editor__lang">Python</span><span class="tn-editor__info">proposed code</span><button class="btn">Copy</button></div>
+          <div class="tn-editor__body"><div class="tn-editor__ln"><span class="tn-editor__n">1</span><span class="tn-editor__g"></span><span class="tn-editor__t">pending = block(<span class="tn-code__str">"pending_tests"</span>)</span></div><div class="tn-editor__ln"><span class="tn-editor__n">2</span><span class="tn-editor__g"></span><span class="tn-editor__t">output(<span class="tn-code__str">"by_month"</span>, rate_by(pending, <span class="tn-code__str">"service_line"</span>, per=<span class="tn-code__str">"month"</span>),</span></div><div class="tn-editor__ln"><span class="tn-editor__n">3</span><span class="tn-editor__g"></span><span class="tn-editor__t">       title=<span class="tn-code__str">"Pending rate by service line"</span>)</span></div></div>
+        </div></details>
+        <div class="tn-proposal__foot"><span>Ran on the de-identified sample</span><span class="tn-btns"><button class="btn">Reject</button><button class="btn btn--primary"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg> Accept</button></span></div>
+      </div>
+      <div class="tn-proposal-all"><span>2 changes</span><button class="btn">Reject both</button><button class="btn btn--primary">Accept both</button></div>
+    </div>
+  </div>
+  <div>
+    <p class="pv-lab">On the page: the editor list</p>
+    <div class="tn-items">
+      <button class="tn-item"><span class="tn-item__lead">5</span><span class="tn-item__kind">Table</span><span class="tn-item__side"></span><span class="tn-item__title">Pending rate by provider</span><span class="tn-item__meta">Last run 2026-10-06 04:12</span></button>
+      <button class="tn-item tn-item--waiting"><span class="tn-item__lead">6</span><span class="tn-item__kind">Chart</span><span class="tn-item__side"></span><span class="tn-item__title">Weekly pending rate</span><span class="tn-item__meta">Change waiting in the chat</span></button>
+      <button class="tn-item"><span class="tn-item__lead">7</span><span class="tn-item__kind">Commentary</span><span class="tn-item__side"></span><span class="tn-item__title">Interpretation</span><span class="tn-item__meta">Last run 2026-10-06 04:12</span></button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!-- @dsCard group="Data" height=220 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Passage</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 28px; max-width: 640px; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-passage { min-width: 0; }
+  .pv-passage__quote { margin: 12px 0 4px; padding: 2px 0 2px 12px; border-left: 2px solid var(--warn); font-size: 13px; line-height: 20px; color: var(--text); overflow-wrap: anywhere; }
+  .pv-passage__source { display: flex; align-items: flex-start; gap: 10px; margin: 0; padding: 10px 0; border-bottom: 1px solid var(--surface-border); font-size: 13px; line-height: 18px; color: var(--text); }
+  .pv-passage__source .icon { width: 14px; height: 14px; flex: none; margin-top: 2px; color: var(--muted); }
+  .pv-passage__source > span { flex: 1; min-width: 0; }
+  .pv-passage__source strong { display: block; font-weight: 600; color: var(--text-strong); overflow-wrap: anywhere; }
+  .pv-passage__source small { display: block; font-size: 12px; line-height: 17px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="pv-col">
+  <div><p class="pv-lab">A report passage</p>
+  <div class="pv-passage">
+    <blockquote class="pv-passage__quote">Oncology (24.8%) and Hospital Medicine (21.3%) have the highest share of discharges with a pending test.</blockquote>
+    <p class="pv-passage__source"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h5.5L12 5v8.5H4z"/><path d="M9 2.5V5.5h3M6 8.5h4M6 11h4"/></svg><span><strong>Laboratory Stewardship: Q3 2026 Executive Briefing</strong><small>Report · Findings · version 1.0.0</small></span><button class="btn" type="button">Open at this passage</button></p>
+  </div></div>
+  <div><p class="pv-lab">A long quote</p>
+  <div class="pv-passage">
+    <blockquote class="pv-passage__quote">Across the quarter the share of discharges with a test still pending rose in every service line we track, and the rise was steepest where the length of stay is shortest: Oncology (24.8%) and Hospital Medicine (21.3%) lead, followed by Surgery, Cardiology and Neurology, while the laboratory turnaround for send-out panels kept growing from one month to the next, so that by September a clinician discharging a patient on a Friday could not expect the result before the following Wednesday.</blockquote>
+    <p class="pv-passage__source"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h5.5L12 5v8.5H4z"/><path d="M9 2.5V5.5h3M6 8.5h4M6 11h4"/></svg><span><strong>Laboratory Stewardship: Q3 2026 Executive Briefing</strong><small>Report · Findings · version 1.0.0</small></span><button class="btn" type="button">Open at this passage</button></p>
+  </div></div>
+</div>
+</body>
+</html>

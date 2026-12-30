@@ -1,0 +1,42 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-22T15:00:00Z"
+ },
+ "title": "Analysis \u00b7 proposal 2026-12-22",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1080,
+   "title": "Before, still: two options ticked, the page of the analysis at its top"
+  },
+  "Add-Chosen.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1080,
+   "title": "Add the 2 chosen, as a preview is added: the page goes to the place, the frame opens, each chosen option travels from the box and settles; the frame keeps turning while the Assistant adds them and folds into the mark when version 2 is drawn (motion, on a loop)"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Add-Chosen.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -300,
+   "kind": "title1",
+   "maxW": 2960,
+   "text": "Issue 778 \u00b7 adding the chosen options: what is seen while it works, and where the page ends"
+  }
+ },
+ "designSystems": []
+}

@@ -1,0 +1,146 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-09T12:00:00Z"
+ },
+ "title": "Playbooks · proposal 2026-12-09",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "attachments": {},
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1180,
+   "title": "P1 · About with a question still open: Publish is off and says why; Who can install it is this Organization",
+   "expand": "fill"
+  },
+  "About-Ready.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1100,
+   "title": "P2 · Every question answered: Publish is on",
+   "expand": "fill"
+  },
+  "Published.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1100,
+   "title": "P3 · After Publish: published and installed in one step; the conversation leaves the studio (no line under the composer)",
+   "expand": "fill"
+  },
+  "Publish-Failed.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 1180,
+   "title": "P4 · Publish fails: nothing is published, the draft stays, Try again",
+   "expand": "fill"
+  },
+  "Piece-Broken.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 1080,
+   "title": "P5 · A piece that no longer runs: said on the piece, Publish off until it is fixed by asking",
+   "expand": "fill"
+  },
+  "Playbooks-Draft.dc.html": {
+   "x": 0,
+   "y": 1600,
+   "w": 1440,
+   "h": 900,
+   "title": "D1 · Playbooks: the draft in the same list, marked Draft; Continue opens its conversation; New playbook is on",
+   "expand": "fill"
+  },
+  "Studio-Empty.dc.html": {
+   "x": 1520,
+   "y": 1600,
+   "w": 1440,
+   "h": 1000,
+   "title": "D2 · New playbook: a new conversation in the studio with only the Guide; the first analysis asked for becomes the first piece",
+   "expand": "fill"
+  },
+  "Discard.dc.html": {
+   "x": 0,
+   "y": 3020,
+   "w": 1440,
+   "h": 1100,
+   "title": "X1 · Discard is the bin at the top right of the studio, beside Close, in every view",
+   "expand": "fill"
+  },
+  "Discard-Confirm.dc.html": {
+   "x": 1520,
+   "y": 3020,
+   "w": 1440,
+   "h": 1100,
+   "title": "X2 · Pressed: the confirmation in place, under the header",
+   "expand": "fill"
+  },
+  "Source-Download.dc.html": {
+   "x": 0,
+   "y": 4540,
+   "w": 1440,
+   "h": 1000,
+   "title": "S1 · Source: Download gives the playbook as one file, with the same files a playbook in the repository has",
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "About-Ready.dc.html",
+  "Published.dc.html",
+  "Publish-Failed.dc.html",
+  "Piece-Broken.dc.html",
+  "Playbooks-Draft.dc.html",
+  "Studio-Empty.dc.html",
+  "Discard.dc.html",
+  "Discard-Confirm.dc.html",
+  "Source-Download.dc.html"
+ ],
+ "notes": {
+  "r0": {
+   "x": 0,
+   "y": -150,
+   "text": "Publish · for this Organization only, off while a question is open, published and installed in one step",
+   "kind": "title1",
+   "maxW": 4400
+  },
+  "r1": {
+   "x": 0,
+   "y": 1450,
+   "text": "Drafts · where a draft is found again, and a playbook started from nothing",
+   "kind": "title1",
+   "maxW": 4400
+  },
+  "r2": {
+   "x": 0,
+   "y": 2870,
+   "text": "Discard · a bin at the top right, confirmed in place",
+   "kind": "title1",
+   "maxW": 4400
+  },
+  "r3": {
+   "x": 0,
+   "y": 4390,
+   "text": "Source · Download, the way a playbook reaches the repository for now",
+   "kind": "title1",
+   "maxW": 4400
+  }
+ },
+ "designSystems": [
+  {
+   "artifact": "https://claude.ai/artifact/19o4VfMviVLUmAhnMyovqj",
+   "copiedAt": "2026-11-17T14:00:00Z",
+   "namespace": "titration",
+   "title": "Titration Design System",
+   "version": "1791485698-1fc9"
+  }
+ ]
+}

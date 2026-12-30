@@ -1,0 +1,24 @@
+<!-- @dsCard group="Status" height=170 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LifecycleBadge</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+</style>
+</head>
+<body>
+<div class="pv-col">
+  <div><p class="pv-lab">Analysis</p><div class="pv-row"><span class="tn-lifecycle tn-lifecycle--draft">Draft</span><span class="tn-lifecycle tn-lifecycle--validated">Validated</span><span class="tn-lifecycle tn-lifecycle--published">Published</span><span class="tn-lifecycle tn-lifecycle--hook">Hook-enabled</span><span class="tn-lifecycle tn-lifecycle--deprecated">Deprecated</span></div></div>
+  <div><p class="pv-lab">Report</p><div class="pv-row"><span class="tn-lifecycle tn-lifecycle--draft">Draft</span><span class="tn-lifecycle tn-lifecycle--in-review">In review</span><span class="tn-lifecycle tn-lifecycle--approved">Approved</span><span class="tn-lifecycle tn-lifecycle--published">Published</span><span class="tn-lifecycle tn-lifecycle--superseded">Superseded</span></div></div>
+</div>
+</body>
+</html>

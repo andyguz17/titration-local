@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Back to the first options</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/titration/tokens.css">
+<link rel="stylesheet" href="ds/titration/components/bundle.css">
+<link rel="stylesheet" href="conversation-first.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap');
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:15px}
+a{color:var(--accent-text)}a:hover{color:var(--text)}
+
+.pm-eyebrow{margin:0 0 6px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-text)}
+.pm-eyebrow span{font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted-text)}
+.pm-dots{display:flex;align-items:center;justify-content:center;gap:7px;margin:16px 0 2px}
+.pm-dots button{width:8px;height:8px;padding:0;border:0;border-radius:4px;background:color-mix(in srgb,var(--muted) 50%,transparent);cursor:pointer;transition:width .28s cubic-bezier(.3,.7,.3,1),background-color .28s}
+.pm-dots button:hover{background:var(--muted)}
+.pm-dots button.is-on{width:26px;background:var(--accent-strong)}
+.pm-tray{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:16px;padding:9px 10px;border-radius:var(--radius-small);background:var(--muted-soft);font-size:12px;color:var(--muted-text)}
+.pm-tray strong{font-weight:600;color:var(--text-strong);margin-right:2px}
+.pm-chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:11px;border:1px solid var(--surface-border);background:var(--bg-content);font-size:12px;color:var(--text)}
+.pm-chip .icon{width:10px;height:10px;color:var(--muted)}
+.pm-tray + .px-optsfoot{margin-top:10px;border-top:0;padding-top:0}
+.pm-set{display:flex;align-items:baseline;gap:8px;margin:22px 0 10px;font-size:12px;color:var(--muted-text)}
+.pm-set:first-of-type{margin-top:0}
+.pm-set strong{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-strong)}
+</style>
+</helmet>
+<div class="cv-app" style="min-height:1700px">
+  <nav class="cv-rail" aria-label="Menu">
+    <img class="cv-rail__logo" src="/_blob/359a7dbd0a19b1121abd5234679f727b" alt="Titration">
+    <button class="cv-rail__btn cv-rail__btn--new" aria-label="New conversation" title="New conversation"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
+    <button class="cv-rail__btn" aria-label="Search" title="Search"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg></button>
+    <button class="cv-rail__btn" aria-label="Library" title="Library"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h4v9h-4zM6.5 3.5h3.5v9H6.5zM10.6 4.4l2.9-.8 2 8.3-2.9.8z"/></svg></button>
+    <button class="cv-rail__btn" aria-label="Playbooks" title="Playbooks"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM11.25 9v4.5M9 11.25h4.5"/></svg></button>
+    <button class="cv-rail__btn" aria-label="Tasks" title="Tasks"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h11v11h-11z"/><path d="M5 8.2l2.2 2.2L11 6"/></svg></button>
+    <span class="cv-rail__sp"></span>
+    <button class="cv-rail__btn" aria-label="Expand menu" title="Expand menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v9h-11zM6 3.5v9"/></svg></button>
+  </nav>
+  <div class="cv-split">
+    <div class="topbar topbar--ask cv-top">
+      <h1 class="cv-bar__title">Tests pending at discharge</h1>
+      <div class="topbar__tools">
+        <a class="cv-bell" href="#" aria-label="2 new for you, opens Tasks" title="2 new for you"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 11V7.5a4 4 0 0 1 8 0V11l1.2 1.5H2.8zM6.7 14h2.6"/></svg><i>2</i></a>
+        <div class="theme-toggle" role="group" aria-label="Theme">
+          <button aria-pressed="true" aria-label="Light theme"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5V3M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg></button>
+          <button aria-pressed="false" aria-label="Dark theme"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 9.5A5 5 0 0 1 6.5 3.5a5 5 0 1 0 6 6z"/></svg></button>
+        </div>
+        <span class="topbar__avatar" role="img" aria-label="Maya Okafor">MO</span>
+      </div>
+    </div>
+    <main class="cv-main">
+      <div class="cv-col cv-thread">
+<div class="cv-said"><p>How are we doing on tests pending at discharge?</p></div>
+<p class="cv-work"><button aria-expanded="false"><img src="/_blob/359a7dbd0a19b1121abd5234679f727b" alt=""> Worked for 14 s <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></button></p>
+<p class="cv-text">In Q3, <strong>18.6% of discharges</strong> left with at least one test still pending, and the share is rising. Oncology is the highest service. The full analysis is on the right.</p>
+<div class="cv-art cv-art--on"><span class="cv-piece__ic cv-kind--a"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h11M4.5 11V7.5M8 11V4M11.5 11V8.5"/></svg></span><p class="cv-art__t">Tests pending at discharge, Q3 2026<span>Analysis · open on the right</span></p></div>
+<div class="cv-said" style="margin-top:22px"><p>Show me how the services compare</p></div>
+<p class="cv-work"><button aria-expanded="false"><img src="/_blob/359a7dbd0a19b1121abd5234679f727b" alt=""> Worked for 11 s <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></button></p>
+<p class="cv-text"><strong>Oncology is highest</strong> at 24.8%, and Obstetrics lowest at 6.4%. There are four good ways to show it, drawn in the analysis where they would go, with your data. <strong>Choose one or more</strong> and I add them.</p>
+<p class="cv-sys"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg> More options asked: “show how it changes over the weeks”</p>
+<p class="cv-work"><button aria-expanded="false"><img src="/_blob/359a7dbd0a19b1121abd5234679f727b" alt=""> Worked for 13 s <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></button></p>
+<p class="cv-text">Three more, all showing the weeks, and none repeats the first four. The fourth I cannot draw: your data does not say <strong>who ordered each test</strong>, so I did not make it up.</p>
+      </div>
+      <div class="cv-col cv-dock">
+        <div class="cv-composer cv-composer--small">
+          <label class="cv-sr" for="msg">Message to the Assistant</label>
+          <textarea class="cv-composer__input" id="msg" rows="1" placeholder="Or say which one you want in your own words"></textarea>
+          <div class="cv-composer__tools"><button class="cv-tool"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 7.5 8 12a3 3 0 0 1-4.2-4.2l5-5a2 2 0 0 1 2.8 2.8l-5 5a1 1 0 0 1-1.4-1.4L9.5 5"/></svg> Attach</button><span class="cv-composer__data"></span><button class="cv-send" aria-label="Send"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button></div>
+        </div>
+        <p class="cv-fine">An open question gets options to choose from. A precise one is done as asked.</p>
+      </div>
+    </main>
+    <section class="cv-artf" aria-label="Artifact">
+      <header class="cv-artf__head">
+        <span class="cv-piece__ic cv-kind--a"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h11M4.5 11V7.5M8 11V4M11.5 11V8.5"/></svg></span>
+        <h2 class="cv-artf__t">Tests pending at discharge, Q3 2026<span>Analysis · draft, not saved yet · from the playbook <a href="#">Tests Pending at Discharge</a></span></h2>
+        <div class="tn-segmented" role="group" aria-label="Show as"><button class="tn-segmented__opt" aria-pressed="true">Visual</button><button class="tn-segmented__opt" aria-pressed="false">Source</button></div><button class="cv-pill-btn cv-pill-btn--primary">Save to Library</button><button class="cv-round" aria-label="Export PDF" title="Export PDF"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M5 7.5l3 3 3-3M3 13.5h10"/></svg></button><button class="cv-round" aria-label="More" title="More"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h.01M8 8h.01M12.5 8h.01"/></svg></button><button class="cv-round" aria-label="Close" title="Close"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+      </header>
+      <div class="cv-runline" role="group" aria-label="Data"><span>Data as of 2026-10-06 04:12</span><span class="cv-runline__sp"></span><span class="cv-vsw"><button class="cv-vpill" aria-haspopup="menu" aria-expanded="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 13.5 5.5 8 8.5 2.5 5.5zM2.5 8.5 8 11.5l5.5-3"/></svg> <strong>Version 1</strong> <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></span><span class="cv-vnote">Made from the playbook Tests Pending at Discharge<i>Today 09:02</i></span></div>
+      <div class="cv-artf__bar" role="group" aria-label="What this shows"><button class="cv-tool"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v10h-11zM2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg> <strong>Q3 2026</strong> <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><button class="cv-tool"><strong>Both hospitals</strong> <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><button class="cv-tool"><strong>All services</strong> <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div>
+      <div class="cv-artf__body cv-page">
+        <h3 class="cv-page__h">Tests pending at discharge</h3>
+        <p class="cv-page__lede">Patients who left the hospital with at least one lab test still without a result. Jul 1 to Sep 30, 2026.</p>
+        <p class="cv-text">In Q3, <strong>18.6% of discharges</strong> left with at least one test still pending.</p>
+        <div class="cv-nums">
+          <div class="cv-num"><span class="cv-num__label">Discharges with a pending test</span><span class="cv-num__value">18.6<small>%</small></span><span class="cv-num__sub">2,134 of 11,482</span></div>
+          <div class="cv-num"><span class="cv-num__label">Pending tests</span><span class="cv-num__value">3,917</span><span class="cv-num__sub">across both hospitals</span></div>
+          <div class="cv-num"><span class="cv-num__label">Median time to result</span><span class="cv-num__value">31.4<small>h</small></span><span class="cv-num__sub">after discharge</span></div>
+          <div class="cv-num"><span class="cv-num__label">Never resulted</span><span class="cv-num__value">10.5<small>%</small></span><span class="cv-num__sub">412 tests</span></div>
+        </div>
+        <p class="cv-text">The share <strong>rose through the quarter</strong>, from 17.2% to 19.9%, with a dip in week 9.</p>
+        <figure class="cv-fig">
+          <figcaption class="cv-fig__label">Share of discharges with a pending test, by week</figcaption>
+          <svg class="cv-chart" viewBox="0 0 708 152" role="img" aria-label="Weekly share, from 17.2% in week 1 to 19.9% in week 13, with a dip in week 9">
+            <defs><linearGradient id="cvfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--series-1);stop-opacity:.28"/><stop offset="1" style="stop-color:var(--series-1);stop-opacity:0"/></linearGradient></defs>
+            <path class="g" d="M36 124H700M36 84H700M36 44H700"/><text x="0" y="128">16%</text><text x="0" y="88">18%</text><text x="0" y="48">20%</text>
+            <path class="a" fill="url(#cvfill)" d="M48 100C57.4 98.9 81.3 94.7 100 94C118.7 93.3 133.3 97.4 152 96C170.7 94.6 185.3 88.5 204 86C222.7 83.5 237.3 83.8 256 82C274.7 80.2 289.3 77.8 308 76C326.7 74.2 341.3 73.8 360 72C378.7 70.2 393.3 63.1 412 66C430.7 68.9 445.3 87.6 464 88C482.7 88.4 497.3 73.0 516 68C534.7 63.0 549.3 62.9 568 60C586.7 57.1 601.3 54.5 620 52C638.7 49.5 662.6 47.1 672 46L672 124L48 124Z"/>
+            <path class="l" d="M48 100C57.4 98.9 81.3 94.7 100 94C118.7 93.3 133.3 97.4 152 96C170.7 94.6 185.3 88.5 204 86C222.7 83.5 237.3 83.8 256 82C274.7 80.2 289.3 77.8 308 76C326.7 74.2 341.3 73.8 360 72C378.7 70.2 393.3 63.1 412 66C430.7 68.9 445.3 87.6 464 88C482.7 88.4 497.3 73.0 516 68C534.7 63.0 549.3 62.9 568 60C586.7 57.1 601.3 54.5 620 52C638.7 49.5 662.6 47.1 672 46"/>
+            <circle class="d" cx="48" cy="100" r="4"/><circle class="d" cx="464" cy="88" r="4"/><circle class="d" cx="672" cy="46" r="4"/>
+            <text class="v" x="48" y="89" text-anchor="middle">17.2%</text><text class="v" x="672" y="35" text-anchor="middle">19.9%</text>
+            <text x="48" y="146" text-anchor="middle">Wk 1</text><text x="464" y="146" text-anchor="middle">Wk 9</text><text x="672" y="146" text-anchor="middle">Wk 13</text>
+          </svg>
+        </figure>
+        <section class="px-choose" aria-label="A choice for you"><p class="px-proposed__h"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg> The Assistant is waiting for your choice · not in the analysis yet</p><p class="pm-eyebrow">Options 1 of 2 <span>· the first ones</span></p><h3 class="px-optsh">How should the analysis show the services?</h3><p class="px-optsl">Four ways to show the share of discharges with a pending test, by service. Tick the ones you want: they go here.</p><div class="px-opts" role="group" aria-label="First options"><label class="px-card is-on"><span class="px-card__h"><input type="checkbox" checked><span><strong>Bars, highest first</strong><small>Best to rank the services</small></span></span><svg class="px-mini" viewBox="0 0 320 150" role="img" aria-label="Bars by service, Oncology highest at 24.8%"><text x="0" y="16">Oncology</text><rect x="96" y="6" width="184" height="12" rx="2" style="fill:var(--series-1)"/><text class="v" x="286" y="16">24.8%</text><text x="0" y="36">Hospital Medicine</text><rect x="96" y="26" width="158" height="12" rx="2" style="fill:var(--series-1)"/><text class="v" x="260" y="36">21.3%</text><text x="0" y="56">Cardiology</text><rect x="96" y="46" width="132" height="12" rx="2" style="fill:var(--series-1)"/><text class="v" x="234" y="56">17.9%</text><text x="0" y="76">Surgery</text><rect x="96" y="66" width="104" height="12" rx="2" style="fill:var(--series-1)"/><text class="v" x="206" y="76">14.1%</text><text x="0" y="96">Pediatrics</text><rect x="96" y="86" width="93" height="12" rx="2" style="fill:var(--series-1)"/><text class="v" x="195" y="96">12.6%</text><text x="0" y="116">Emergency</text><rect x="96" y="106" width="68" height="12" rx="2" style="fill:var(--series-1)"/><text class="v" x="170" y="116">9.2%</text><text x="0" y="136">Obstetrics</text><rect x="96" y="126" width="47" height="12" rx="2" style="fill:var(--series-1)"/><text class="v" x="149" y="136">6.4%</text></svg></label><label class="px-card"><span class="px-card__h"><input type="checkbox"><span><strong>Columns</strong><small>Best on a slide</small></span></span><svg class="px-mini" viewBox="0 0 320 150" role="img" aria-label="Columns by service"><path d="M8 120H312" style="stroke:var(--surface-border);stroke-width:1;fill:none"/><rect x="18" y="16" width="26" height="104" rx="2" style="fill:var(--series-1)"/><text class="v" x="31" y="11" text-anchor="middle">24.8</text><text x="31" y="134" text-anchor="middle">Onc</text><rect x="61" y="31" width="26" height="89" rx="2" style="fill:var(--series-1)"/><text class="v" x="74" y="26" text-anchor="middle">21.3</text><text x="74" y="134" text-anchor="middle">Hosp</text><rect x="104" y="45" width="26" height="75" rx="2" style="fill:var(--series-1)"/><text class="v" x="117" y="40" text-anchor="middle">17.9</text><text x="117" y="134" text-anchor="middle">Card</text><rect x="147" y="61" width="26" height="59" rx="2" style="fill:var(--series-1)"/><text class="v" x="160" y="56" text-anchor="middle">14.1</text><text x="160" y="134" text-anchor="middle">Surg</text><rect x="190" y="67" width="26" height="53" rx="2" style="fill:var(--series-1)"/><text class="v" x="203" y="62" text-anchor="middle">12.6</text><text x="203" y="134" text-anchor="middle">Peds</text><rect x="233" y="81" width="26" height="39" rx="2" style="fill:var(--series-1)"/><text class="v" x="246" y="76" text-anchor="middle">9.2</text><text x="246" y="134" text-anchor="middle">ED</text><rect x="276" y="93" width="26" height="27" rx="2" style="fill:var(--series-1)"/><text class="v" x="289" y="88" text-anchor="middle">6.4</text><text x="289" y="134" text-anchor="middle">Obs</text></svg></label><label class="px-card is-on"><span class="px-card__h"><input type="checkbox" checked><span><strong>Against the hospital share</strong><small>Best to see who is above 18.6%</small></span></span><svg class="px-mini" viewBox="0 0 320 158" role="img" aria-label="Each service against the hospital share of 18.6%"><path d="M190 2V146" style="stroke:var(--surface-border);stroke-width:1;fill:none"/><text x="190" y="149" text-anchor="middle">18.6% hospital</text><text x="0" y="14">Oncology</text><rect x="190" y="4" width="50" height="12" rx="2" style="fill:var(--series-2)"/><text class="v" x="245" y="14" text-anchor="start">+6.2</text><text x="0" y="33">Hospital Medicine</text><rect x="190" y="23" width="22" height="12" rx="2" style="fill:var(--series-2)"/><text class="v" x="217" y="33" text-anchor="start">+2.7</text><text x="0" y="52">Cardiology</text><rect x="184" y="42" width="6" height="12" rx="2" style="fill:var(--series-1)"/><text class="v" x="179" y="52" text-anchor="end">-0.7</text><text x="0" y="71">Surgery</text><rect x="154" y="61" width="36" height="12" rx="2" style="fill:var(--series-1)"/><text class="v" x="149" y="71" text-anchor="end">-4.5</text><text x="0" y="90">Pediatrics</text><rect x="142" y="80" width="48" height="12" rx="2" style="fill:var(--series-1)"/><text class="v" x="137" y="90" text-anchor="end">-6.0</text><text x="0" y="109">Emergency</text><rect x="115" y="99" width="75" height="12" rx="2" style="fill:var(--series-1)"/><text class="v" x="110" y="109" text-anchor="end">-9.4</text><text x="0" y="128">Obstetrics</text><rect x="92" y="118" width="98" height="12" rx="2" style="fill:var(--series-1)"/><text class="v" x="87" y="128" text-anchor="end">-12.2</text></svg></label><label class="px-card"><span class="px-card__h"><input type="checkbox"><span><strong>Table with bars</strong><small>Best when the exact numbers matter</small></span></span><table class="cv-table"><thead><tr><th>Service</th><th></th><th class="n">Share</th></tr></thead><tbody><tr><td>Oncology</td><td class="cv-barcell"><i style="width:99%"></i></td><td class="n">24.8%</td></tr><tr><td>Hospital Medicine</td><td class="cv-barcell"><i style="width:85%"></i></td><td class="n">21.3%</td></tr><tr><td>Cardiology</td><td class="cv-barcell"><i style="width:72%"></i></td><td class="n">17.9%</td></tr><tr><td>Surgery</td><td class="cv-barcell"><i style="width:56%"></i></td><td class="n">14.1%</td></tr><tr><td>Pediatrics</td><td class="cv-barcell"><i style="width:50%"></i></td><td class="n">12.6%</td></tr></tbody></table></label></div><p class="pm-dots"><button aria-label="First options" class="is-on" aria-current="true"></button><button aria-label="More options, over the weeks"></button></p><p class="pm-tray"><strong>3 chosen</strong><span class="pm-chip">Bars, highest first <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span><span class="pm-chip">Against the hospital share <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span><span class="pm-chip">Heat map by week <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></p><div class="px-optsfoot"><span>Drawn with your data. Hover a chart to read its values.</span><button class="cv-pill-btn">Cancel</button><button class="cv-pill-btn">Add these 4</button><button class="cv-pill-btn cv-pill-btn--primary">Add the 3 chosen</button></div><div class="px-more"><input type="text" aria-label="What other options to show" placeholder="None of these? Say what to try: other kinds of chart, other colours, another grouping" value="show how it changes over the weeks"><button class="cv-pill-btn"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg> More options</button></div></section><p class="cv-text"><strong>Blood culture</strong> is the test most often still pending when the patient leaves.</p>
+        <figure class="cv-fig" style="margin-bottom:0">
+          <figcaption class="cv-fig__label">Tests most often pending at discharge</figcaption>
+          <table class="cv-table">
+            <thead><tr><th>Test</th><th class="n">Pending</th></tr></thead>
+            <tbody>
+              <tr><td>Blood culture</td><td class="n">612</td></tr>
+              <tr><td>Vitamin D 25-OH<span class="tag tag--muted">Send-out</span></td><td class="n">388</td></tr>
+              <tr><td>HbA1c</td><td class="n">301</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

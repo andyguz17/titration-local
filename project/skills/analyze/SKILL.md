@@ -17,6 +17,8 @@ Read `.claude/workflow/README.md` once. Templates are in `.claude/workflow/templ
 - Restate the request in two sentences, in the person's language, and propose a slug (`kebab-case`, no dates). Check `.claude/workflow/features/` for an existing folder on the same topic; if one exists, ask whether to extend it or start a new one. If the request names a module and `docs/modules/<NN-module>/` has no brief for it, say that `/extract-features` runs first for modules with more than one feature.
 - Say what you are about to explore and why. Do not ask questions yet.
 
+**Explain the feature first, for dummies** (2026-12-14). Before the first question, once the exploration is back, tell the person what the feature is about as to someone who has never seen the product: what the person does today, what they will be able to do after, with one everyday example from the product. Ten lines at most, no mechanism words, no file names. Then say how many questions are coming and start.
+
 ## 2. Explore (delegate, never read code yourself)
 
 Launch Explore subagents in parallel, each with a narrow question and "return paths with a one-line summary each, no file contents":
@@ -36,6 +38,8 @@ The goal is zero gaps when the implementer starts and zero judgement calls left 
 3. Ask one question. Wait for the answer. Record it.
 
 Do not ask what the repo already answers: a brief, an ADR or a rule decides it; state it as a given instead. Do not ask implementation details the implementer can settle from the repo skill. Do ask about: scope edges, what the person sees in every state (empty, loading, error, permission denied), copy and vocabulary (AGENTS.md rule 9), organization scoping and permissions, persistence and contracts, what gets logged, compatibility with existing consumers, how a non-coder will verify it, and what is explicitly out. If a question is a real architecture trade-off the person cannot settle, offer `/council` and record its verdict as the answer.
+
+**Few questions, easy ones** (2026-12-14). Ask only what is really worth the person's decision: something they would notice in the product and that logic, the boards or the existing behaviour cannot settle. Everything else you settle yourself and report in one closing list ("settled by logic: N", one line each), with a pending row where the board does not draw it. Each question is short: a two or three line example of what the person sees, the options as what they would see in each, the recommendation. No walls of text, no mechanism, no more than one screen. If a question needs a long explanation, it is the wrong question: simplify it or settle it.
 
 Stop when you can write every validation step without guessing. Say so.
 
@@ -60,15 +64,14 @@ git worktree add "<root>/.claude/worktrees/<slug>" -b feat/<slug> origin/main
 pnpm install --frozen-lockfile                      # run with cwd = the new worktree; it does not share node_modules
 ```
 
-**Take the feature in the roadmap** (rule, 2026-11-23; `ROADMAP.md`, "How this document is kept": taking a feature is a pull request of its own). Only when the request is a feature brief under `docs/modules/`. Read the feature's row in `origin/main`:
+**Take the feature on the board** (AGENTS.md rule 21; `ROADMAP.md`, "How this document is kept": taking a feature does not touch the roadmap). Only when the request is a feature brief under `docs/modules/`. Read the feature's row in `origin/main` and its card on the board:
 
 ```sh
 git show origin/main:ROADMAP.md | grep -F '[`<slug>`]'
 ```
 
-- `🔨 In progress` with the person's GitHub name: already taken, go on.
-- `🟢 Available`: take it. In a throwaway worktree on `docs/take-<slug>` from `origin/main` (never on `main`, never on `feat/<slug>`: that branch lands only when the feature ships) set the row to `🔨 In progress` with the person's GitHub name, move its node from the `available` to the `progress` class line of the tree, adjust the counts of the opening paragraphs, commit `docs(roadmap): take <slug>`, push, `gh pr create`, remove the throwaway worktree. One line to the person with the URL (the merge is theirs) and move the feature's card on the board to In progress (the `gh project item-edit` recipe is in `/close-issue` step 5, with the option named "In progress"). Then go on; do not wait for the merge.
-- `🔒 Blocked`, taken by someone else, or no row at all: stop and ask the person. A feature with no row is not built ("Nothing is built that is not here").
+- `🟢 Ready` and the card free, or already carrying the person's GitHub name: take it. Put the person on the card and move it to In progress (the `gh project item-edit` recipe is in `/close-issue` step 5, with the option named "In progress"; commands in `docs/working-on-a-feature.md`). No pull request and no edit of `ROADMAP.md`: the roadmap moves once, in the feature's own pull request, which marks the feature Shipped and turns Ready every feature whose needs are then all shipped (the committer does it in mode pr and `/execute` checks it), so the merge itself unblocks what depends on it.
+- `🔒 Blocked`, the card taken by someone else, or no row at all: stop and ask the person. A feature with no row is not built ("Nothing is built that is not here").
 
 Do not enter the worktree yourself; `/execute` does. If `pnpm install` is red, tell the person and stop; the folder is still written in step 6 so nothing is lost.
 

@@ -1,0 +1,29 @@
+{
+  "feature": "layered-chart-real-size",
+  "title": "The chart of how the context grew keeps its size at any width",
+  "branch": "fix/layered-chart-real-size",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/layered-chart-real-size",
+  "slot": 2,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/782",
+  "closed": "2026-12-22",
+  "created": "2026-12-22",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-chart-keeps-its-size",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-draw-at-real-width",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "352b08ff7"
+        }
+      ]
+    }
+  ]
+}

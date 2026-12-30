@@ -1,0 +1,31 @@
+<!-- @dsCard group="Inputs" height=330 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Field</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+</style>
+</head>
+<body>
+<div class="pv-grid2">
+  <div>
+    <div class="field"><label class="field__label" for="f1">Analysis name</label><input class="field__input" id="f1" value="Tests Pending at Discharge"><span class="field__hint">Shown in libraries and reports.</span></div>
+    <div class="field"><label class="field__label" for="f2">Service line</label><select class="field__input" id="f2"><option>Hospital Medicine</option><option>Oncology</option></select></div>
+    <div class="field"><label class="field__label" for="f3">Period start</label><input class="field__input" id="f3" value="2026-13-01" aria-invalid="true"><span class="field__hint field__hint--error">Use a date such as 2026-07-01.</span></div>
+  </div>
+  <div>
+    <div class="field"><label class="field__label" for="f4">Reviewer comment</label><textarea class="field__input" id="f4">Confirm the send-out definition with the lab director.</textarea></div>
+    <div class="field"><label class="field__label" for="f5">Provider scope</label><input class="field__input" id="f5" value="De-identified" disabled><span class="field__hint">Your role cannot see provider names.</span></div>
+  </div>
+</div>
+</body>
+</html>

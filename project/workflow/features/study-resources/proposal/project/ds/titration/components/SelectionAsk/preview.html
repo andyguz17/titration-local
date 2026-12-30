@@ -1,0 +1,38 @@
+<!-- @dsCard group="Assistant" height=278 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SelectionAsk</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+  .pv-host { position: relative; padding-bottom: 44px; }
+  .pv-ask { left: 200px; top: 92px; }
+</style>
+</head>
+<body>
+<div class="pv-col">
+  <div>
+    <p class="pv-lab">Text selected</p>
+    <div class="pv-host">
+      <p class="pv-prose">The pending rate rose from 17.2% to 19.9% over the quarter, with a dip in week 9 (holiday week). <span class="tn-selection">Oncology (24.8%) and Hospital Medicine (21.3%) sit above the organization average of 18.6%, and both rose in September as send-out orders on the day of discharge increased.</span> Emergency stays lowest at 9.2% because most of its discharges are observation stays.</p>
+      <button class="tn-sel-ask pv-ask"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg> Ask <span class="tn-kbd">⌘I</span></button>
+    </div>
+  </div>
+  <div>
+    <p class="pv-lab">Chat marker on the block: rest and on</p>
+    <div class="pv-row">
+      <button class="tn-chats" aria-label="2 assistant chats"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg> 2</button>
+      <button class="tn-chats tn-chats--on" aria-label="2 assistant chats, open"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg> 2</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

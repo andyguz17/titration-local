@@ -1,0 +1,32 @@
+<!-- @dsCard group="Workbook" height=536 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ClinicalDraft</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+</style>
+</head>
+<body>
+<div class="pv-col" style="gap: 28px">
+  <div style="max-width: 320px"><p class="pv-lab">In the editor list</p><div class="tn-items"><button class="tn-item tn-item--clinical" aria-current="true"><span class="tn-item__lead">1</span><span class="tn-item__kind">Commentary</span><span class="tn-item__side"></span><span class="tn-item__title">Why pending tests at discharge matter</span><span class="tn-item__meta">Clinical draft &middot; needs review</span></button>
+<button class="tn-item"><span class="tn-item__lead">2</span><span class="tn-item__kind">Query</span><span class="tn-item__side"></span><span class="tn-item__title">Pending tests in the period</span><span class="tn-item__meta">3,917 rows &middot; 0.8 s</span></button></div></div>
+  <div><p class="pv-lab">In the detail, as the reviewer</p><div class="tn-detail" style="max-width: 640px">
+  <div class="tn-detail__head"><div><p class="tn-label">1 &middot; Commentary <span class="tag tag--warn">Clinical draft &middot; needs review</span></p><h2 class="tn-detail__title">Why pending tests at discharge matter</h2></div></div>
+  <article class="tn-block"><div class="tn-block__body tn-prose tn-draft-text">
+    <p>A test is pending at discharge when it was ordered during the stay and has no final result at the moment the patient leaves. Northgate Health counts each discharge once, however many tests are pending, and reports both the share of discharges affected and the number of tests.</p>
+    <p>Pending results are a recognised safety exposure: an actionable result that arrives after discharge needs a named owner within 48 hours, as the discharge checklist policy requires.</p>
+  </div></article>
+  <div class="tn-clinical"><span><span class="tn-agent"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg> Drafted by the assistant</span> from Discharge checklist policy.pdf &middot; accepted by Maya Okafor &middot; 2026-10-07</span><span class="tn-btns"><button class="btn">Request changes</button><button class="btn btn--primary"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg> Approve</button></span></div>
+</div></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!-- @dsCard group="Data" height=314 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SourceLine</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+</style>
+</head>
+<body>
+<div class="pv-col" style="max-width: 640px; gap: 28px">
+  <div><p class="pv-lab">Under a result</p>
+  <div class="table-wrap"><table class="data-table tn-block__table"><thead><tr><th>Service line</th><th class="n">Discharges</th><th class="n">Pending rate</th></tr></thead><tbody>
+    <tr><td>Hospital Medicine</td><td class="n">3,310</td><td class="n">21.3%</td></tr>
+    <tr><td>Oncology</td><td class="n">1,150</td><td class="n">24.8%</td></tr></tbody></table></div>
+  <div class="tn-source"><span>Output <code>by_service_line</code></span><span>Run <code>run_01JA7Q…</code> &middot; v1.3.0 &middot; data as of 2026-10-06 04:12</span></div></div>
+  <div><p class="pv-lab">End of an answer</p>
+  <div class="tn-turn"><p class="tn-turn__q">Which service line has the highest pending rate?</p>
+  <div class="tn-turn__a"><p>Oncology, at 24.8% of discharges, 6.2 points above the organization average of 18.6%.</p></div>
+  <p class="tn-turn__src">From <a href="#">run_01JA7Q…</a> &middot; de-identified sample &middot; data as of 2026-10-06 04:12</p></div></div>
+</div>
+</body>
+</html>

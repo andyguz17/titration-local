@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A playbook made here, on Playbooks</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/titration/tokens.css">
+<link rel="stylesheet" href="ds/titration/components/bundle.css">
+<link rel="stylesheet" href="conversation-first.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap');
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:15px}
+a{color:var(--accent-text)}a:hover{color:var(--text)}
+</style>
+</helmet>
+<div class="cv-app" style="min-height:900px">
+  <aside class="sidebar sidebar--static cv-side" aria-label="Menu">
+    <a class="brand" href="#"><img class="brand__logo" src="/_blob/a4661b092cfe33e06afb1efa000979d6" alt=""><span class="brand__text"><span class="brand__name">Titration</span><span class="brand__org">Northgate Health</span></span></a>
+    <button class="cv-new"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg> New conversation <span class="cv-kbd">Ctrl N</span></button>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><span class="nav-item__label">Search</span></a>
+      <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h4v9h-4zM6.5 3.5h3.5v9H6.5zM10.6 4.4l2.9-.8 2 8.3-2.9.8z"/></svg><span class="nav-item__label">Library</span></a>
+      <a class="nav-item nav-item--on" aria-current="page" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM11.25 9v4.5M9 11.25h4.5"/></svg><span class="nav-item__label">Playbooks</span></a>
+      <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h11v11h-11z"/><path d="M5 8.2l2.2 2.2L11 6"/></svg><span class="nav-item__label">Tasks</span></a>
+      <p class="nav__section cv-navsec">Recent <a href="#">See all</a></p>
+      <a class="cv-recent" href="#">Oncology send-out tests</a>
+      <a class="cv-recent" href="#">Draft of the Q3 executive briefing</a>
+      <a class="cv-recent" href="#">Blood cultures still pending at discharge</a>
+      <a class="cv-recent" href="#">Repeat HbA1c inside 90 days</a>
+      <a class="cv-recent" href="#">Is the Riverside feed complete?</a>
+    </nav>
+    <div class="sidebar__foot">
+      <nav class="nav" aria-label="Setup">
+        <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg><span class="nav-item__label">Data</span></a>
+        <a class="nav-item" href="#"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2"/><path d="M8 2v1.5M8 12.5V14M2 8h1.5M12.5 8H14M3.8 3.8l1 1M11.2 11.2l1 1M12.2 3.8l-1 1M4.8 11.2l-1 1"/></svg><span class="nav-item__label">Admin</span></a>
+      </nav>
+      <hr class="divider cv-collapse__rule">
+      <button class="nav-item cv-collapse" aria-expanded="true" title="Collapse menu · Ctrl B"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v9h-11zM6 3.5v9"/></svg><span class="nav-item__label">Collapse menu</span></button>
+    </div>
+  </aside>
+  <main class="cv-main">
+    <div class="topbar cv-top">
+      <div class="topbar__tools">
+        <a class="cv-bell" href="#" aria-label="2 new for you, opens Tasks" title="2 new for you"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 11V7.5a4 4 0 0 1 8 0V11l1.2 1.5H2.8zM6.7 14h2.6"/></svg><i>2</i></a>
+        <div class="theme-toggle" role="group" aria-label="Theme">
+          <button aria-pressed="true" aria-label="Light theme"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5V3M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg></button>
+          <button aria-pressed="false" aria-label="Dark theme"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 9.5A5 5 0 0 1 6.5 3.5a5 5 0 1 0 6 6z"/></svg></button>
+        </div>
+        <span class="topbar__avatar" role="img" aria-label="Maya Okafor">MO</span>
+      </div>
+    </div>
+    <div class="cv-content cv-content--ld">
+      <div class="cv-pagehead"><div><h1 class="page-head__title">Playbooks</h1><p class="page-head__lede">Ready-made analyses and reports on one topic, built with clinical experts. The Assistant uses the ones you install whenever a question fits.</p></div><button class="cv-pill-btn"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg> New playbook</button></div>
+      <div class="cv-ld">
+        <div class="cv-ld__list">
+          <div class="tn-segmented" role="group" aria-label="Show"><button class="tn-segmented__opt" aria-pressed="true">All<span class="tn-segmented__count">6</span></button><button class="tn-segmented__opt" aria-pressed="false">Installed<span class="tn-segmented__count">3</span></button><button class="tn-segmented__opt" aria-pressed="false">Available<span class="tn-segmented__count">3</span></button><button class="tn-segmented__opt" aria-pressed="false">Drafts<span class="tn-segmented__count">0</span></button></div>
+          <label class="cv-search"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><span class="cv-sr">Search playbooks</span><input type="search" placeholder="Search playbooks"></label>
+          <div class="cv-list">
+            <button class="cv-list__item"><span><strong>Tests Pending at Discharge</strong><small>Patient safety · 2 analyses · 1 report</small></span><span class="tag tag--ok">Installed</span></button>
+            <button class="cv-list__item"><span><strong>Minimum Retest Interval</strong><small>Test utilisation · 1 analysis</small></span><span class="tag tag--ok">Installed</span></button>
+            <button class="cv-list__item"><span><strong>Blood Culture Contamination</strong><small>Quality · 1 analysis · 1 report</small></span><span class="tag tag--warn">1 thing missing</span></button>
+            <button class="cv-list__item is-on" aria-current="true"><span><strong>Send-out Test Utilisation</strong><small>Test utilisation · 1 analysis</small></span><span class="tag tag--ok">Installed</span></button>
+            <button class="cv-list__item"><span><strong>Critical Result Notification</strong><small>Patient safety · 1 analysis · 1 report</small></span><span class="tag tag--muted">Ready to install</span></button>
+            <button class="cv-list__item"><span><strong>Quarterly Stewardship Briefing</strong><small>Reporting · 1 report</small></span><span class="tag tag--muted">Ready to install</span></button>
+          </div>
+        </div>
+        <div class="cv-ld__detail">
+          <div class="cv-detailhead">
+            <span class="cv-piece__ic"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM11.25 9v4.5M9 11.25h4.5"/></svg></span>
+            <div><h2>Send-out Test Utilisation</h2><p>Made at Northgate Health · v1.1.0 · Test utilisation</p></div>
+            <span class="cv-saved"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg> Installed</span><button class="cv-pill-btn cv-pill-btn--primary">Open in the studio</button>
+            <button class="cv-pill-btn">Remove</button>
+          </div>
+          <p class="cv-text">Shows which tests are sent to outside labs, how long they take to come back and where the volume comes from.</p>
+          <section class="cv-sect"><h3 class="cv-sect__label">Try it now</h3>
+            <button class="cv-ask cv-ask--line"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg> Which tests do we send out the most?</button>
+            <button class="cv-ask cv-ask--line"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg> How long do send-out tests take to come back?</button>
+            <button class="cv-ask cv-ask--line"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg> Which services order the most send-out tests?</button>
+          </section>
+          <section class="cv-sect"><h3 class="cv-sect__label">What is inside</h3>
+            <p class="cv-line cv-line--piece"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h11M4.5 11V7.5M8 11V4M11.5 11V8.5"/></svg> <span><strong>Send-out test utilisation</strong><small>Analysis · volume, turnaround and who orders, for a period you choose</small></span></p>
+            <p class="cv-line cv-line--piece"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg> <span><strong>Guide for the Assistant</strong><small>Which tests count as send-outs and how turnaround is measured</small></span></p>
+          </section>
+          <section class="cv-sect"><h3 class="cv-sect__label">What it needs from your data <span class="is-ok">4 of 4 available</span></h3>
+            <div class="cv-req cv-req--ok"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><p><strong>Lab orders and results</strong><span>Available</span></p></div>
+            <div class="cv-req cv-req--ok"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><p><strong>Which lab performed each test</strong><span>Available</span></p></div>
+            <div class="cv-req cv-req--ok"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><p><strong>When each sample was collected and resulted</strong><span>Available</span></p></div>
+            <div class="cv-req cv-req--ok"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg><p><strong>The service that ordered each test</strong><span>Available</span></p></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

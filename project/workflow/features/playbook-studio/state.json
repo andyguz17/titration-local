@@ -1,0 +1,219 @@
+{
+  "feature": "playbook-studio",
+  "title": "The studio: make a playbook",
+  "branch": "feat/playbook-studio",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/playbook-studio",
+  "slot": 6,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/554",
+  "closed": "2026-12-09",
+  "created": "2026-12-09",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-design-to-repo",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-boards-brief-pending",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "a997965b"
+        }
+      ]
+    },
+    {
+      "id": "02-studio-and-draft",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-draft-store",
+          "size": "L",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "902c4ac2"
+        },
+        {
+          "id": "02-assistant-tools-and-context",
+          "size": "M",
+          "depends_on": [
+            "02-studio-and-draft/01-draft-store"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "370f90b7"
+        },
+        {
+          "id": "03-studio-mode-in-conversation",
+          "size": "M",
+          "depends_on": [
+            "02-studio-and-draft/01-draft-store"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "b657c77d"
+        },
+        {
+          "id": "04-drafts-in-playbooks",
+          "size": "M",
+          "depends_on": [
+            "02-studio-and-draft/01-draft-store"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "2045613c"
+        },
+        {
+          "id": "05-discard",
+          "size": "S",
+          "depends_on": [
+            "02-studio-and-draft/03-studio-mode-in-conversation"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "4b984210"
+        }
+      ]
+    },
+    {
+      "id": "03-pieces",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-piece-strip-ui",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "ce2686eb"
+        },
+        {
+          "id": "02-analysis-as-piece",
+          "size": "M",
+          "depends_on": [
+            "02-studio-and-draft/02-assistant-tools-and-context",
+            "03-pieces/01-piece-strip-ui"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "e1c01eeb"
+        },
+        {
+          "id": "03-report-as-piece",
+          "size": "L",
+          "depends_on": [
+            "03-pieces/02-analysis-as-piece"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "13cbac9f"
+        }
+      ]
+    },
+    {
+      "id": "04-guide-and-source",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-guide-parts-ui",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "063ec78e"
+        },
+        {
+          "id": "02-guide-store-and-tools",
+          "size": "L",
+          "depends_on": [
+            "03-pieces/02-analysis-as-piece"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "e8dd0682"
+        },
+        {
+          "id": "03-guide-view",
+          "size": "M",
+          "depends_on": [
+            "04-guide-and-source/01-guide-parts-ui",
+            "04-guide-and-source/02-guide-store-and-tools"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "56665253"
+        },
+        {
+          "id": "04-working-notes-source-download",
+          "size": "M",
+          "depends_on": [
+            "04-guide-and-source/02-guide-store-and-tools"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "ebf67b4f"
+        }
+      ]
+    },
+    {
+      "id": "05-about-and-publish",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-derived-requirements",
+          "size": "M",
+          "depends_on": [
+            "03-pieces/03-report-as-piece"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "085ee7e6"
+        },
+        {
+          "id": "02-about-view",
+          "size": "M",
+          "depends_on": [
+            "05-about-and-publish/01-derived-requirements"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "ea202cd4"
+        },
+        {
+          "id": "03-publish-and-install",
+          "size": "L",
+          "depends_on": [
+            "04-guide-and-source/02-guide-store-and-tools",
+            "05-about-and-publish/01-derived-requirements"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "01eeb9ac"
+        }
+      ]
+    }
+  ]
+}

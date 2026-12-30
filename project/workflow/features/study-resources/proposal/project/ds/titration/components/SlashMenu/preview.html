@@ -1,0 +1,67 @@
+<!-- @dsCard group="Assistant" height=833 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SlashMenu</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+  .pv-w { width: 460px; }
+  .pv-stage { position: relative; height: 560px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .pv-end { margin-left: auto; }
+  .tn-composer { padding-left: 0; padding-right: 0; }
+  .tn-slash { left: 0; right: 0; }
+  .pv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+</style>
+</head>
+<body>
+<div class="pv-col pv-w">
+  <div>
+    <p class="pv-lab">Typing /</p>
+    <div class="pv-stage">
+    <div class="tn-composer">
+      <div class="tn-slash" role="listbox" aria-label="Commands">
+        <p class="tn-slash__group">Answers here</p>
+        <button class="tn-slash__row" role="option" aria-selected="true"><span class="tn-slash__cmd">/explain</span><span class="tn-slash__desc">Explain the selected block, number or run</span></button>
+        <button class="tn-slash__row" role="option" aria-selected="false"><span class="tn-slash__cmd">/why</span><span class="tn-slash__desc">Why a number changed between two runs</span></button>
+        <button class="tn-slash__row" role="option" aria-selected="false"><span class="tn-slash__cmd">/compare</span><span class="tn-slash__desc">Compare two runs or two periods</span></button>
+        <p class="tn-slash__group">Proposes in the chat</p>
+        <button class="tn-slash__row" role="option" aria-selected="false"><span class="tn-slash__cmd">/edit</span><span class="tn-slash__desc">Change the selected block</span></button>
+        <button class="tn-slash__row" role="option" aria-selected="false"><span class="tn-slash__cmd">/add</span><span class="tn-slash__desc">Add a block below the selection</span></button>
+        <button class="tn-slash__row" role="option" aria-selected="false"><span class="tn-slash__cmd">/draft</span><span class="tn-slash__desc">Draft commentary or a report section</span></button>
+        <p class="tn-slash__group">Does now</p>
+        <button class="tn-slash__row" role="option" aria-selected="false"><span class="tn-slash__cmd">/run</span><span class="tn-slash__desc">Run a preview on the de-identified sample</span></button>
+        <button class="tn-slash__row" role="option" aria-selected="false"><span class="tn-slash__cmd">/find</span><span class="tn-slash__desc">Find analyses, runs, views or codes</span></button>
+        <div class="tn-slash__foot"><span><span class="tn-kbd">↑↓</span> choose</span><span><span class="tn-kbd">Tab</span> insert</span><span class="pv-end">Set per role in Admin</span></div>
+      </div>
+      <div class="tn-composer__box tn-composer__box--focus">
+        <div class="tn-composer__ctx"><span>On</span><span class="tn-context-chip">Weekly pending rate<button class="tn-context-chip__x" aria-label="Remove Weekly pending rate from context"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></span><span>in Tests Pending at Discharge</span></div>
+        <label for="pv-sl" class="pv-sr">Message to the assistant</label>
+        <textarea class="tn-composer__input" id="pv-sl" rows="2" placeholder="Ask, / for commands, @ to add context">/</textarea>
+        <div class="tn-composer__tools"><button class="tn-composer__tool" aria-label="Commands" title="Commands">/</button><button class="tn-composer__tool" aria-label="Add context" title="Add context">@</button><span class="tn-composer__hint">Answers and changes stay here</span><button class="tn-composer__send" aria-label="Send"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button></div>
+      </div>
+    </div>
+    </div>
+  </div>
+  <div>
+    <p class="pv-lab">New chat starters</p>
+    <div class="tn-starters">
+      <h3>Ask about Weekly pending rate</h3>
+      <p>Answers stay here; a change comes back as a proposal in this chat for you to accept or reject, and saving a version is always yours.</p>
+      <div>
+        <button class="tn-starters__item">Explain the dip in week 9</button>
+        <button class="tn-starters__item">Which service lines drive the September rise?</button>
+        <button class="tn-starters__item">Draft the commentary for this chart</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

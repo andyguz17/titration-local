@@ -1,0 +1,12 @@
+{
+  "feature": "demo-polish-671",
+  "title": "Issue 671",
+  "branch": "fix/671-demo-polish",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/demo-polish-671",
+  "slot": 8,
+  "pr": null,
+  "closed": "2026-12-18",
+  "created": "2026-12-16",
+  "paused": null,
+  "epics": []
+}

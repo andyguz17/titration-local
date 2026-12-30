@@ -1,0 +1,89 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-22T20:00:00Z"
+ },
+ "title": "Study \u00b7 proposal 2026-12-22",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1560,
+   "title": "1 \u00b7 One Conversation: below the chart, what it made and what was already there, and beside it everything it did with them in order, question by question (works on Play)",
+   "is_interactive": true
+  },
+  "Study-Conversation-Picked.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1760,
+   "title": "2 \u00b7 The same page with one view picked: only its moments, question by question, and what it is (works on Play)",
+   "is_interactive": true
+  },
+  "Study-Conversation-Flagged.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1660,
+   "title": "3 \u00b7 The same page with the view that was made and never used picked: why it is flagged (works on Play)",
+   "is_interactive": true
+  },
+  "Study-Question.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 1010,
+   "title": "4 \u00b7 One question: the steps say what they touched in plain words; under the rule that fired, a flag an agent left through the connector, with who found it and Remove (works on Play)",
+   "is_interactive": true
+  },
+  "Study-Question-Flagging.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 1470,
+   "title": "4b \u00b7 Flag this step, by hand: the form opens in the place, with the kinds that exist to pick from or a new one in your words (works on Play)",
+   "is_interactive": true
+  },
+  "Study-Resource.dc.html": {
+   "x": 7600,
+   "y": 0,
+   "w": 1440,
+   "h": 1180,
+   "title": "5 \u00b7 One view across Conversations: how much it is used and how, day by day, what reads it, which views repeat it and the Conversations that used it",
+   "is_interactive": true
+  },
+  "Study.dc.html": {
+   "x": 9120,
+   "y": 0,
+   "w": 1440,
+   "h": 1620,
+   "title": "6 \u00b7 Study, the week: on the left one list of what was found this week, the most urgent first, with no fixed groups and nothing at zero, each saying if an agent or a person found it; beside Conversations, what the Assistant made and what it used that was already there (works on Play)",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Study-Conversation-Picked.dc.html",
+  "Study-Conversation-Flagged.dc.html",
+  "Study-Question.dc.html",
+  "Study-Question-Flagging.dc.html",
+  "Study-Resource.dc.html",
+  "Study.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -300,
+   "kind": "title1",
+   "maxW": 10560,
+   "text": "Issue 780 \u00b7 Study shows what the Assistant made, used and used again"
+  }
+ },
+ "designSystems": []
+}

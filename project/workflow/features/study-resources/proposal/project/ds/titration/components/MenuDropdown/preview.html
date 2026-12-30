@@ -1,0 +1,45 @@
+<!-- @dsCard group="Shell" height=341 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MenuDropdown</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+</style>
+</head>
+<body>
+<div class="pv-row pv-top" style="gap: 32px">
+  <div><p class="pv-lab">Organization menu (several organizations)</p>
+    <div class="tn-menu" role="menu" aria-label="Switch organization">
+      <p class="tn-menu__label">Organization</p>
+      <button class="tn-menu__item" role="menuitem">Northgate Health<span class="tn-menu__check"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg></span></button>
+      <button class="tn-menu__item" role="menuitem">Riverside Health Partners</button>
+      <p class="tn-menu__note">Your roles can be different in each organization. With only one, the name shows without this menu.</p>
+    </div>
+  </div>
+  <div><p class="pv-lab">User menu</p>
+    <div class="tn-menu" role="menu" aria-label="User menu" style="width: 290px">
+      <div class="tn-menu__who"><p class="tn-menu__name">Maya Okafor</p><p class="tn-menu__mail">maya.okafor@northgate.example</p></div>
+      <div class="tn-menu__sep"></div>
+      <p class="tn-menu__label">Your access</p>
+      <div class="tn-menu__kv"><span>Roles</span><span>Analyst, Clinical reviewer</span></div>
+      <div class="tn-menu__kv"><span>Provider names</span><span>Hidden</span></div>
+      <div class="tn-menu__kv"><span>Assistant works on</span><span>De-identified sample</span></div>
+      <div class="tn-menu__sep"></div>
+      <button class="tn-menu__item" role="menuitem"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="4" width="13" height="8.5" rx="1.5"/><path d="M4 7h1M7 7h1M10 7h1M5 10h6"/></svg>Keyboard shortcuts<span class="tn-menu__meta tn-kbd">?</span></button>
+      <button class="tn-menu__item" role="menuitem"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5H3.5v11H6M10 5l3 3-3 3M13 8H6.5"/></svg>Sign out</button>
+      <div class="tn-menu__sep"></div>
+      <p class="tn-menu__foot">Titration v0.1.0 · Helios FHIR Server</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+[
+ {
+  "flow": "fact",
+  "step": "ask",
+  "sec": 6.1,
+  "page": null,
+  "options": null,
+  "firstText": 6.1,
+  "begin": "2026-12-17T03:48:50.073323+00:00",
+  "end": "2026-12-17T03:48:56.181552+00:00",
+  "right": true,
+  "end_kind": "done",
+  "tools": [
+   "titration_list_views",
+   "hfs_run_sql"
+  ],
+  "fails": [],
+  "answer": "In September 2026, the Organization placed **2,734 lab orders**.\n\nThis counts orders that were actually placed, by the date they were ordered, from 1 to 30 September (Chicago time). Draft orders, cancelled orders and orders entered in error aren't included. The count comes from the [Organization's data](/data/sources).",
+  "turn": "16100495-6f5d-4a51-ad58-d7e6f59f7cf4",
+  "previews": 0,
+  "calls": 3,
+  "out": 478,
+  "cw": 30248,
+  "cr": 57738,
+  "fresh": 8,
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "errors": [],
+  "first": 27720
+ }
+]

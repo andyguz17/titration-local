@@ -1,0 +1,204 @@
+{
+  "feature": "library-split-and-assistant-focus",
+  "title": "Reports and Analyses pages, what a conversation saved, auto-scroll and scoped changes",
+  "branch": "feat/library-split-and-assistant-focus",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/library-split-and-assistant-focus",
+  "slot": 1,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/754",
+  "closed": "2026-12-22",
+  "created": "2026-12-21",
+  "paused": {
+    "ticket": "04-auto-scroll/02-panel-goes-to-the-part",
+    "reason": "3 failed attempts: CI frame · part-in-view.spec.ts:74 'a newer revision of the version the Assistant wrote keeps the changed part in view' and :105 'the person's own scroll during the change is kept on the newer revision': toBeInViewport failed, viewport ratio 0 (chromium and firefox), after the merge of origin/main baa65803a"
+  },
+  "epics": [
+    {
+      "id": "01-design",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-boards",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "53888abf7"
+        },
+        {
+          "id": "02-docs",
+          "size": "M",
+          "depends_on": [
+            "01-design/01-boards"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "e0bcfcfc0"
+        }
+      ]
+    },
+    {
+      "id": "02-reports-and-analyses-pages",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-menu-and-routes",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "8c738989c"
+        },
+        {
+          "id": "02-analyses-page",
+          "size": "M",
+          "depends_on": [
+            "02-reports-and-analyses-pages/01-menu-and-routes"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "fc2c33b03"
+        },
+        {
+          "id": "03-reports-page",
+          "size": "M",
+          "depends_on": [
+            "02-reports-and-analyses-pages/02-analyses-page"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "466494d2b"
+        },
+        {
+          "id": "04-library-out-of-web",
+          "size": "M",
+          "depends_on": [
+            "02-reports-and-analyses-pages/03-reports-page"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d9ca1fad6"
+        },
+        {
+          "id": "05-library-out-of-assistant",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d7efd4cc6"
+        }
+      ]
+    },
+    {
+      "id": "03-what-it-saved",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-saved-by-conversation",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "df09885b5"
+        },
+        {
+          "id": "02-list-filter-by-ids",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c53bec8cd"
+        },
+        {
+          "id": "03-column-and-filters",
+          "size": "M",
+          "depends_on": [
+            "03-what-it-saved/01-saved-by-conversation",
+            "03-what-it-saved/02-list-filter-by-ids",
+            "02-reports-and-analyses-pages/03-reports-page"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "87e3b58fc"
+        }
+      ]
+    },
+    {
+      "id": "04-auto-scroll",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-conversation-scroll",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "f2b422e71"
+        },
+        {
+          "id": "02-panel-goes-to-the-part",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 3,
+          "last_failure": null,
+          "commit": "b4152f52a"
+        },
+        {
+          "id": "03-assistant-shows-a-part",
+          "size": "M",
+          "depends_on": [
+            "04-auto-scroll/02-panel-goes-to-the-part"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "1d16e7a69"
+        }
+      ]
+    },
+    {
+      "id": "05-scoped-change",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-context-bubble",
+          "size": "S",
+          "depends_on": [
+            "04-auto-scroll/01-conversation-scroll"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "96d89cd9f"
+        },
+        {
+          "id": "02-change-only-what-is-open",
+          "size": "L",
+          "depends_on": [
+            "05-scoped-change/01-context-bubble"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "d22fbf6cd"
+        }
+      ]
+    }
+  ]
+}

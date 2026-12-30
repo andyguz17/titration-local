@@ -23,10 +23,6 @@
       }
     ]
   },
-  "tui": "fullscreen",
-  "skipWorkflowUsageWarning": true,
-  "theme": "dark",
-  "agentPushNotifEnabled": true,
   "modelSettings": {
     "claude-fable-5-2": {
       "autoCompactWindow": 1000000
@@ -58,5 +54,9 @@
     "claude-opus-4-7": {
       "autoCompactWindow": 1000000
     }
-  }
+  },
+  "tui": "fullscreen",
+  "skipWorkflowUsageWarning": true,
+  "theme": "dark",
+  "agentPushNotifEnabled": true
 }

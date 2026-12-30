@@ -1,0 +1,30 @@
+<!-- @dsCard group="Assistant" height=380 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ActivityLog</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg-content); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.2; }
+  .pv-col { display: flex; flex-direction: column; gap: 16px; }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pv-top { align-items: flex-start; }
+  .pv-lab { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pv-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pv-prose { margin: 0; font-size: 15px; line-height: 24px; max-width: 560px; }
+</style>
+</head>
+<body>
+<div class="card panel" style="max-width: 560px">
+  <ol class="tn-activity">
+    <li class="tn-activity__item"><span class="tn-activity__mark">MO</span><div class="tn-activity__text"><span class="tn-activity__who">Maya Okafor</span> committed <a class="tn-activity__ref" href="#">Add weekly trend, 4 blocks changed</a></div><span class="tn-activity__time">2026-10-06 09:21</span></li>
+    <li class="tn-activity__item"><span class="tn-activity__mark">MO</span><div class="tn-activity__text"><span class="tn-activity__who">Maya Okafor</span> accepted 3 of 4 proposed blocks</div><span class="tn-activity__time">2026-10-06 09:19</span></li>
+    <li class="tn-activity__item tn-activity__item--agent"><span class="tn-activity__mark"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg></span><div class="tn-activity__text"><span class="tn-activity__who">Assistant</span> proposed 4 blocks: <a class="tn-activity__ref" href="#">Weekly trend by hospital</a> <button class="tn-activity__undo">Undo</button></div><span class="tn-activity__time">2026-10-06 09:14</span></li>
+    <li class="tn-activity__item tn-activity__item--agent"><span class="tn-activity__mark"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/></svg></span><div class="tn-activity__text"><span class="tn-activity__who">Assistant</span> ran query <a class="tn-activity__ref" href="#">Pending tests by service line</a></div><span class="tn-activity__time">2026-10-06 09:12</span></li>
+    <li class="tn-activity__item"><span class="tn-activity__mark">MO</span><div class="tn-activity__text"><span class="tn-activity__who">Maya Okafor</span> changed parameter start to 2026-07-01</div><span class="tn-activity__time">2026-10-06 09:05</span></li>
+    <li class="tn-activity__item"><span class="tn-activity__mark"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></span><div class="tn-activity__text"><span class="tn-activity__who">Schedule</span> ran <a class="tn-activity__ref" href="#">run_01JA7Q…</a></div><span class="tn-activity__time">2026-10-06 06:00</span></li>
+  </ol>
+</div>
+</body>
+</html>

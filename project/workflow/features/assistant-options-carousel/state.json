@@ -1,0 +1,156 @@
+{
+  "feature": "assistant-options-carousel",
+  "title": "The options in the conversation, one large and all of them small",
+  "branch": "feat/assistant-options-carousel",
+  "worktree": "/home/andres/Helios/titration/.claude/worktrees/assistant-options-carousel",
+  "slot": 2,
+  "pr": "https://github.com/HeliosSoftware/titration/pull/757",
+  "closed": "2026-12-22",
+  "created": "2026-12-21",
+  "paused": null,
+  "epics": [
+    {
+      "id": "01-box-parts",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-option-large-small-row",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "263fb42c8"
+        },
+        {
+          "id": "02-options-box",
+          "size": "M",
+          "depends_on": [
+            "01-box-parts/01-option-large-small-row"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "263fb42c8"
+        }
+      ]
+    },
+    {
+      "id": "02-options-in-conversation",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-option-drawn-alone",
+          "size": "M",
+          "depends_on": [],
+          "status": "done",
+          "attempts": 2,
+          "last_failure": null,
+          "commit": "90bc2056a"
+        },
+        {
+          "id": "02-box-in-conversation",
+          "size": "M",
+          "depends_on": [
+            "01-box-parts/02-options-box",
+            "02-options-in-conversation/01-option-drawn-alone"
+          ],
+          "status": "done",
+          "attempts": 2,
+          "last_failure": null,
+          "commit": "82fcc576c"
+        },
+        {
+          "id": "03-block-out-of-the-analysis",
+          "size": "M",
+          "depends_on": [
+            "02-options-in-conversation/02-box-in-conversation"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "4e67b3e73"
+        },
+        {
+          "id": "04-check-without-the-block",
+          "size": "L",
+          "depends_on": [
+            "02-options-in-conversation/03-block-out-of-the-analysis"
+          ],
+          "status": "done",
+          "attempts": 1,
+          "last_failure": null,
+          "commit": "227e79638"
+        }
+      ]
+    },
+    {
+      "id": "03-full-size",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-eye-full-size",
+          "size": "M",
+          "depends_on": [
+            "02-options-in-conversation/02-box-in-conversation"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "02e941d4d"
+        }
+      ]
+    },
+    {
+      "id": "04-more-options",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-words-continue-the-choice",
+          "size": "L",
+          "depends_on": [
+            "02-options-in-conversation/02-box-in-conversation"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "3d09e8ca2"
+        },
+        {
+          "id": "02-box-leaves-and-returns",
+          "size": "M",
+          "depends_on": [
+            "04-more-options/01-words-continue-the-choice"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "3d09e8ca2"
+        }
+      ]
+    },
+    {
+      "id": "05-documents",
+      "status": "done",
+      "manual": "pass",
+      "tickets": [
+        {
+          "id": "01-briefs-and-adr",
+          "size": "S",
+          "depends_on": [
+            "04-more-options/02-box-leaves-and-returns",
+            "03-full-size/01-eye-full-size"
+          ],
+          "status": "done",
+          "attempts": 0,
+          "last_failure": null,
+          "commit": "c739707ac"
+        }
+      ]
+    }
+  ]
+}
